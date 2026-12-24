@@ -1248,6 +1248,9 @@
         <button class="nav-btn" data-page="treinamentos" data-perm="cadastros.ver">
           <span>🎓</span> Treinamentos
         </button>
+        <button class="nav-btn" data-page="provas" data-perm="cadastros.ver">
+          <span>📝</span> Provas Online
+        </button>
         <button class="nav-btn" data-page="certificados" data-perm="cadastros.ver">
           <span>📜</span> Certificados
         </button>
@@ -1489,6 +1492,80 @@
           </div>
         </section>
 
+
+
+        <!-- PAGE: PROVAS ONLINE (CORREÇÃO AUTOMÁTICA -> CERTIFICADO NO GED) -->
+        <section id="page-provas" class="page-section hidden">
+          <div class="card">
+            <div class="tabs">
+              <button class="tab-btn active" data-examtab="et-take">📝 Aplicar / Realizar Prova Online</button>
+              <button class="tab-btn" data-examtab="et-bank">📚 Banco de Questões por Curso</button>
+            </div>
+
+            <!-- TAB 1: REALIZAR PROVA -->
+            <div id="et-take" class="examtab-content">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Avaliação Online com Aprovação e Certificado Automático</div>
+                  <div class="card-subtitle">Ao atingir a nota mínima, o aluno é aprovado automaticamente e o certificado vai direto para o Digitech GED (aguardando assinatura do Instrutor)</div>
+                </div>
+              </div>
+
+              <div class="form-row" style="margin-bottom:16px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="exam-course-select">1. Selecione o Curso / NR</label>
+                  <select id="exam-course-select" class="form-control"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="exam-student-select">2. Selecione a Matrícula / Colaborador</label>
+                  <select id="exam-student-select" class="form-control"></select>
+                </div>
+              </div>
+
+              <div id="exam-result-box" class="hidden" style="padding:16px; border-radius:12px; margin-bottom:16px;"></div>
+
+              <form id="form-take-exam">
+                <div id="exam-questions-container"></div>
+                <div id="exam-submit-wrap" class="hidden" style="margin-top:16px; display:flex; justify-content:flex-end;">
+                  <button type="submit" class="btn btn-success" style="padding:11px 22px;">✅ Finalizar e Corrigir Prova Agora</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- TAB 2: BANCO DE QUESTÕES -->
+            <div id="et-bank" class="examtab-content hidden">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Banco de Questões por Curso / NR</div>
+                  <div class="card-subtitle">Cadastre perguntas de múltipla escolha e a nota mínima de aprovação de cada curso</div>
+                </div>
+                <button id="btn-new-question" class="btn btn-primary">+ Nova Questão</button>
+              </div>
+
+              <div class="form-row" style="margin-bottom:16px; align-items:end;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="bank-course-select">Curso / NR</label>
+                  <select id="bank-course-select" class="form-control"></select>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <label style="font-size:0.82rem; font-weight:600;">Nota mín. aprovação (0–10):
+                    <input type="number" id="bank-min-grade" class="form-control" min="1" max="10" step="0.5" value="7" style="width:76px; display:inline-block; margin-left:4px;" />
+                  </label>
+                  <button id="btn-save-exam-min" class="btn btn-secondary btn-sm">Salvar Nota</button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th style="width:45px;">#</th><th>Enunciado da Questão</th><th>Alternativas</th><th>Gabarito</th><th>Ações</th></tr>
+                  </thead>
+                  <tbody id="bank-questions-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <!-- PAGE: CERTIFICADOS (CENTRAL DEDICADA) -->
         <section id="page-certificados" class="page-section hidden">
@@ -2293,16 +2370,85 @@
 
 
 
-        <!-- PAGE: BIOMETRIA, LEITOR FACIAL & ASSINATURA ELETRÔNICA -->
+        <!-- PAGE: BIOMETRIA, LEITOR FACIAL & ASSINATURA DIGITAL EM LOTE (ATÉ 50) -->
         <section id="page-assinatura" class="page-section hidden">
           <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title">👆 Biometria, Leitor Facial &amp; Assinatura Eletrônica</div>
-                <div class="card-subtitle">Cadastre sua biometria (WebAuthn), reconhecimento facial por webcam e certificado eletrônico para login seguro e assinatura de documentos</div>
-              </div>
-              <span class="badge badge-primary">Lei 14.063/2020 • SHA-256</span>
+            <div class="tabs">
+              <button class="tab-btn active" data-sigtab="sigtab-queue">✍️ Assinatura Digital em Lote (até 50)</button>
+              <button class="tab-btn" data-sigtab="sigtab-profile">⚙️ Meu Perfil (Biometria, Webcam &amp; Certificado A1)</button>
             </div>
+
+            <!-- SUBTAB 1: FILA DE ASSINATURA EM LOTE (ESTILO SOC) -->
+            <div id="sigtab-queue" class="sigtab-content">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">✍️ Assinatura Digital em Lote (até 50 documentos por vez)</div>
+                  <div class="card-subtitle">Selecione por grupo, empresa, curso, turma, pessoa ou período e assine até 50 documentos do Digitech GED de uma só vez</div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <span id="sigq-cert-pill" class="badge badge-info">Assinatura Avançada Ativa</span>
+                  <button id="btn-sigq-select-50" class="btn btn-secondary btn-sm">☑ Selecionar até 50 Pendentes</button>
+                  <button id="btn-sigq-sign-batch" class="btn btn-success btn-sm" disabled>✍️ Assinar Selecionados (0/50)</button>
+                </div>
+              </div>
+
+              <div class="toolbar">
+                <select id="sigq-status" class="form-control">
+                  <option value="PENDENTE">Exibir: Pendentes de Assinatura</option>
+                  <option value="ASSINADO">Exibir: Já Assinados</option>
+                  <option value="TODOS">Exibir: Todos</option>
+                </select>
+                <select id="sigq-group" class="form-control"><option value="">Todos os grupos</option></select>
+                <select id="sigq-company" class="form-control"><option value="">Todas as empresas</option></select>
+                <select id="sigq-course" class="form-control"><option value="">Todos os cursos</option></select>
+                <select id="sigq-class" class="form-control"><option value="">Todas as turmas</option></select>
+                <select id="sigq-type" class="form-control">
+                  <option value="">Todos os tipos GED</option>
+                  <option value="CERTIFICADO">Certificado</option>
+                  <option value="LISTA_PRESENCA">Lista de Presença</option>
+                  <option value="ATA_CIPA">Ata CIPA</option>
+                </select>
+                <input type="date" id="sigq-date-start" class="form-control" title="Data inicial" />
+                <input type="date" id="sigq-date-end" class="form-control" title="Data final" />
+                <input type="text" id="sigq-search" class="form-control search-input" placeholder="Buscar por colaborador, CPF ou código..." />
+              </div>
+
+              <div style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.83rem; font-weight:600; cursor:pointer;">
+                  <input type="checkbox" id="sigq-only-mine" style="accent-color:var(--primary);" />
+                  Somente documentos onde sou o Instrutor / RT (<span id="sigq-my-name">—</span>)
+                </label>
+                <span id="sigq-count-label" style="font-size:0.8rem; color:var(--text-muted);"></span>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="cb-cell"><input type="checkbox" id="sigq-select-all" title="Selecionar até 50 visíveis" /></th>
+                      <th>Código / Tipo</th>
+                      <th>Colaborador / Documento</th>
+                      <th>Empresa / Grupo</th>
+                      <th>Curso / Turma</th>
+                      <th>Instrutor</th>
+                      <th>Data</th>
+                      <th>Status Assinatura</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sigq-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- SUBTAB 2: PERFIL BIOMETRIA, WEBCAM & CERTIFICADO A1 -->
+            <div id="sigtab-profile" class="sigtab-content hidden">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Configuração de Biometria, Leitor Facial &amp; Certificado A1</div>
+                  <div class="card-subtitle">Cadastre sua biometria (WebAuthn), webcam facial e carregue seu Certificado A1 (.pfx/.p12) para assinar em lote</div>
+                </div>
+                <span class="badge badge-primary">Lei 14.063/2020 • SHA-256</span>
+              </div>
 
             <div class="bio-grid">
               <!-- CARD 1: BIOMETRIA WEBAUTHN -->
@@ -2378,6 +2524,7 @@
                 </thead>
                 <tbody id="signed-docs-body"></tbody>
               </table>
+            </div>
             </div>
           </div>
         </section>
@@ -2940,6 +3087,11 @@
             <select id="su-company-scope" class="form-control"></select>
             <div class="form-hint">Deixe "Todas as Empresas" para equipe interna, ou escolha um cliente para acesso exclusivo.</div>
           </div>
+          <div class="form-group">
+            <label class="form-label" for="su-linked-inst">Instrutor / RT Vinculado (para Assinatura Digital)</label>
+            <select id="su-linked-inst" class="form-control"></select>
+            <div class="form-hint">Vincula este login ao Instrutor/RT para filtrar e assinar certificados em lote.</div>
+          </div>
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" for="su-active">Status da Conta</label>
             <select id="su-active" class="form-control">
@@ -3317,6 +3469,43 @@
     </div>
   </div>
 
+
+  <!-- MODAL: NOVA QUESTÃO DE PROVA -->
+  <div id="modal-question" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Nova Questão da Prova Online</h3>
+        <button class="btn btn-ghost btn-icon modal-close" data-close="modal-question">✕</button>
+      </div>
+      <form id="form-question">
+        <div class="modal-body">
+          <div class="form-group"><label class="form-label" for="q-text">Enunciado da Pergunta *</label><textarea id="q-text" class="form-control" rows="2" required></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="q-a">Alternativa A *</label><input type="text" id="q-a" class="form-control" required /></div>
+            <div class="form-group"><label class="form-label" for="q-b">Alternativa B *</label><input type="text" id="q-b" class="form-control" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="q-c">Alternativa C *</label><input type="text" id="q-c" class="form-control" required /></div>
+            <div class="form-group"><label class="form-label" for="q-d">Alternativa D *</label><input type="text" id="q-d" class="form-control" required /></div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="q-correct">Alternativa Correta (Gabarito) *</label>
+            <select id="q-correct" class="form-control">
+              <option value="0">Alternativa A</option>
+              <option value="1">Alternativa B</option>
+              <option value="2">Alternativa C</option>
+              <option value="3">Alternativa D</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close" data-close="modal-question">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Questão</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="print-stage"></div>
 
   <div id="toast-container" class="toast-container"></div>
@@ -3543,6 +3732,24 @@
           ],
           roleMatrix: {},
           gedDocs: [],
+          exams: {
+            "NR-20 — Segurança com Líquidos e Inflamáveis (Intermediário - Classe I)": {
+              minGrade: 7,
+              questions: [
+                { id: "q_nr20_1", text: "Qual é o principal objetivo da NR-20?", options: ["Estabelecer requisitos mínimos para gestão de segurança com inflamáveis e combustíveis", "Regular apenas o transporte rodoviário de cargas secas", "Substituir o PCMSO nas empresas", "Definir regras exclusivas de trabalho em altura"], correct: 0 },
+                { id: "q_nr20_2", text: "Em áreas classificadas com presença de vapores inflamáveis, qual cuidado é obrigatório quanto às fontes de ignição?", options: ["Permitir uso livre de celulares e isqueiros", "Eliminar e controlar todas as fontes de ignição e utilizar equipamentos certificados", "Apenas desligar a iluminação noturna", "Não há restrição para ferramentas elétricas comuns"], correct: 1 },
+                { id: "q_nr20_3", text: "Antes de executar serviços de manutenção a quente em área com inflamáveis, o que deve ser emitido?", options: ["Apenas aviso verbal", "Permissão para Trabalho (PT) com Análise Preliminar de Riscos (APR)", "Somente nota fiscal do serviço", "Nada, se o serviço durar menos de 30 minutos"], correct: 1 }
+              ]
+            },
+            "NR-35 — Trabalho em Altura (8h)": {
+              minGrade: 7,
+              questions: [
+                { id: "q_nr35_1", text: "Segundo a NR-35, considera-se trabalho em altura toda atividade executada acima de qual desnível com risco de queda?", options: ["Acima de 1,0 metro", "Acima de 2,0 metros do nível inferior", "Acima de 5,0 metros", "Apenas acima de 10 metros"], correct: 1 },
+                { id: "q_nr35_2", text: "Qual documento é obrigatório antes de iniciar trabalho em altura não rotineiro?", options: ["Permissão de Trabalho (PT) e Análise de Risco (AR)", "Apenas lista telefônica", "Somente autorização verbal do colega", "Nenhum documento"], correct: 0 },
+                { id: "q_nr35_3", text: "Qual equipamento é indispensável no Sistema de Proteção Individual contra Quedas (SPIQ)?", options: ["Cinto de segurança tipo paraquedista com talabarte/trava-quedas ancorado", "Apenas luva de raspa", "Botina sem biqueira", "Protetor auricular"], correct: 0 }
+              ]
+            }
+          },
           signedDocs: [],
           trash: [],
           auditLogs: [
@@ -3617,6 +3824,10 @@
         }
         if (!Array.isArray(parsed.signedDocs)) {
           parsed.signedDocs = [];
+          changed = true;
+        }
+        if (!parsed.exams || typeof parsed.exams !== "object") {
+          parsed.exams = {};
           changed = true;
         }
         const adminRole = (parsed.roles || []).find(r => r.id === "role_admin" || r.system);
@@ -4272,6 +4483,7 @@ ${escapeHTML(prog)}</div>` : ""}
         const order = [
           { page: "dashboard", perm: "dashboard.ver" },
           { page: "treinamentos", perm: "cadastros.ver" },
+          { page: "provas", perm: "cadastros.ver" },
           { page: "certificados", perm: "cadastros.ver" },
           { page: "cipa", perm: "cipa.gerenciar" },
           { page: "notificacoes", perm: "notificacoes.gerenciar" },
@@ -4298,6 +4510,7 @@ ${escapeHTML(prog)}</div>` : ""}
         const permMap = {
           dashboard: "dashboard.ver",
           treinamentos: "cadastros.ver",
+          provas: "cadastros.ver",
           certificados: "cadastros.ver",
           cipa: "cipa.gerenciar",
           notificacoes: "notificacoes.gerenciar",
@@ -4322,6 +4535,7 @@ ${escapeHTML(prog)}</div>` : ""}
         const titles = {
           dashboard: "Dashboard de Treinamentos",
           treinamentos: "Gestão de Treinamentos",
+          provas: "Provas Online & Aprovação Automática",
           certificados: "Central de Certificados",
           cipa: "Módulo CIPA (NR-05) — Gestão Completa",
           notificacoes: "Serviço de Notificações Automáticas",
@@ -4350,6 +4564,7 @@ ${escapeHTML(prog)}</div>` : ""}
         refreshGlobalCompanySelector();
         if (currentPage === "dashboard") renderDashboard();
         else if (currentPage === "treinamentos") renderTrainingsPage();
+        else if (currentPage === "provas") renderExamsPage();
         else if (currentPage === "certificados") renderCertificatesPage();
         else if (currentPage === "cipa") renderCipaPage();
         else if (currentPage === "notificacoes") renderNotificationsPage();
@@ -5237,7 +5452,7 @@ ${escapeHTML(prog)}</div>` : ""}
             <tr>
               <td><strong>${escapeHTML(u.name)}</strong> ${isSelf ? '<span class="badge badge-primary">Você</span>' : ""}</td>
               <td>${escapeHTML(u.email)}</td>
-              <td><span class="badge badge-info">${escapeHTML(role ? role.name : "Sem perfil")}</span>${u.companyScope ? `<div style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;">🏢 ${escapeHTML(u.companyScope)}</div>` : ""}</td>
+              <td><span class="badge badge-info">${escapeHTML(role ? role.name : "Sem perfil")}</span>${u.companyScope ? `<div style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;">🏢 ${escapeHTML(u.companyScope)}</div>` : ""}${u.linkedInstructor ? `<div style="font-size:0.73rem;color:var(--primary);margin-top:2px;">👨‍🏫 ${escapeHTML(u.linkedInstructor)}</div>` : ""}</td>
               <td><span class="badge ${u.active ? "badge-success" : "badge-danger"}">${u.active ? "Ativo" : "Inativo"}</span></td>
               <td><div class="actions-cell">
                 <button class="btn btn-secondary btn-sm btn-edit-su" data-id="${u.id}">Editar</button>
@@ -5426,6 +5641,170 @@ ${escapeHTML(prog)}</div>` : ""}
 
       // =========================================================
       // =========================================================
+      // =========================================================
+      // FILA DE ASSINATURA DIGITAL EM LOTE (ATÉ 50 — ESTILO SOC)
+      // =========================================================
+      const MAX_BATCH_SIGN = 50;
+      let selectedSignQueueIds = new Set();
+
+      function isGedDocSigned(doc) {
+        return (db.signedDocs || []).some(s => s.refId === doc.refId && s.docType === doc.docType);
+      }
+
+      function getFilteredSignQueueDocs() {
+        const all = (db.gedDocs || []).filter(d => !d.company || d.company === "Turma Aberta" || matchesActiveScope(d.company));
+        const stF = document.getElementById("sigq-status").value;
+        const gF = document.getElementById("sigq-group").value;
+        const cF = document.getElementById("sigq-company").value;
+        const crsF = document.getElementById("sigq-course").value;
+        const clsF = document.getElementById("sigq-class").value;
+        const tF = document.getElementById("sigq-type").value;
+        const dStart = document.getElementById("sigq-date-start").value;
+        const dEnd = document.getElementById("sigq-date-end").value;
+        const q = (document.getElementById("sigq-search").value || "").trim().toLowerCase();
+        const onlyMine = document.getElementById("sigq-only-mine").checked;
+        const myInstName = ((currentUser && (currentUser.linkedInstructor || currentUser.name)) || "").toLowerCase();
+
+        return all.filter(d => {
+          const signed = isGedDocSigned(d);
+          if (stF === "PENDENTE" && signed) return false;
+          if (stF === "ASSINADO" && !signed) return false;
+          if (gF && (d.group || getCompanyGroup(d.company)) !== gF) return false;
+          if (cF && d.company !== cF) return false;
+          if (crsF && d.course !== crsF) return false;
+          if (clsF && d.className !== clsF) return false;
+          if (tF && d.docType !== tF) return false;
+          if (dStart && (d.docDate || "") < dStart) return false;
+          if (dEnd && (d.docDate || "") > dEnd) return false;
+          if (onlyMine && myInstName) {
+            const crsObj = (db.courses || []).find(c => c.name === d.course);
+            const rt = (crsObj && crsObj.technicalResponsible || "").toLowerCase();
+            if ((d.instructor || "").toLowerCase() !== myInstName && rt !== myInstName) return false;
+          }
+          if (q) {
+            const hay = [d.code, d.personName, d.personDoc, d.company, d.course, d.className, d.instructor].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function updateSignQueueButtons() {
+        const valid = new Set((db.gedDocs || []).map(d => d.id));
+        for (const id of [...selectedSignQueueIds]) { if (!valid.has(id)) selectedSignQueueIds.delete(id); }
+        const btn = document.getElementById("btn-sigq-sign-batch");
+        if (btn) {
+          btn.disabled = selectedSignQueueIds.size === 0;
+          btn.textContent = `✍️ Assinar Selecionados (${selectedSignQueueIds.size}/${MAX_BATCH_SIGN})`;
+        }
+      }
+
+      function renderSignQueue() {
+        const docs = (db.gedDocs || []).filter(d => !d.company || d.company === "Turma Aberta" || matchesActiveScope(d.company));
+        populateSelectOptions("sigq-group", [...new Set(docs.map(d => d.group || getCompanyGroup(d.company)).filter(Boolean))].sort(), "Todos os grupos");
+        populateSelectOptions("sigq-company", [...new Set(docs.map(d => d.company).filter(Boolean))].sort(), "Todas as empresas");
+        populateSelectOptions("sigq-course", [...new Set(docs.map(d => d.course).filter(Boolean))].sort(), "Todos os cursos");
+        populateSelectOptions("sigq-class", [...new Set(docs.map(d => d.className).filter(Boolean))].sort(), "Todas as turmas");
+
+        const myLbl = document.getElementById("sigq-my-name");
+        if (myLbl && currentUser) myLbl.textContent = currentUser.linkedInstructor || currentUser.name;
+        const pill = document.getElementById("sigq-cert-pill");
+        if (pill) {
+          pill.textContent = sessionA1Cert ? `✅ A1 Ativo: ${sessionA1Cert.fileName}` : "Assinatura Eletrônica Avançada (ou carregue A1 no Perfil)";
+          pill.className = "badge " + (sessionA1Cert ? "badge-success" : "badge-info");
+        }
+
+        const filtered = getFilteredSignQueueDocs();
+        document.getElementById("sigq-count-label").textContent = `${filtered.length} documento(s) encontrado(s) no GED`;
+        updateSignQueueButtons();
+
+        const tbody = document.getElementById("sigq-table-body");
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Nenhum documento encontrado na fila. Dica: clique em <strong>⚡ Indexar Certificados Aprovados</strong> no Digitech GED ou aplique uma Prova Online!</td></tr>';
+          return;
+        }
+        const typeNames = { CERTIFICADO: "Certificado", LISTA_PRESENCA: "Lista Presença", ATA_CIPA: "Ata CIPA" };
+        tbody.innerHTML = filtered.slice(0, 150).map(d => {
+          const signed = isGedDocSigned(d);
+          const grp = d.group || getCompanyGroup(d.company);
+          return `
+            <tr>
+              <td class="cb-cell"><input type="checkbox" class="sigq-row-cb" data-id="${d.id}" ${selectedSignQueueIds.has(d.id) ? "checked" : ""} /></td>
+              <td><span class="badge badge-primary">${escapeHTML(d.code)}</span><div style="font-size:0.71rem;color:var(--text-muted);">${typeNames[d.docType] || d.docType}</div></td>
+              <td><strong>${escapeHTML(d.personName)}</strong>${d.personDoc ? `<div style="font-size:0.72rem;color:var(--text-muted);">${escapeHTML(d.personDoc)}</div>` : ""}</td>
+              <td>${escapeHTML(d.company || "—")}${grp ? `<div style="font-size:0.71rem;color:var(--primary);">📁 ${escapeHTML(grp)}</div>` : ""}</td>
+              <td>${escapeHTML(d.course || "—")}${d.className ? `<div style="font-size:0.71rem;color:var(--text-muted);">Turma: ${escapeHTML(d.className)}</div>` : ""}</td>
+              <td>${escapeHTML(d.instructor || "—")}</td>
+              <td style="white-space:nowrap;">${formatDateBR(d.docDate)}</td>
+              <td><span class="badge ${signed ? "badge-success" : "badge-warning"}">${signed ? "✅ Assinado" : "⏳ Pendente"}</span></td>
+            </tr>`;
+        }).join("");
+      }
+
+      // =========================================================
+      // PROVAS ONLINE (CORREÇÃO AUTOMÁTICA -> CERTIFICADO NO GED)
+      // =========================================================
+      function renderExamsPage() {
+        const courseNames = [...new Set([...db.courses.map(c => c.name), ...Object.keys(db.exams || {})].filter(Boolean))].sort();
+        populateSelectOptions("exam-course-select", courseNames, "Selecione o curso...");
+        populateSelectOptions("bank-course-select", courseNames, "Selecione o curso...");
+
+        const exCrs = document.getElementById("exam-course-select").value;
+        const stSel = document.getElementById("exam-student-select");
+        const students = getScopedTrainings().filter(t => !exCrs || t.course === exCrs);
+        const prevSt = stSel.value;
+        stSel.innerHTML = '<option value="">Selecione o colaborador / matrícula...</option>' +
+          students.slice(0, 300).map(t => `<option value="${t.id}">${escapeHTML(t.name)} — ${escapeHTML(t.company)} (${t.type === "REALIZADO" ? "Realizado" : "Pendente"})</option>`).join("");
+        if (students.some(s => s.id === prevSt)) stSel.value = prevSt;
+
+        renderTakeExamQuestions();
+        renderExamBankTable();
+      }
+
+      function renderTakeExamQuestions() {
+        const crs = document.getElementById("exam-course-select").value;
+        const box = document.getElementById("exam-questions-container");
+        const subWrap = document.getElementById("exam-submit-wrap");
+        const exam = (db.exams && db.exams[crs]) || null;
+        if (!crs || !exam || !exam.questions || !exam.questions.length) {
+          box.innerHTML = '<div class="empty-state">Selecione um curso com questões cadastradas (ex.: NR-20 ou NR-35) ou cadastre novas perguntas na aba <strong>Banco de Questões</strong>.</div>';
+          subWrap.classList.add("hidden");
+          return;
+        }
+        const letters = ["A", "B", "C", "D"];
+        box.innerHTML = `<div class="form-hint" style="margin-bottom:12px;">Nota mínima para aprovação automática: <strong>${exam.minGrade || 7} / 10</strong> (${exam.questions.length} questões)</div>` +
+          exam.questions.map((q, idx) => `
+            <div style="border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:12px; background:#fff;">
+              <div style="font-weight:700; margin-bottom:8px;">${idx + 1}. ${escapeHTML(q.text)}</div>
+              ${q.options.map((opt, oi) => `
+                <label style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; cursor:pointer; font-size:0.86rem;">
+                  <input type="radio" name="exam_q_${idx}" value="${oi}" required style="accent-color:var(--primary);" />
+                  <span><strong>${letters[oi]})</strong> ${escapeHTML(opt)}</span>
+                </label>`).join("")}
+            </div>`).join("");
+        subWrap.classList.remove("hidden");
+      }
+
+      function renderExamBankTable() {
+        const crs = document.getElementById("bank-course-select").value;
+        const exam = (db.exams && db.exams[crs]) || { minGrade: 7, questions: [] };
+        document.getElementById("bank-min-grade").value = exam.minGrade ?? 7;
+        const tbody = document.getElementById("bank-questions-body");
+        const letters = ["A", "B", "C", "D"];
+        if (!crs || !exam.questions || !exam.questions.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Nenhuma questão cadastrada para este curso ainda. Clique em <strong>+ Nova Questão</strong>.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = exam.questions.map((q, i) => `
+          <tr>
+            <td><strong>${i + 1}</strong></td>
+            <td><strong>${escapeHTML(q.text)}</strong></td>
+            <td style="font-size:0.78rem;">${q.options.map((o, oi) => `<div><strong>${letters[oi]})</strong> ${escapeHTML(o)}</div>`).join("")}</td>
+            <td><span class="badge badge-success">${letters[q.correct]}</span></td>
+            <td><button class="btn btn-danger btn-sm btn-del-q" data-id="${q.id}">Excluir</button></td>
+          </tr>`).join("");
+      }
+
       // BIOMETRIA (WEBAUTHN), LEITOR FACIAL & ASSINATURA DIGITAL
       // =========================================================
       const BIO_DEVICE_KEY = "digitech_bio_device_v1";
@@ -5481,6 +5860,7 @@ ${escapeHTML(prog)}</div>` : ""}
 
       function renderBiometricPage() {
         stopFaceCamera();
+        renderSignQueue();
         const u = currentUser;
         if (!u) return;
 
@@ -5802,7 +6182,10 @@ ${escapeHTML(prog)}</div>` : ""}
             <tr>
               <td class="cb-cell"><input type="checkbox" class="ged-row-cb" data-id="${d.id}" ${selectedGedIds.has(d.id) ? "checked" : ""} /></td>
               <td><span class="badge badge-primary">${escapeHTML(d.code)}</span><div style="font-size:0.71rem;color:var(--text-muted);margin-top:2px;">${escapeHTML(d.fileName)}</div></td>
-              <td><span class="badge ${tl[1]}">${tl[0]}</span></td>
+              <td>
+                <span class="badge ${tl[1]}">${tl[0]}</span>
+                ${(() => { const isSig = (db.signedDocs || []).some(s => s.refId === d.refId && s.docType === d.docType); return isSig ? '<div style="margin-top:3px;"><span class="badge badge-success" style="font-size:0.68rem;">✅ Assinado</span></div>' : '<div style="margin-top:3px;"><span class="badge badge-warning" style="font-size:0.68rem;">⏳ Pendente</span></div>'; })()}
+              </td>
               <td><strong>${escapeHTML(d.personName)}</strong>${d.personDoc ? `<div style="font-size:0.73rem;color:var(--text-muted);">${escapeHTML(d.personDoc)}</div>` : ""}</td>
               <td>${escapeHTML(d.company || "—")}${grp ? `<div style="font-size:0.72rem;color:var(--primary);">📁 ${escapeHTML(grp)}</div>` : ""}</td>
               <td>${escapeHTML(d.course || "—")}${d.instructor ? `<div style="font-size:0.72rem;color:var(--text-muted);">👨‍🏫 ${escapeHTML(d.instructor)}</div>` : ""}</td>
@@ -6715,6 +7098,9 @@ ${escapeHTML(prog)}</div>` : ""}
           const compNames = [...new Set([...db.companies.map(c => c.name), ...(user && user.companyScope ? [user.companyScope] : [])].filter(Boolean))].sort();
           populateSelectOptions("su-company-scope", compNames, "Todas as Empresas (Equipe Interna)", false);
           document.getElementById("su-company-scope").value = user ? (user.companyScope || "") : "";
+          const suInstNames = [...new Set([...(db.instructors || []).map(i => i.name), ...(user && user.linkedInstructor ? [user.linkedInstructor] : [])].filter(Boolean))].sort();
+          populateSelectOptions("su-linked-inst", suInstNames, "Nenhum (não é instrutor/RT)", false);
+          document.getElementById("su-linked-inst").value = user ? (user.linkedInstructor || "") : "";
           document.getElementById("su-active").value = user ? String(user.active) : "true";
           openModal("modal-sysuser");
         };
@@ -6728,19 +7114,20 @@ ${escapeHTML(prog)}</div>` : ""}
           const roleId = document.getElementById("su-role").value;
           const active = document.getElementById("su-active").value === "true";
           const companyScope = document.getElementById("su-company-scope").value || "";
+          const linkedInstructor = document.getElementById("su-linked-inst").value || "";
 
           if (db.users.some(u => u.email.toLowerCase() === email && u.id !== id)) { showToast("Já existe um usuário com esse e-mail.", "danger"); return; }
           if (id) {
             const u = db.users.find(x => x.id === id);
             if (!u) return;
-            u.name = name; u.email = email; u.roleId = roleId; u.active = active; u.companyScope = companyScope;
+            u.name = name; u.email = email; u.roleId = roleId; u.active = active; u.companyScope = companyScope; u.linkedInstructor = linkedInstructor;
             if (pass) u.passwordHash = await hashPassword(pass);
             if (currentUser && currentUser.id === u.id) { currentUser = u; applyPermissionsUI(); }
             logAction("EDITAR", "Acessos", `Atualizado usuário "${email}" (status: ${active ? "Ativo" : "Inativo"}).`);
             showToast("Usuário atualizado!", "success");
           } else {
             if (pass.length < 4) { showToast("A senha deve ter pelo menos 4 caracteres.", "danger"); return; }
-            db.users.push({ id: uid("usr"), name, email, passwordHash: await hashPassword(pass), roleId, active, companyScope });
+            db.users.push({ id: uid("usr"), name, email, passwordHash: await hashPassword(pass), roleId, active, companyScope, linkedInstructor });
             logAction("CRIAR", "Acessos", `Criado usuário de sistema "${email}".`);
             showToast("Usuário criado!", "success");
           }
@@ -6921,6 +7308,200 @@ ${escapeHTML(prog)}</div>` : ""}
         // =========================================================
 
         // =========================================================
+
+        // =========================================================
+        // v10 BINDINGS: ASSINATURA EM LOTE (50) + PROVAS ONLINE
+        // =========================================================
+        document.querySelectorAll("[data-sigtab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const t = btn.getAttribute("data-sigtab");
+            document.querySelectorAll("[data-sigtab]").forEach(b => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".sigtab-content").forEach(c => c.classList.toggle("hidden", c.id !== t));
+            if (t === "sigtab-queue") renderSignQueue();
+          });
+        });
+
+        ["sigq-status", "sigq-group", "sigq-company", "sigq-course", "sigq-class", "sigq-type", "sigq-date-start", "sigq-date-end", "sigq-search", "sigq-only-mine"].forEach(id => {
+          document.getElementById(id).addEventListener("input", renderSignQueue);
+          document.getElementById(id).addEventListener("change", renderSignQueue);
+        });
+
+        document.getElementById("sigq-select-all").addEventListener("change", (e) => {
+          selectedSignQueueIds.clear();
+          if (e.target.checked) {
+            getFilteredSignQueueDocs().slice(0, MAX_BATCH_SIGN).forEach(d => selectedSignQueueIds.add(d.id));
+          }
+          renderSignQueue();
+        });
+
+        document.getElementById("btn-sigq-select-50").addEventListener("click", () => {
+          selectedSignQueueIds.clear();
+          const pends = getFilteredSignQueueDocs().filter(d => !isGedDocSigned(d)).slice(0, MAX_BATCH_SIGN);
+          pends.forEach(d => selectedSignQueueIds.add(d.id));
+          renderSignQueue();
+          showToast(`${pends.length} documento(s) pendente(s) selecionado(s) (limite: ${MAX_BATCH_SIGN} por lote).`, "success");
+        });
+
+        document.getElementById("sigq-table-body").addEventListener("change", (e) => {
+          const cb = e.target.closest(".sigq-row-cb");
+          if (!cb) return;
+          const id = cb.getAttribute("data-id");
+          if (cb.checked) {
+            if (selectedSignQueueIds.size >= MAX_BATCH_SIGN) {
+              cb.checked = false;
+              showToast(`Limite máximo de ${MAX_BATCH_SIGN} documentos por lote atingido.`, "danger");
+              return;
+            }
+            selectedSignQueueIds.add(id);
+          } else {
+            selectedSignQueueIds.delete(id);
+          }
+          updateSignQueueButtons();
+        });
+
+        document.getElementById("btn-sigq-sign-batch").addEventListener("click", async () => {
+          const docs = (db.gedDocs || []).filter(d => selectedSignQueueIds.has(d.id)).slice(0, MAX_BATCH_SIGN);
+          if (!docs.length || !currentUser) return;
+
+          let method = sessionA1Cert ? `Certificado A1 (${sessionA1Cert.fileName})` : "Assinatura Eletrônica Avançada (Lote)";
+          if (currentUser.biometricCredId && window.PublicKeyCredential) {
+            try {
+              const challenge = new Uint8Array(32);
+              crypto.getRandomValues(challenge);
+              await navigator.credentials.get({
+                publicKey: { challenge, allowCredentials: [{ id: b64UrlToBuf(currentUser.biometricCredId), type: "public-key" }], userVerification: "required", timeout: 60000 }
+              });
+              method = sessionA1Cert ? `Biometria WebAuthn + A1 (${sessionA1Cert.fileName})` : "Biometria WebAuthn (Lote)";
+            } catch (_) {
+              showToast("Confirmação biométrica cancelada.", "danger");
+              return;
+            }
+          } else if (currentUser.facePhoto) {
+            method = sessionA1Cert ? `Verificação Facial + A1 (${sessionA1Cert.fileName})` : "Verificação Facial (Lote)";
+          }
+
+          const signedAt = new Date().toISOString();
+          if (!db.signedDocs) db.signedDocs = [];
+          const signerName = currentUser.linkedInstructor || currentUser.name;
+          for (const d of docs) {
+            const hash = await sha256Hex([d.code, d.refId, d.personName, d.course, currentUser.email, signedAt, method].join("|"));
+            db.signedDocs = db.signedDocs.filter(s => !(s.refId === d.refId && s.docType === d.docType));
+            db.signedDocs.unshift({
+              id: uid("sig"),
+              docType: d.docType,
+              refId: d.refId,
+              docLabel: `${d.code} — ${d.personName} (${d.course})`,
+              signerName,
+              signerEmail: currentUser.email,
+              signerDoc: currentUser.signerDoc || "",
+              method,
+              facePhoto: currentUser.facePhoto || "",
+              hash,
+              signedAt
+            });
+          }
+          selectedSignQueueIds.clear();
+          saveDB();
+          logAction("EDITAR", "Certificados", `Assinatura digital em lote: ${docs.length} documento(s) assinado(s) por ${signerName} (${method}).`);
+          renderBiometricPage();
+          showToast(`✅ ${docs.length} documento(s) assinado(s) em lote com selo SHA-256!`, "success");
+        });
+
+        // ONLINE EXAMS LISTENERS
+        document.querySelectorAll("[data-examtab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const t = btn.getAttribute("data-examtab");
+            document.querySelectorAll("[data-examtab]").forEach(b => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".examtab-content").forEach(c => c.classList.toggle("hidden", c.id !== t));
+          });
+        });
+        document.getElementById("exam-course-select").addEventListener("change", () => {
+          document.getElementById("exam-result-box").classList.add("hidden");
+          renderExamsPage();
+        });
+        document.getElementById("bank-course-select").addEventListener("change", renderExamBankTable);
+        document.getElementById("btn-save-exam-min").addEventListener("click", () => {
+          const crs = document.getElementById("bank-course-select").value;
+          if (!crs) { showToast("Selecione um curso primeiro.", "danger"); return; }
+          if (!db.exams[crs]) db.exams[crs] = { minGrade: 7, questions: [] };
+          db.exams[crs].minGrade = Number(document.getElementById("bank-min-grade").value) || 7;
+          saveDB();
+          showToast("Nota mínima da prova salva!", "success");
+        });
+        document.getElementById("btn-new-question").addEventListener("click", () => {
+          if (!document.getElementById("bank-course-select").value) { showToast("Selecione um curso primeiro.", "danger"); return; }
+          document.getElementById("form-question").reset();
+          openModal("modal-question");
+        });
+        document.getElementById("form-question").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const crs = document.getElementById("bank-course-select").value;
+          if (!db.exams[crs]) db.exams[crs] = { minGrade: Number(document.getElementById("bank-min-grade").value) || 7, questions: [] };
+          db.exams[crs].questions.push({
+            id: uid("q"),
+            text: document.getElementById("q-text").value.trim(),
+            options: [document.getElementById("q-a").value.trim(), document.getElementById("q-b").value.trim(), document.getElementById("q-c").value.trim(), document.getElementById("q-d").value.trim()],
+            correct: Number(document.getElementById("q-correct").value)
+          });
+          saveDB();
+          closeModal("modal-question");
+          renderExamBankTable();
+          showToast("Questão adicionada ao banco!", "success");
+        });
+        document.getElementById("bank-questions-body").addEventListener("click", (e) => {
+          const bd = e.target.closest(".btn-del-q");
+          if (!bd) return;
+          const crs = document.getElementById("bank-course-select").value;
+          if (db.exams[crs]) {
+            db.exams[crs].questions = db.exams[crs].questions.filter(q => q.id !== bd.getAttribute("data-id"));
+            saveDB();
+            renderExamBankTable();
+          }
+        });
+        document.getElementById("form-take-exam").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const crs = document.getElementById("exam-course-select").value;
+          const trId = document.getElementById("exam-student-select").value;
+          if (!trId) { showToast("Selecione o colaborador / matrícula.", "danger"); return; }
+          const exam = db.exams && db.exams[crs];
+          const tr = db.trainings.find(t => t.id === trId);
+          if (!exam || !tr) return;
+
+          let hits = 0;
+          exam.questions.forEach((q, idx) => {
+            const chosen = document.querySelector(`input[name="exam_q_${idx}"]:checked`);
+            if (chosen && Number(chosen.value) === Number(q.correct)) hits++;
+          });
+          const grade = Number(((hits / exam.questions.length) * 10).toFixed(1));
+          const minG = Number(exam.minGrade || 7);
+          const approved = grade >= minG;
+
+          tr.grade = grade;
+          const resBox = document.getElementById("exam-result-box");
+          if (approved) {
+            tr.type = "REALIZADO";
+            tr.progress = 100;
+            tr.date = new Date().toISOString().slice(0, 10);
+            archiveCertificateToGed(tr);
+            saveDB();
+            logAction("EDITAR", "Treinamentos", `Prova Online APROVADA (nota ${grade}/10): ${tr.name} — ${tr.course}. Certificado enviado ao Digitech GED.`);
+            resBox.style.background = "#dcfce7";
+            resBox.style.border = "1px solid #86efac";
+            resBox.style.color = "#14532d";
+            resBox.innerHTML = `<strong>🎉 APROVADO! Nota: ${grade} / 10 (${hits}/${exam.questions.length} acertos)</strong><br>Treinamento concluído e <strong>Certificado enviado automaticamente ao Digitech GED</strong> como <em>Pendente de Assinatura</em> para o Instrutor!`;
+            showToast("Aluno aprovado! Certificado gerado no Digitech GED.", "success");
+          } else {
+            saveDB();
+            logAction("ALERTA", "Treinamentos", `Prova Online não atingiu mínimo (nota ${grade}/10 < ${minG}): ${tr.name} — ${tr.course}.`);
+            resBox.style.background = "#fee2e2";
+            resBox.style.border = "1px solid #fca5a5";
+            resBox.style.color = "#7f1d1d";
+            resBox.innerHTML = `<strong>❌ Nota insuficiente: ${grade} / 10 (${hits}/${exam.questions.length} acertos)</strong><br>Nota mínima exigida: <strong>${minG}</strong>. O colaborador pode refazer a avaliação.`;
+            showToast("Nota abaixo do mínimo. Nova tentativa liberada.", "danger");
+          }
+          resBox.classList.remove("hidden");
+        });
+
         // BIOMETRIA, WEBCAM FACIAL & ASSINATURA ELETRÔNICA LISTENERS
         // =========================================================
         checkBiometricLoginButton();
