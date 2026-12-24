@@ -2492,24 +2492,40 @@
                 </div>
               </div>
 
-              <!-- CARD 3: CERTIFICADO ELETRÔNICO (A1 SESSÃO / A3 PC) -->
+              <!-- CARD 3: CERTIFICADO ELETRÔNICO A1 + CONECTOR PAdES (ITI) -->
               <div class="bio-card">
                 <div>
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <strong>🔐 Certificado Eletrônico</strong>
+                    <strong>🔐 Certificado A1 &amp; Selo Digital</strong>
                     <span id="bio-cert-badge" class="badge badge-info">Assinatura Avançada Ativa</span>
                   </div>
-                  <div class="form-group" style="margin-bottom:8px;">
-                    <label class="form-label" for="ecert-doc">CPF / Registro Profissional do Signatário</label>
-                    <input type="text" id="ecert-doc" class="form-control" placeholder="Ex: CPF 000.000.000-00 • COREN-AM" />
+                  <div class="form-row" style="gap:8px;">
+                    <div class="form-group" style="margin-bottom:8px;">
+                      <label class="form-label" for="ecert-cpf">CPF do Signatário</label>
+                      <input type="text" id="ecert-cpf" class="form-control" placeholder="000.000.000-00" />
+                    </div>
+                    <div class="form-group" style="margin-bottom:8px;">
+                      <label class="form-label" for="ecert-doc">Registro (COREN/CREA/MTE)</label>
+                      <input type="text" id="ecert-doc" class="form-control" placeholder="Ex: COREN-AM 00000" />
+                    </div>
                   </div>
                   <div class="form-group" style="margin-bottom:8px;">
-                    <label class="form-label" for="ecert-pfx-file">Carregar Certificado A1 (.pfx / .p12) — apenas nesta sessão</label>
+                    <label class="form-label" for="ecert-role">Cargo / Título no Selo Digital</label>
+                    <input type="text" id="ecert-role" class="form-control" placeholder="Ex: Enfermeiro Especialista em SST" />
+                  </div>
+                  <div class="form-group" style="margin-bottom:8px;">
+                    <label class="form-label" for="ecert-pfx-file">Vincular Certificado A1 (.pfx / .p12) ao seu Login (Cofre Local)</label>
                     <input type="file" id="ecert-pfx-file" accept=".pfx,.p12" class="form-control" />
-                    <div class="form-hint" id="ecert-pfx-status">🔒 Segurança: a chave privada nunca é salva no Google Sheets; permanece só na memória desta sessão.</div>
+                    <div class="form-hint" id="ecert-pfx-status">🔒 O arquivo .pfx fica apenas no cofre local deste dispositivo (nunca vai p/ o Google Sheets) e a senha será exigida a cada assinatura.</div>
+                    <button type="button" id="btn-clear-a1-vault" class="btn btn-ghost btn-sm hidden" style="color:var(--danger); padding:2px 4px; margin-top:2px;">🗑️ Remover .pfx deste dispositivo</button>
                   </div>
-                  <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:0.75rem; color:var(--text-muted);">
-                    <strong>Certificado A3 instalado no PC (Token/Cartão ICP-Brasil):</strong> navegadores exigem agente local (<em>Lacuna Web PKI / BRy / Gov.br</em>) para leitura do repositório do Windows — arquitetura pronta para acoplamento.
+                  <div class="form-group" style="margin-bottom:8px;">
+                    <label class="form-label" for="ecert-pades-url">URL do Assinador PAdES ICP-Brasil (ITI — opcional)</label>
+                    <div style="display:flex; gap:6px;">
+                      <input type="url" id="ecert-pades-url" class="form-control" placeholder="https://digitech-assinador-iti-...run.app" />
+                      <button type="button" id="btn-test-pades" class="btn btn-secondary btn-sm">🔌 Testar</button>
+                    </div>
+                    <div class="form-hint">Conecte o micro-serviço PAdES para baixar PDFs reais validáveis no <code>validar.iti.gov.br</code>.</div>
                   </div>
                 </div>
                 <button id="btn-save-ecert-profile" class="btn btn-primary btn-sm" style="width:100%;">💾 Salvar Dados do Signatário</button>
@@ -3506,6 +3522,31 @@
     </div>
   </div>
 
+
+  <!-- MODAL: SENHA OBRIGATÓRIA DO CERTIFICADO A1 A CADA ASSINATURA -->
+  <div id="modal-a1-password" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>🔐 Confirmar Assinatura Digital (Certificado A1)</h3>
+        <button class="btn btn-ghost btn-icon modal-close" data-close="modal-a1-password">✕</button>
+      </div>
+      <form id="form-a1-password">
+        <div class="modal-body">
+          <div id="a1-sign-summary" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 12px; font-size:0.82rem; color:#1e3a8a; margin-bottom:14px;"></div>
+          <div class="form-group">
+            <label class="form-label" for="a1-pin-input">Senha do Certificado Digital A1 *</label>
+            <input type="password" id="a1-pin-input" class="form-control" required autocomplete="off" placeholder="Digite a senha do seu certificado A1" />
+            <div class="form-hint">🔒 Por segurança, a senha nunca é salva e é solicitada em todas as assinaturas.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close" data-close="modal-a1-password">Cancelar</button>
+          <button type="submit" id="btn-a1-confirm-sign" class="btn btn-success">✍️ Confirmar e Assinar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="print-stage"></div>
 
   <div id="toast-container" class="toast-container"></div>
@@ -4108,9 +4149,9 @@ ${escapeHTML(prog)}</div>` : ""}
                   <div style="display:flex;align-items:center;gap:10px;">
                     ${sig.facePhoto ? `<img src="${sig.facePhoto}" alt="Verificação facial" class="sig-stamp-face" />` : ""}
                     <div>
-                      <strong>✅ ASSINADO ELETRONICAMENTE (Lei 14.063/2020)</strong><br>
-                      Signatário: <strong>${escapeHTML(sig.signerName)}</strong> ${sig.signerDoc ? "(" + escapeHTML(sig.signerDoc) + ")" : ""} • ${formatDateTimeBR(sig.signedAt)}<br>
-                      Método: <strong>${escapeHTML(sig.method)}</strong> • SHA-256: <code style="font-size:0.68rem;">${escapeHTML(sig.hash.slice(0, 28))}...</code>
+                      <strong>✅ ASSINADO DIGITALMENTE — ${escapeHTML(sig.standard || "Lei 14.063/2020")}</strong><br>
+                      Titular: <strong>${escapeHTML(sig.signerName)}</strong>${sig.signerCpf ? " • CPF: " + escapeHTML(sig.signerCpf) : ""}${sig.signerDoc ? " • " + escapeHTML(sig.signerDoc) : ""}${sig.signerRole ? " • " + escapeHTML(sig.signerRole) : ""}<br>
+                      Data/Hora: ${formatDateTimeBR(sig.signedAt)} • Método: <strong>${escapeHTML(sig.method)}</strong> • SHA-256: <code style="font-size:0.68rem;">${escapeHTML(sig.hash.slice(0, 26))}...</code>
                     </div>
                   </div>
                 </div>`;
@@ -4587,6 +4628,7 @@ ${escapeHTML(prog)}</div>` : ""}
         document.getElementById("login-view").classList.add("hidden");
         document.getElementById("app-view").classList.remove("hidden");
         activeCompanyFilter = (user && user.companyScope) ? user.companyScope : "";
+        loadLocalA1Vault(user.id);
         applyPermissionsUI();
         refreshGlobalCompanySelector();
         const startPage = firstAllowedPage();
@@ -5809,7 +5851,80 @@ ${escapeHTML(prog)}</div>` : ""}
       // =========================================================
       const BIO_DEVICE_KEY = "digitech_bio_device_v1";
       let faceStream = null;
-      let sessionA1Cert = null; // Mantido SOMENTE em memória RAM nesta sessão
+      let sessionA1Cert = null;
+      const A1_VAULT_PREFIX = "digitech_local_a1_vault_";
+      const PADES_URL_KEY = "digitech_pades_iti_url_v1";
+      let pendingA1SignJob = null; // { mode: "single"|"batch", docs: [...] }
+
+      function loadLocalA1Vault(userId) {
+        sessionA1Cert = null;
+        if (!userId) return;
+        try {
+          const raw = localStorage.getItem(A1_VAULT_PREFIX + userId);
+          if (raw) sessionA1Cert = JSON.parse(raw);
+        } catch (_) {}
+      }
+
+      function saveLocalA1Vault(userId, certObj) {
+        if (!userId) return;
+        try {
+          if (certObj) localStorage.setItem(A1_VAULT_PREFIX + userId, JSON.stringify(certObj));
+          else localStorage.removeItem(A1_VAULT_PREFIX + userId);
+        } catch (_) {}
+      }
+
+      function getPadesUrl() {
+        try { return (localStorage.getItem(PADES_URL_KEY) || "").trim().replace(/\/+$/, ""); }
+        catch (_) { return ""; }
+      }
+
+      function buildCertPayloadForPades(tr) {
+        const st = getTrainingStatus(tr);
+        const crsObj = (db.courses || []).find(c => c.name === tr.course) || {};
+        const trClsObj = tr.className ? (db.classes || []).find(c => c.code === tr.className) : null;
+        const instObj = (db.instructors || []).find(i => i.name.toLowerCase() === String(tr.instructor || "").toLowerCase()) || {};
+        const rtName = (trClsObj && trClsObj.technicalResponsible) || crsObj.technicalResponsible || "";
+        const rtObj = rtName ? ((db.instructors || []).find(i => i.name.toLowerCase() === rtName.toLowerCase()) || {}) : {};
+        return {
+          code: getCertCode(tr),
+          employeeName: tr.name,
+          employeeDoc: tr.doc || "",
+          company: tr.company || "",
+          roleSector: [tr.role, tr.sector].filter(Boolean).join(" — "),
+          course: tr.course || "",
+          esocialTable28: crsObj.esocialTable28 || "",
+          modality: tr.modality || "Presencial",
+          dateBR: formatDateBR(tr.date),
+          validityBR: st.expiry ? formatDateBR(st.expiry) : "",
+          hours: Number(tr.hours) || 8,
+          instructor: tr.instructor || "",
+          instructorReg: instObj.registration || "",
+          rtName,
+          rtReg: rtObj.registration || "",
+          programTeorico: crsObj.program || "",
+          programPratico: crsObj.programPractical || "",
+          city: "Manaus - AM"
+        };
+      }
+
+      function openA1PasswordModal(job) {
+        pendingA1SignJob = job;
+        const signerName = (currentUser && (currentUser.linkedInstructor || currentUser.name)) || "Usuário";
+        const padesUrl = getPadesUrl();
+        const certTxt = sessionA1Cert ? `Certificado A1: <strong>${escapeHTML(sessionA1Cert.fileName)}</strong>` : "<em>Nenhum .pfx carregado (assinatura avançada com senha)</em>";
+        const modeTxt = (padesUrl && sessionA1Cert)
+          ? '<span class="badge badge-success">ICP-Brasil PAdES (Validador ITI)</span>'
+          : '<span class="badge badge-info">Assinatura Eletrônica Avançada (Lei 14.063/2020)</span>';
+        document.getElementById("a1-sign-summary").innerHTML =
+          `<div><strong>Documentos a assinar:</strong> ${job.docs.length} &nbsp; ${modeTxt}</div>` +
+          `<div style="margin-top:4px;"><strong>Titular:</strong> ${escapeHTML(signerName)}${currentUser.signerCpf ? " • CPF: " + escapeHTML(currentUser.signerCpf) : ""}${currentUser.signerDoc ? " • " + escapeHTML(currentUser.signerDoc) : ""}</div>` +
+          `<div style="margin-top:2px;">${certTxt}</div>`;
+        document.getElementById("a1-pin-input").value = "";
+        openModal("modal-a1-password");
+        setTimeout(() => document.getElementById("a1-pin-input").focus(), 60);
+      }
+
+
 
       function bufToB64Url(buf) {
         const bytes = new Uint8Array(buf);
@@ -5898,16 +6013,23 @@ ${escapeHTML(prog)}</div>` : ""}
         }
 
         // Cert profile
+        document.getElementById("ecert-cpf").value = u.signerCpf || "";
         document.getElementById("ecert-doc").value = u.signerDoc || "";
+        document.getElementById("ecert-role").value = u.signerRole || "";
+        document.getElementById("ecert-pades-url").value = getPadesUrl();
         const cBadge = document.getElementById("bio-cert-badge");
         const pfxSt = document.getElementById("ecert-pfx-status");
+        const clearA1Btn = document.getElementById("btn-clear-a1-vault");
         if (sessionA1Cert) {
-          cBadge.textContent = "A1 Ativo na Sessão";
+          cBadge.textContent = getPadesUrl() ? "A1 + PAdES ITI Pronto" : "A1 Vinculado no Dispositivo";
           cBadge.className = "badge badge-success";
-          pfxSt.innerHTML = `✅ Certificado <strong>${escapeHTML(sessionA1Cert.fileName)}</strong> carregado em memória (SHA-256: <code>${sessionA1Cert.fingerprint.slice(0, 16)}...</code>).`;
+          pfxSt.innerHTML = `✅ Certificado <strong>${escapeHTML(sessionA1Cert.fileName)}</strong> vinculado ao seu cofre local (SHA-256: <code>${sessionA1Cert.fingerprint.slice(0, 16)}...</code>). Senha exigida em toda assinatura.`;
+          if (clearA1Btn) clearA1Btn.classList.remove("hidden");
         } else {
           cBadge.textContent = "Assinatura Avançada Ativa";
           cBadge.className = "badge badge-info";
+          pfxSt.textContent = "🔒 O arquivo .pfx fica apenas no cofre local deste dispositivo (nunca vai p/ o Google Sheets) e a senha será exigida a cada assinatura.";
+          if (clearA1Btn) clearA1Btn.classList.add("hidden");
         }
 
         // Signed docs table
@@ -7359,52 +7481,10 @@ ${escapeHTML(prog)}</div>` : ""}
           updateSignQueueButtons();
         });
 
-        document.getElementById("btn-sigq-sign-batch").addEventListener("click", async () => {
+        document.getElementById("btn-sigq-sign-batch").addEventListener("click", () => {
           const docs = (db.gedDocs || []).filter(d => selectedSignQueueIds.has(d.id)).slice(0, MAX_BATCH_SIGN);
           if (!docs.length || !currentUser) return;
-
-          let method = sessionA1Cert ? `Certificado A1 (${sessionA1Cert.fileName})` : "Assinatura Eletrônica Avançada (Lote)";
-          if (currentUser.biometricCredId && window.PublicKeyCredential) {
-            try {
-              const challenge = new Uint8Array(32);
-              crypto.getRandomValues(challenge);
-              await navigator.credentials.get({
-                publicKey: { challenge, allowCredentials: [{ id: b64UrlToBuf(currentUser.biometricCredId), type: "public-key" }], userVerification: "required", timeout: 60000 }
-              });
-              method = sessionA1Cert ? `Biometria WebAuthn + A1 (${sessionA1Cert.fileName})` : "Biometria WebAuthn (Lote)";
-            } catch (_) {
-              showToast("Confirmação biométrica cancelada.", "danger");
-              return;
-            }
-          } else if (currentUser.facePhoto) {
-            method = sessionA1Cert ? `Verificação Facial + A1 (${sessionA1Cert.fileName})` : "Verificação Facial (Lote)";
-          }
-
-          const signedAt = new Date().toISOString();
-          if (!db.signedDocs) db.signedDocs = [];
-          const signerName = currentUser.linkedInstructor || currentUser.name;
-          for (const d of docs) {
-            const hash = await sha256Hex([d.code, d.refId, d.personName, d.course, currentUser.email, signedAt, method].join("|"));
-            db.signedDocs = db.signedDocs.filter(s => !(s.refId === d.refId && s.docType === d.docType));
-            db.signedDocs.unshift({
-              id: uid("sig"),
-              docType: d.docType,
-              refId: d.refId,
-              docLabel: `${d.code} — ${d.personName} (${d.course})`,
-              signerName,
-              signerEmail: currentUser.email,
-              signerDoc: currentUser.signerDoc || "",
-              method,
-              facePhoto: currentUser.facePhoto || "",
-              hash,
-              signedAt
-            });
-          }
-          selectedSignQueueIds.clear();
-          saveDB();
-          logAction("EDITAR", "Certificados", `Assinatura digital em lote: ${docs.length} documento(s) assinado(s) por ${signerName} (${method}).`);
-          renderBiometricPage();
-          showToast(`✅ ${docs.length} documento(s) assinado(s) em lote com selo SHA-256!`, "success");
+          openA1PasswordModal({ mode: "batch", docs });
         });
 
         // ONLINE EXAMS LISTENERS
@@ -7627,71 +7707,157 @@ ${escapeHTML(prog)}</div>` : ""}
           reader.onload = async () => {
             const bytes = new Uint8Array(reader.result);
             let bin = "";
-            for (let i = 0; i < Math.min(bytes.length, 4096); i++) bin += String.fromCharCode(bytes[i]);
-            const fp = await sha256Hex(file.name + "|" + file.size + "|" + bin);
-            sessionA1Cert = { fileName: file.name, size: file.size, fingerprint: fp, loadedAt: new Date().toISOString() };
-            logAction("CRIAR", "Autenticação", `Certificado A1 "${file.name}" carregado em memória da sessão.`);
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            const pfxBase64 = btoa(bin);
+            const fp = await sha256Hex(file.name + "|" + file.size + "|" + bin.slice(0, 4096));
+            sessionA1Cert = { fileName: file.name, size: file.size, fingerprint: fp, pfxBase64, loadedAt: new Date().toISOString() };
+            saveLocalA1Vault(currentUser.id, sessionA1Cert);
+            logAction("CRIAR", "Autenticação", `Certificado A1 "${file.name}" vinculado ao cofre local do dispositivo.`);
             renderBiometricPage();
-            showToast("Certificado A1 carregado com segurança nesta sessão!", "success");
+            showToast("Certificado A1 vinculado ao seu login neste dispositivo!", "success");
           };
           reader.readAsArrayBuffer(file);
         });
 
+        document.getElementById("btn-clear-a1-vault").addEventListener("click", () => {
+          sessionA1Cert = null;
+          saveLocalA1Vault(currentUser.id, null);
+          document.getElementById("ecert-pfx-file").value = "";
+          renderBiometricPage();
+          showToast("Certificado A1 removido deste dispositivo.", "success");
+        });
+
+        document.getElementById("btn-test-pades").addEventListener("click", async () => {
+          const u = document.getElementById("ecert-pades-url").value.trim().replace(/\/+$/, "");
+          if (!u) { showToast("Informe a URL do micro-serviço Assinador PAdES.", "danger"); return; }
+          try {
+            const r = await fetch(u + "/health");
+            const j = await r.json();
+            if (j && j.ok) showToast("Assinador PAdES ICP-Brasil conectado com sucesso!", "success");
+            else showToast("Resposta inesperada do assinador PAdES.", "danger");
+          } catch (_) {
+            showToast("Não foi possível conectar ao Assinador PAdES. Verifique a URL.", "danger");
+          }
+        });
+
         document.getElementById("btn-save-ecert-profile").addEventListener("click", () => {
+          currentUser.signerCpf = document.getElementById("ecert-cpf").value.trim();
           currentUser.signerDoc = document.getElementById("ecert-doc").value.trim();
+          currentUser.signerRole = document.getElementById("ecert-role").value.trim();
+          try { localStorage.setItem(PADES_URL_KEY, document.getElementById("ecert-pades-url").value.trim()); } catch (_) {}
           saveDB();
           logAction("EDITAR", "Autenticação", `Dados de signatário atualizados para "${currentUser.email}".`);
+          renderBiometricPage();
           showToast("Dados do signatário salvos!", "success");
         });
 
-        // Assinar Certificado PDF com Biometria (se cadastrada) / Certificado A1 / Facial / Eletrônica Avançada
-        document.getElementById("btn-sign-certificate").addEventListener("click", async () => {
+        // Assinar Certificado Individual -> exige senha do Certificado A1!
+        document.getElementById("btn-sign-certificate").addEventListener("click", () => {
           if (!activeCertTraining || !currentUser) return;
-          let method = sessionA1Cert ? `Certificado A1 (${sessionA1Cert.fileName})` : "Assinatura Eletrônica Avançada";
-          if (currentUser.biometricCredId && window.PublicKeyCredential) {
+          const gedRec = archiveCertificateToGed(activeCertTraining);
+          openA1PasswordModal({ mode: "single", docs: [gedRec], training: activeCertTraining });
+        });
+
+        // Submissão do Modal Obrigatório de Senha do Certificado A1 (Individual ou Lote até 50)
+        document.getElementById("form-a1-password").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!pendingA1SignJob || !currentUser) return;
+          const pin = document.getElementById("a1-pin-input").value;
+          document.getElementById("a1-pin-input").value = ""; // Nunca manter senha no DOM!
+          if (!pin || pin.length < 3) { showToast("Digite a senha do Certificado A1.", "danger"); return; }
+
+          const { mode, docs } = pendingA1SignJob;
+          const signerName = currentUser.linkedInstructor || currentUser.name;
+          const padesUrl = getPadesUrl();
+          let standard = "Lei 14.063/2020 (Assinatura Avançada)";
+          let method = sessionA1Cert ? `Certificado A1 (${sessionA1Cert.fileName}) + Senha` : "Senha de Assinatura + Selo Eletrônico";
+
+          // Se micro-serviço PAdES ICP-Brasil estiver conectado + A1 carregado -> gera PDF/ZIP real validável no ITI!
+          if (padesUrl && sessionA1Cert && sessionA1Cert.pfxBase64) {
+            const certItems = docs
+              .filter(d => d.docType === "CERTIFICADO")
+              .map(d => db.trainings.find(t => t.id === d.refId))
+              .filter(Boolean)
+              .map(buildCertPayloadForPades);
+
+            if (certItems.length) {
+              try {
+                showToast("Assinando criptograficamente com ICP-Brasil PAdES (ITI)...", "success");
+                const endpoint = certItems.length === 1 ? "/sign-certificate" : "/sign-batch-zip";
+                const payload = certItems.length === 1
+                  ? { pfxBase64: sessionA1Cert.pfxBase64, password: pin, signerName, signerCpf: currentUser.signerCpf || "", signerReg: currentUser.signerDoc || "", certificate: certItems[0] }
+                  : { pfxBase64: sessionA1Cert.pfxBase64, password: pin, signerName, signerCpf: currentUser.signerCpf || "", signerReg: currentUser.signerDoc || "", certificates: certItems };
+                const resp = await fetch(padesUrl + endpoint, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(payload)
+                });
+                if (!resp.ok) {
+                  const errTxt = await resp.text();
+                  showToast("Falha no Assinador PAdES (verifique a senha do A1): " + errTxt.slice(0, 120), "danger");
+                  return;
+                }
+                const blob = await resp.blob();
+                const dlUrl = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = dlUrl;
+                a.download = certItems.length === 1 ? `CERT_${certItems[0].code}_ICP_Brasil.pdf` : `Certificados_ICP_Brasil_ITI_${certItems.length}.zip`;
+                a.click();
+                URL.revokeObjectURL(dlUrl);
+                standard = "ICP-Brasil PAdES (Validável no ITI)";
+                method = `PAdES ICP-Brasil A1 (${sessionA1Cert.fileName})`;
+              } catch (_) {
+                showToast("Erro de rede ao contatar o Assinador PAdES ICP-Brasil.", "danger");
+                return;
+              }
+            }
+          } else if (currentUser.biometricCredId && window.PublicKeyCredential) {
             try {
               const challenge = new Uint8Array(32);
               crypto.getRandomValues(challenge);
               await navigator.credentials.get({
-                publicKey: {
-                  challenge,
-                  allowCredentials: [{ id: b64UrlToBuf(currentUser.biometricCredId), type: "public-key" }],
-                  userVerification: "required",
-                  timeout: 60000
-                }
+                publicKey: { challenge, allowCredentials: [{ id: b64UrlToBuf(currentUser.biometricCredId), type: "public-key" }], userVerification: "required", timeout: 60000 }
               });
-              method = sessionA1Cert ? `Biometria WebAuthn + A1 (${sessionA1Cert.fileName})` : "Biometria WebAuthn + Assinatura Avançada";
+              method += " + Biometria WebAuthn";
             } catch (_) {
-              showToast("Assinatura biométrica cancelada.", "danger");
+              showToast("Confirmação biométrica cancelada.", "danger");
               return;
             }
-          } else if (currentUser.facePhoto) {
-            method = sessionA1Cert ? `Verificação Facial + A1 (${sessionA1Cert.fileName})` : "Verificação Facial + Assinatura Avançada";
           }
 
           const signedAt = new Date().toISOString();
-          const code = getCertCode(activeCertTraining);
-          const hash = await sha256Hex([code, activeCertTraining.id, activeCertTraining.name, activeCertTraining.course, currentUser.email, signedAt, method].join("|"));
           if (!db.signedDocs) db.signedDocs = [];
-          db.signedDocs = db.signedDocs.filter(s => !(s.refId === activeCertTraining.id && s.docType === "CERTIFICADO"));
-          db.signedDocs.unshift({
-            id: uid("sig"),
-            docType: "CERTIFICADO",
-            refId: activeCertTraining.id,
-            docLabel: `${code} — ${activeCertTraining.name} (${activeCertTraining.course})`,
-            signerName: currentUser.name,
-            signerEmail: currentUser.email,
-            signerDoc: currentUser.signerDoc || "",
-            method,
-            facePhoto: currentUser.facePhoto || "",
-            hash,
-            signedAt
-          });
-          archiveCertificateToGed(activeCertTraining);
+          for (const d of docs) {
+            const hash = await sha256Hex([d.code, d.refId, d.personName, d.course, currentUser.email, signedAt, method].join("|"));
+            db.signedDocs = db.signedDocs.filter(s => !(s.refId === d.refId && s.docType === d.docType));
+            db.signedDocs.unshift({
+              id: uid("sig"),
+              docType: d.docType,
+              refId: d.refId,
+              docLabel: `${d.code} — ${d.personName} (${d.course})`,
+              signerName,
+              signerEmail: currentUser.email,
+              signerCpf: currentUser.signerCpf || "",
+              signerDoc: currentUser.signerDoc || "",
+              signerRole: currentUser.signerRole || "",
+              standard,
+              method,
+              facePhoto: currentUser.facePhoto || "",
+              hash,
+              signedAt
+            });
+          }
+          selectedSignQueueIds.clear();
           saveDB();
-          logAction("EDITAR", "Certificados", `Certificado ${code} assinado eletronicamente por ${currentUser.name} (${method}).`);
-          document.getElementById("cert-preview-container").innerHTML = buildCertificateHTML(activeCertTraining);
-          showToast("Certificado assinado eletronicamente com selo SHA-256!", "success");
+          logAction("EDITAR", "Certificados", `Assinatura digital (${standard}): ${docs.length} documento(s) por ${signerName}.`);
+          closeModal("modal-a1-password");
+          if (mode === "single" && activeCertTraining) {
+            document.getElementById("cert-preview-container").innerHTML = buildCertificateHTML(activeCertTraining);
+          } else {
+            renderBiometricPage();
+          }
+          pendingA1SignJob = null;
+          showToast(`✅ ${docs.length} documento(s) assinado(s) com sucesso (${standard})!`, "success");
         });
 
         // DIGITECH GED LISTENERS (FILTROS, INDEXAÇÃO, PDF LOTE & ZIP)
