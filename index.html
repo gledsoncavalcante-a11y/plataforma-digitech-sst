@@ -2171,6 +2171,30 @@
       }
     }
 
+  
+    /* === V21_FINE_TUNING_CSS === */
+    #modal-ged-viewer { z-index: 1500 !important; }
+    #page-ged .table-wrap table { width: 100%; table-layout: auto; }
+    #page-ged .ged-fname-clip {
+      max-width: 195px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    #page-ged .actions-cell {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      white-space: nowrap;
+    }
+    @media print {
+      * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+      .cert-wave-svg { display: block !important; width: 145px !important; height: 100% !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -5544,8 +5568,41 @@
         const sigImgHtml = (instObj && instObj.signatureData) ? `<img src="${instObj.signatureData}" alt="Assinatura Instrutor" class="cert-sig-img" style="max-height:32px;margin:0 0 2px;" />` : "";
 
         const crsObj = (db.courses || []).find(c => c.name === tr.course);
-        const progTeorico = progManual || (crsObj && crsObj.program) || "";
-        const progPratico = (crsObj && crsObj.programPractical) || "";
+        const DEFAULT_NR_SYLLABUS = {
+          NR20: {
+            t: "1. Inflamáveis: características, propriedades, perigos e riscos; 2. Controles coletivo e individual para trabalhos com inflamáveis; 3. Fontes de ignição e seu controle; 4. Proteção contra incêndio com inflamáveis; 5. Procedimentos em situações de emergência com inflamáveis; 6. Estudo da Norma Regulamentadora n.º 20; 7. Análise Preliminar de Perigos/Riscos: conceitos e exercícios práticos; 8. Permissão para Trabalho com Inflamáveis.",
+            p: "1. Conhecimentos e utilização dos sistemas de segurança contra incêndio com inflamáveis e procedimentos de resposta a emergências."
+          },
+          NR35: {
+            t: "1. Normas e regulamentos aplicáveis ao trabalho em altura (NR-35); 2. Análise de Risco (AR) e condições impeditivas; 3. Riscos potenciais inerentes ao trabalho em altura e medidas de prevenção e controle; 4. Sistemas, equipamentos e procedimentos de proteção coletiva (EPC) e individual (SPIQ/EPI); 5. Acidentes típicos em trabalhos em altura; 6. Condutas em situações de emergência, noções de resgate e primeiros socorros.",
+            p: "1. Inspeção de cinturão tipo paraquedista, talabarte, trava-quedas, pontos de ancoragem e simulação de procedimentos seguros."
+          },
+          NR05: {
+            t: "1. Estudo do ambiente, das condições de trabalho e dos riscos originados do processo produtivo; 2. Noções sobre acidentes e doenças relacionadas ao trabalho; 3. Metodologia de investigação e análise de acidentes; 4. Princípios gerais de higiene do trabalho e medidas de prevenção; 5. Organização da CIPA e prevenção e combate ao assédio sexual e outras formas de violência no trabalho.",
+            p: "1. Exercício prático de inspeção de segurança, elaboração de plano de ação 5W2H e condução de reuniões da CIPA."
+          },
+          NR06: {
+            t: "1. Conceito, finalidade e obrigações legais (empregador e trabalhador) conforme NR-06; 2. Certificado de Aprovação (CA) e seleção adequada por risco; 3. Uso correto, higienização, guarda, conservação e substituição de EPIs.",
+            p: "1. Demonstração prática de colocação, ajuste, inspeção e conservação dos EPIs aplicáveis à função."
+          },
+          NR10: {
+            t: "1. Introdução à segurança com eletricidade e riscos em instalações e serviços com eletricidade; 2. Técnicas de Análise de Risco e medidas de controle do risco elétrico; 3. Normas Técnicas Brasileiras (NBR 5410/14039) e regulamentações do MTE; 4. Equipamentos de proteção coletiva e individual; 5. Rotinas de trabalho, proteção e combate a incêndios e primeiros socorros.",
+            p: "1. Procedimentos de desenergização, bloqueio/etiquetagem (LOTO) e inspeção de EPIs dielétricos."
+          },
+          NR12: {
+            t: "1. Descrição e identificação dos riscos associados com cada máquina e equipamento e proteções específicas (NR-12); 2. Funcionamento das proteções, dispositivos de parada de emergência e bloqueio; 3. Método de trabalho seguro e Permissão de Trabalho.",
+            p: "1. Verificação prática de dispositivos de segurança, sinalização e operação segura em campo."
+          },
+          NR33: {
+            t: "1. Definições e reconhecimento de espaços confinados (NR-33); 2. Avaliação e controle de riscos atmosféricos, físicos, químicos e biológicos; 3. Funcionamento de equipamentos de medição e ventilação; 4. Permissão de Entrada e Trabalho (PET) e procedimentos de resgate.",
+            p: "1. Prática de monitoramento de gases, comunicação vigia/trabalhador e simulação de resgate."
+          }
+        };
+        const courseNorm = String(tr.course || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const nrFallbackKey = ["NR20","NR35","NR05","NR06","NR10","NR12","NR33"].find(k => courseNorm.includes(k));
+        const nrFb = nrFallbackKey ? DEFAULT_NR_SYLLABUS[nrFallbackKey] : null;
+        const progTeorico = progManual || (crsObj && crsObj.program) || (nrFb && nrFb.t) || "";
+        const progPratico = (crsObj && crsObj.programPractical) || (nrFb && nrFb.p) || "";
         const esocialCode = (crsObj && crsObj.esocialTable28) ? String(crsObj.esocialTable28).trim() : "";
         const trainingKind = (crsObj && crsObj.classification) ? crsObj.classification : (tr.trainingKind || "inicial / capacitação");
 
@@ -5593,20 +5650,10 @@
 
         const waveSvg = `
           <svg class="cert-wave-svg" viewBox="0 0 180 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="digGrad1" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#073B6E"/>
-                <stop offset="50%" stop-color="#0B68B8"/>
-                <stop offset="100%" stop-color="#0EA5E9"/>
-              </linearGradient>
-              <linearGradient id="digGrad2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.75"/>
-                <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.2"/>
-              </linearGradient>
-            </defs>
-            <path d="M0,0 L165,0 C95,120 75,260 95,400 C110,495 140,555 175,600 L0,600 Z" fill="url(#digGrad2)"/>
-            <path d="M0,0 L125,0 C55,130 42,270 64,410 C80,505 110,560 148,600 L0,600 Z" fill="url(#digGrad1)"/>
-            <path d="M0,0 L72,0 C28,150 22,300 44,440 C58,520 82,568 112,600 L0,600 Z" fill="#052c54" fill-opacity="0.45"/>
+            <path d="M0,0 L162,0 C95,120 75,260 95,400 C110,495 140,555 172,600 L0,600 Z" fill="#CBD5E1"/>
+            <path d="M0,0 L132,0 C62,130 46,270 68,410 C84,505 112,560 148,600 L0,600 Z" fill="#0EA5E9"/>
+            <path d="M0,0 L114,0 C48,135 36,275 58,415 C74,508 100,562 132,600 L0,600 Z" fill="#0B68B8"/>
+            <path d="M0,0 L68,0 C26,150 20,300 42,440 C56,520 80,568 108,600 L0,600 Z" fill="#073B6E"/>
           </svg>`;
 
         const customTpl = typeof resolveCertificateBgTemplate === "function" ? resolveCertificateBgTemplate(tr, compObj) : null;
@@ -8276,7 +8323,7 @@
           return `
             <tr>
               <td class="cb-cell"><input type="checkbox" class="ged-row-cb" data-id="${d.id}" ${selectedGedIds.has(d.id) ? "checked" : ""} /></td>
-              <td><span class="badge badge-primary">${escapeHTML(d.code)}</span><div style="font-size:0.71rem;color:var(--text-muted);margin-top:2px;">${escapeHTML(d.fileName)}</div></td>
+              <td><span class="badge badge-primary">${escapeHTML(d.code)}</span><div class="ged-fname-clip" title="${escapeHTML(d.fileName)}">${escapeHTML(d.fileName)}</div></td>
               <td>
                 <span class="badge ${tl[1]}">${tl[0]}</span>
                 ${(() => { const isSig = (db.signedDocs || []).some(s => s.refId === d.refId && s.docType === d.docType); return isSig ? '<div style="margin-top:3px;"><span class="badge badge-success" style="font-size:0.68rem;">✅ Assinado</span></div>' : '<div style="margin-top:3px;"><span class="badge badge-warning" style="font-size:0.68rem;">⏳ Pendente</span></div>'; })()}
@@ -8286,7 +8333,8 @@
               <td>${escapeHTML(d.course || "—")}${d.instructor ? `<div style="font-size:0.72rem;color:var(--text-muted);">👨‍🏫 ${escapeHTML(d.instructor)}</div>` : ""}</td>
               <td style="white-space:nowrap;">${formatDateBR(d.docDate)}</td>
               <td><div class="actions-cell">
-                <button class="btn btn-primary btn-sm btn-ged-open" data-id="${d.id}" title="Visualizar no app, baixar PDF/Word, editar ou excluir">👁️ Visualizar</button>
+                <button class="btn btn-primary btn-sm btn-ged-open" data-id="${d.id}" title="Visualizar no app, editar ou excluir">👁️ Visualizar</button>
+                <button class="btn btn-secondary btn-sm btn-ged-pdf" data-id="${d.id}" title="Abrir / Baixar PDF direto">🖨️ PDF</button>
                 <button class="btn btn-secondary btn-sm btn-ged-word" data-id="${d.id}" title="Baixar em Word (.doc)">📝 Word</button>
                 <button class="btn btn-secondary btn-sm btn-ged-del" data-id="${d.id}" style="color:#dc2626;border-color:#fecaca;" title="Excluir arquivo do GED">🗑️</button>
               </div></td>
@@ -11280,6 +11328,12 @@
         const tbody = document.getElementById("ged-table-body");
         if (tbody) {
           tbody.addEventListener("click", (e) => {
+            const pBtn = e.target.closest(".btn-ged-pdf");
+            if (pBtn) {
+              const doc = (db.gedDocs || []).find(d => d.id === pBtn.getAttribute("data-id"));
+              if (doc) triggerStagePrint(renderGedDocumentHTMLWithOverrides(doc), "Digitech GED", `PDF GED: ${doc.fileName}`);
+              return;
+            }
             const wBtn = e.target.closest(".btn-ged-word");
             if (wBtn) {
               const doc = (db.gedDocs || []).find(d => d.id === wBtn.getAttribute("data-id"));
@@ -12133,6 +12187,32 @@
             if (!ord) return;
             ord.status = "PAGO";
             ord.paidAt = new Date().toISOString();
+            // Auto-register buyer company & employee if not yet in base catalogs
+            const buyerComp = ord.company || "Venda Direta EAD";
+            if (buyerComp && !db.companies.some(c => c.name.toLowerCase() === buyerComp.toLowerCase())) {
+              db.companies.unshift({ id: uid("comp"), name: buyerComp, group: "Clientes EAD", cnpj: "", city: "", contact: ord.buyerName, active: true });
+            }
+            if (!Array.isArray(db.employees)) db.employees = [];
+            const cleanBuyerDoc = String(ord.buyerDoc || "").replace(/\D/g, "");
+            const empExists = db.employees.some(e =>
+              (ord.buyerEmail && e.email && e.email.toLowerCase() === ord.buyerEmail.toLowerCase()) ||
+              (cleanBuyerDoc && String(e.cpf || "").replace(/\D/g, "") === cleanBuyerDoc)
+            );
+            if (!empExists) {
+              db.employees.unshift({
+                id: uid("emp"),
+                name: ord.buyerName,
+                cpf: ord.buyerDoc || "",
+                matricula: "",
+                email: ord.buyerEmail || "",
+                phone: ord.phone || "",
+                company: buyerComp,
+                sector: "",
+                role: "",
+                admissionDate: new Date().toISOString().slice(0, 10),
+                status: "Ativo"
+              });
+            }
             // Auto-enroll buyer into trainings for each item
             let enrolled = 0;
             (ord.items || []).forEach(it => {
