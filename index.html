@@ -2341,6 +2341,21 @@
           </div>
         </div>
 
+        <!-- PILAR COMERCIAL: VENDAS & LOJA EAD -->
+        <div class="nav-pillar" data-pillar="comercial-ead">
+          <button type="button" class="nav-pillar-header">
+            <span>🛒</span> <span>Comercial EAD</span> <span class="nav-pillar-chevron">▸</span>
+          </button>
+          <div class="nav-pillar-children">
+            <button class="nav-btn nav-subbtn" data-page="comercial-ead" data-perm="acessos.gerenciar" data-label="Vendas Loja EAD Produtos Preços Cupons Pedidos Faturamento">
+              <span>💰</span> Painel de Vendas &amp; Produtos
+            </button>
+            <a href="./ead.html" target="_blank" rel="noopener" class="nav-subbtn" style="text-decoration:none;" data-perm="dashboard.ver">
+              <span>🌐</span> Abrir Vitrine Pública (EAD) ↗
+            </a>
+          </div>
+        </div>
+
         <!-- PILAR 6: RELATÓRIOS -->
         <div class="nav-pillar" data-pillar="relatorios">
           <button type="button" class="nav-pillar-header">
@@ -3853,6 +3868,94 @@
             </div>
 
             <div id="modules-hub-grid" class="modules-grid"></div>
+          </div>
+        </section>
+
+      
+        <!-- PAGE: COMERCIAL EAD (VENDAS, PRODUTOS, MÓDULOS, CUPONS E PEDIDOS) -->
+        <section id="page-comercial-ead" class="page-section hidden">
+          <div class="card" style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <h2 style="margin:0;font-size:1.25rem;color:#073B6E;">🛒 Comercial EAD — Loja de Treinamentos Digitech</h2>
+              <p style="margin:3px 0 0;font-size:0.84rem;color:#64748b;">Gerencie preços, módulos com links de vídeo (YouTube/Vimeo), cupons de desconto e liberação de matrículas dos pedidos feitos na vitrine pública.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="./ead.html" target="_blank" rel="noopener" class="btn btn-secondary">🌐 Abrir Vitrine Pública (ead.html) ↗</a>
+              <button type="button" id="btn-ead-new-prod" class="btn btn-primary">+ Novo Produto / Curso</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="ead-comm-kpis" style="margin-bottom:16px;"></div>
+
+          <div class="card">
+            <div class="tabs-bar" style="margin-bottom:14px;">
+              <button type="button" class="tab-btn active" data-eadtab="et-orders">📦 Pedidos &amp; Vendas (<span id="cnt-ead-orders">0</span>)</button>
+              <button type="button" class="tab-btn" data-eadtab="et-products">📚 Produtos, Preços &amp; Vídeos (<span id="cnt-ead-products">0</span>)</button>
+              <button type="button" class="tab-btn" data-eadtab="et-coupons">🏷️ Cupons de Desconto (<span id="cnt-ead-coupons">0</span>)</button>
+            </div>
+
+            <div id="et-orders" class="eadtab-content">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Pedido / Data</th>
+                      <th>Comprador / Empresa</th>
+                      <th>Itens (Qtd)</th>
+                      <th>Pagamento</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ead-orders-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="et-products" class="eadtab-content hidden">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>NR / Curso (Produto)</th>
+                      <th>CH / Validade</th>
+                      <th>Módulos / Vídeos</th>
+                      <th>Preço (R$)</th>
+                      <th>Status</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ead-products-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="et-coupons" class="eadtab-content hidden">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:end;">
+                <input type="text" id="ead-cp-code" class="form-control" style="max-width:180px;text-transform:uppercase;" placeholder="Código (ex: MUCURIPE10)" />
+                <select id="ead-cp-type" class="form-control" style="max-width:170px;">
+                  <option value="PERCENT">Desconto (%)</option>
+                  <option value="FIXED">Valor Fixo (R$)</option>
+                </select>
+                <input type="number" id="ead-cp-val" class="form-control" style="max-width:130px;" min="1" step="0.5" placeholder="Valor" />
+                <button type="button" id="btn-ead-add-coupon" class="btn btn-primary btn-sm">+ Criar Cupom</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Código</th>
+                      <th>Tipo</th>
+                      <th>Valor</th>
+                      <th>Status</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ead-coupons-tbody"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -6047,6 +6150,7 @@
           lixeira: "lixeira.restaurar",
           logs: "logs.ver",
           nuvem: "acessos.gerenciar",
+          "comercial-ead": "acessos.gerenciar",
           modulos: "dashboard.ver"
         };
         if (!hasPerm(permMap[page])) {
@@ -6073,6 +6177,7 @@
           lixeira: "Lixeira do Sistema (Retenção de 30 Dias)",
           logs: "Logs de Auditoria do Sistema",
           nuvem: "Banco de Dados em Nuvem (Google Sheets)",
+          "comercial-ead": "Comercial EAD — Vendas, Produtos & Cupons",
           modulos: "Central de Módulos — Plataforma Digitech SST"
         };
         document.getElementById("page-title").textContent = titles[page] || "Sistema";
@@ -6104,6 +6209,7 @@
         else if (currentPage === "lixeira") renderTrashPage();
         else if (currentPage === "logs") renderLogsPage();
         else if (currentPage === "nuvem") renderCloudPage();
+        else if (currentPage === "comercial-ead") renderComercialEadPage();
         else if (currentPage === "modulos") renderModulesPage();
       }
 
@@ -7964,6 +8070,62 @@
         <button type="button" id="btn-favs-reset-default" class="btn btn-secondary">↺ Padrão</button>
         <button type="button" id="btn-favs-save-custom" class="btn btn-primary">💾 Salvar Atalhos</button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: PRODUTO EAD & EDITOR DE MÓDULOS / LINKS DE VÍDEO -->
+  <div id="modal-ead-product" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:720px;">
+      <div class="modal-header">
+        <h3 id="modal-ead-prod-title">📚 Produto EAD — Preço &amp; Módulos</h3>
+        <button type="button" class="btn-icon" onclick="document.getElementById('modal-ead-product').classList.add('hidden')">✕</button>
+      </div>
+      <form id="form-ead-product">
+        <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;">
+          <input type="hidden" id="ep-id" />
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ep-title">Título do Produto na Vitrine *</label>
+              <input type="text" id="ep-title" class="form-control" required placeholder="Ex: NR 20 – Intermediário – Classe 1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ep-nr">Selo / NR *</label>
+              <input type="text" id="ep-nr" class="form-control" required placeholder="Ex: NR 20" />
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="ep-price">Preço de Venda (R$) *</label>
+              <input type="number" id="ep-price" class="form-control" step="0.01" min="0" required placeholder="119.00" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ep-hours">Carga Horária (h)</label>
+              <input type="number" id="ep-hours" class="form-control" min="1" value="16" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ep-val">Validade (meses)</label>
+              <input type="number" id="ep-val" class="form-control" min="1" value="24" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ep-paylink">Link de Pagamento PIX / Cartão (Asaas, Mercado Pago ou Stripe — opcional)</label>
+            <input type="url" id="ep-paylink" class="form-control" placeholder="https://www.asaas.com/c/..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ep-summary">Descrição Comercial do Curso</label>
+            <textarea id="ep-summary" class="form-control" rows="2" placeholder="Resumo exibido na vitrine pública"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ep-modules">Módulos &amp; Links de Vídeo (1 por linha no formato: <code>Título do Módulo | Link YouTube/Vimeo | Descrição</code>)</label>
+            <textarea id="ep-modules" class="form-control" rows="6" placeholder="01. Introdução à NR-20 | https://youtu.be/xxxxx | Conceitos iniciais e responsabilidades"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-ead-product').classList.add('hidden')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">💾 Salvar Produto na Vitrine</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -11777,6 +11939,236 @@
             showToast("Atalhos padrão restaurados!", "info");
           });
         }
+      })();
+
+
+      /* === V20_EAD_COMMERCIAL === */
+      function ensureEadArrays() {
+        if (!db) return;
+        if (!Array.isArray(db.eadProducts)) db.eadProducts = [];
+        if (!Array.isArray(db.eadCoupons)) db.eadCoupons = [];
+        if (!Array.isArray(db.eadOrders)) db.eadOrders = [];
+      }
+
+      function fmtBRL(v) {
+        return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+
+      function renderComercialEadPage() {
+        ensureEadArrays();
+        const orders = db.eadOrders;
+        const prods = db.eadProducts;
+        const coupons = db.eadCoupons;
+
+        document.getElementById("cnt-ead-orders").textContent = String(orders.length);
+        document.getElementById("cnt-ead-products").textContent = String(prods.length);
+        document.getElementById("cnt-ead-coupons").textContent = String(coupons.length);
+
+        const paidOrders = orders.filter(o => o.status === "PAGO");
+        const grossRev = paidOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+        const pendingOrders = orders.filter(o => o.status !== "PAGO").length;
+
+        document.getElementById("ead-comm-kpis").innerHTML = `
+          <div class="kpi-card kpi-success"><div class="kpi-label">Receita Confirmada</div><div class="kpi-value">${fmtBRL(grossRev)}</div><div class="kpi-sub">${paidOrders.length} venda(s) paga(s)</div></div>
+          <div class="kpi-card kpi-warning"><div class="kpi-label">Pedidos Aguardando</div><div class="kpi-value">${pendingOrders}</div><div class="kpi-sub">Prontos p/ confirmar</div></div>
+          <div class="kpi-card kpi-info"><div class="kpi-label">Produtos na Vitrine</div><div class="kpi-value">${prods.length || "6 (Padrão)"}</div><div class="kpi-sub">Cursos comercializáveis</div></div>
+          <div class="kpi-card"><div class="kpi-label">Cupons Ativos</div><div class="kpi-value">${coupons.filter(c => c.active !== false).length}</div><div class="kpi-sub">Campanhas comerciais</div></div>
+        `;
+
+        // Orders Table
+        const oBody = document.getElementById("ead-orders-tbody");
+        oBody.innerHTML = orders.length ? orders.map(o => {
+          const isPaid = o.status === "PAGO";
+          const itemsDesc = (o.items || []).map(i => `${i.qty || 1}x ${i.title}`).join(", ");
+          return `<tr>
+            <td><strong>#${escapeHTML(String(o.id).slice(-6).toUpperCase())}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${formatDateTimeBR(o.createdAt)}</div></td>
+            <td><strong>${escapeHTML(o.buyerName)}</strong><div style="font-size:0.73rem;color:var(--text-muted);">${escapeHTML(o.buyerEmail)} • ${escapeHTML(o.company || o.buyerDoc || "")}</div></td>
+            <td style="font-size:0.8rem;">${escapeHTML(itemsDesc)}</td>
+            <td><span class="badge badge-info">${escapeHTML(o.paymentMethod || "PIX")}</span></td>
+            <td><strong>${fmtBRL(o.total)}</strong></td>
+            <td><span class="badge ${isPaid ? "badge-success" : "badge-warning"}">${isPaid ? "✅ Pago & Liberado" : "⏳ Aguardando"}</span></td>
+            <td><div class="actions-cell">
+              ${!isPaid ? `<button type="button" class="btn btn-success btn-sm btn-ead-approve-order" data-id="${o.id}">✅ Confirmar &amp; Matricular</button>` : ""}
+              <button type="button" class="btn btn-danger btn-sm btn-ead-del-order" data-id="${o.id}">🗑️</button>
+            </div></td>
+          </tr>`;
+        }).join("") : '<tr><td colspan="7" class="empty-state">Nenhum pedido recebido na vitrine ainda. Compartilhe o link <strong>ead.html</strong> com seus clientes!</td></tr>';
+
+        // Products Table
+        const pBody = document.getElementById("ead-products-tbody");
+        pBody.innerHTML = prods.length ? prods.map(p => `<tr>
+          <td><span class="badge badge-primary">${escapeHTML(p.nrTag || "SST")}</span> <strong>${escapeHTML(p.title)}</strong></td>
+          <td>${p.hours || 8}h • ${p.validityMonths || 24}m</td>
+          <td>${(p.modules || []).length} módulo(s)</td>
+          <td><strong>${fmtBRL(p.price)}</strong></td>
+          <td><span class="badge ${p.active !== false ? "badge-success" : "badge-neutral"}">${p.active !== false ? "Ativo" : "Oculto"}</span></td>
+          <td><div class="actions-cell">
+            <button type="button" class="btn btn-secondary btn-sm btn-ead-edit-prod" data-id="${p.id}">Editar</button>
+            <button type="button" class="btn btn-danger btn-sm btn-ead-del-prod" data-id="${p.id}">Excluir</button>
+          </div></td>
+        </tr>`).join("") : '<tr><td colspan="6" class="empty-state">A vitrine pública já está rodando com o catálogo padrão (NR-20, NR-35 e NR-05). Clique em <strong>+ Novo Produto / Curso</strong> acima para personalizar preços e colar seus links de vídeo!</td></tr>';
+
+        // Coupons Table
+        const cBody = document.getElementById("ead-coupons-tbody");
+        cBody.innerHTML = coupons.length ? coupons.map(c => `<tr>
+          <td><strong>${escapeHTML(c.code)}</strong></td>
+          <td>${c.type === "PERCENT" ? "Percentual (%)" : "Valor Fixo (R$)"}</td>
+          <td><strong>${c.type === "PERCENT" ? c.value + "%" : fmtBRL(c.value)}</strong></td>
+          <td><span class="badge badge-success">Ativo</span></td>
+          <td><button type="button" class="btn btn-danger btn-sm btn-ead-del-coupon" data-id="${c.id}">Excluir</button></td>
+        </tr>`).join("") : '<tr><td colspan="5" class="empty-state">Nenhum cupom cadastrado.</td></tr>';
+      }
+
+      function openEadProductModal(prodId) {
+        ensureEadArrays();
+        const p = prodId ? db.eadProducts.find(x => x.id === prodId) : null;
+        document.getElementById("modal-ead-prod-title").textContent = p ? "✏️ Editar Produto EAD" : "📚 Novo Produto EAD";
+        document.getElementById("ep-id").value = p ? p.id : "";
+        document.getElementById("ep-title").value = p ? (p.title || "") : "";
+        document.getElementById("ep-nr").value = p ? (p.nrTag || "") : "NR 20";
+        document.getElementById("ep-price").value = p ? (p.price || 0) : 119;
+        document.getElementById("ep-hours").value = p ? (p.hours || 8) : 16;
+        document.getElementById("ep-val").value = p ? (p.validityMonths || 24) : 24;
+        document.getElementById("ep-paylink").value = p ? (p.payLink || "") : "";
+        document.getElementById("ep-summary").value = p ? (p.summary || "") : "";
+        document.getElementById("ep-modules").value = p && Array.isArray(p.modules)
+          ? p.modules.map(m => `${m.title || ""} | ${m.videoUrl || ""} | ${m.desc || ""}`).join("\n")
+          : "01. Introdução à Norma | | Conceitos iniciais e responsabilidades\n02. Riscos e Medidas de Controle | | Procedimentos seguros e EPIs";
+        document.getElementById("modal-ead-product").classList.remove("hidden");
+      }
+
+      (function initV20EadCommercial() {
+        document.querySelectorAll("[data-eadtab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const tgt = btn.getAttribute("data-eadtab");
+            document.querySelectorAll("[data-eadtab]").forEach(b => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".eadtab-content").forEach(c => c.classList.toggle("hidden", c.id !== tgt));
+          });
+        });
+
+        const newBtn = document.getElementById("btn-ead-new-prod");
+        if (newBtn) newBtn.addEventListener("click", () => openEadProductModal(null));
+
+        const pForm = document.getElementById("form-ead-product");
+        if (pForm) {
+          pForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            ensureEadArrays();
+            const id = document.getElementById("ep-id").value;
+            const modLines = (document.getElementById("ep-modules").value || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const modules = modLines.map(line => {
+              const parts = line.split("|").map(s => s.trim());
+              return { title: parts[0] || "Módulo", videoUrl: parts[1] || "", desc: parts[2] || "" };
+            });
+            const rec = {
+              id: id || uid("prod"),
+              title: document.getElementById("ep-title").value.trim(),
+              courseName: document.getElementById("ep-title").value.trim(),
+              nrTag: document.getElementById("ep-nr").value.trim(),
+              price: Number(document.getElementById("ep-price").value || 0),
+              hours: Number(document.getElementById("ep-hours").value || 8),
+              validityMonths: Number(document.getElementById("ep-val").value || 24),
+              payLink: document.getElementById("ep-paylink").value.trim(),
+              summary: document.getElementById("ep-summary").value.trim(),
+              modality: "Online (EAD)",
+              active: true,
+              featured: true,
+              modules
+            };
+            if (id) {
+              const idx = db.eadProducts.findIndex(x => x.id === id);
+              if (idx >= 0) db.eadProducts[idx] = rec;
+            } else {
+              db.eadProducts.unshift(rec);
+            }
+            saveDB();
+            document.getElementById("modal-ead-product").classList.add("hidden");
+            renderComercialEadPage();
+            showToast("Produto salvo e sincronizado com a vitrine EAD!", "success");
+          });
+        }
+
+        const pTbody = document.getElementById("ead-products-tbody");
+        if (pTbody) pTbody.addEventListener("click", (e) => {
+          const ed = e.target.closest(".btn-ead-edit-prod");
+          if (ed) { openEadProductModal(ed.getAttribute("data-id")); return; }
+          const dl = e.target.closest(".btn-ead-del-prod");
+          if (dl && confirm("Remover este produto da vitrine?")) {
+            db.eadProducts = (db.eadProducts || []).filter(p => p.id !== dl.getAttribute("data-id"));
+            saveDB();
+            renderComercialEadPage();
+          }
+        });
+
+        const addCp = document.getElementById("btn-ead-add-coupon");
+        if (addCp) addCp.addEventListener("click", () => {
+          ensureEadArrays();
+          const code = (document.getElementById("ead-cp-code").value || "").trim().toUpperCase();
+          const type = document.getElementById("ead-cp-type").value;
+          const val = Number(document.getElementById("ead-cp-val").value || 0);
+          if (!code || val <= 0) { showToast("Informe código e valor do cupom.", "warning"); return; }
+          db.eadCoupons.unshift({ id: uid("cp"), code, type, value: val, active: true });
+          document.getElementById("ead-cp-code").value = "";
+          document.getElementById("ead-cp-val").value = "";
+          saveDB();
+          renderComercialEadPage();
+          showToast("Cupom " + code + " criado!", "success");
+        });
+
+        const cTbody = document.getElementById("ead-coupons-tbody");
+        if (cTbody) cTbody.addEventListener("click", (e) => {
+          const dl = e.target.closest(".btn-ead-del-coupon");
+          if (dl) {
+            db.eadCoupons = (db.eadCoupons || []).filter(c => c.id !== dl.getAttribute("data-id"));
+            saveDB();
+            renderComercialEadPage();
+          }
+        });
+
+        const oTbody = document.getElementById("ead-orders-tbody");
+        if (oTbody) oTbody.addEventListener("click", (e) => {
+          const app = e.target.closest(".btn-ead-approve-order");
+          if (app) {
+            const ord = (db.eadOrders || []).find(o => o.id === app.getAttribute("data-id"));
+            if (!ord) return;
+            ord.status = "PAGO";
+            ord.paidAt = new Date().toISOString();
+            // Auto-enroll buyer into trainings for each item
+            let enrolled = 0;
+            (ord.items || []).forEach(it => {
+              db.trainings.unshift({
+                id: uid("tr"),
+                name: ord.buyerName,
+                doc: ord.buyerDoc || "",
+                company: ord.company || "Venda Direta EAD",
+                sector: "",
+                role: "",
+                course: it.title,
+                className: "EAD-" + new Date().toISOString().slice(0, 7).replace("-", ""),
+                modality: "Online (EAD)",
+                type: "AGENDADO",
+                date: new Date().toISOString().slice(0, 10),
+                validityMonths: 24,
+                hours: 8,
+                instructor: "Equipe SST — Digitech Ocupacional",
+                progress: 0,
+                notes: "Pedido EAD #" + String(ord.id).slice(-6).toUpperCase() + " | E-mail: " + ord.buyerEmail
+              });
+              enrolled++;
+            });
+            saveDB();
+            if (typeof logAction === "function") logAction("CRIAR", "Comercial EAD", `Confirmou pedido #${String(ord.id).slice(-6).toUpperCase()} e liberou ${enrolled} matrícula(s).`);
+            renderComercialEadPage();
+            showToast(`Pagamento confirmado e ${enrolled} matrícula(s) liberada(s) no portal do aluno!`, "success");
+            return;
+          }
+          const dl = e.target.closest(".btn-ead-del-order");
+          if (dl && confirm("Excluir este pedido?")) {
+            db.eadOrders = (db.eadOrders || []).filter(o => o.id !== dl.getAttribute("data-id"));
+            saveDB();
+            renderComercialEadPage();
+          }
+        });
       })();
 
       window.navigateTo = navigateTo;
