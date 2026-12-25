@@ -2598,21 +2598,12 @@
                 <div class="card-subtitle">Treinamentos vencidos, a vencer nos próximos 60 dias ou agendados — com reciclagem em 1 clique</div>
               </div>
             </div>
-            <div id="tr-bulk-bar" class="bulk-bar hidden">
-              <span id="tr-bulk-count">0 registro(s) selecionado(s)</span>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <input type="number" id="tr-bulk-pct-val" class="form-control" min="0" max="100" value="100" style="width:74px; padding:4px 8px; font-size:0.8rem;" title="Novo % de progresso" />
-                <button id="btn-tr-bulk-progress" class="btn btn-success btn-sm">📈 Aplicar Progresso (%)</button>
-                <button id="btn-tr-bulk-clear" class="btn btn-secondary btn-sm">Desmarcar</button>
-                <button id="btn-tr-bulk-trash" class="btn btn-danger btn-sm">🗑️ Lixeira (30d)</button>
-              </div>
-            </div>
 
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th class="cb-cell"><input type="checkbox" id="tr-select-all" title="Selecionar todos visíveis" /></th>
+                    
                     <th>Colaborador</th>
                     <th>Empresa / Setor</th>
                     <th>Curso / Turma</th>
@@ -2663,10 +2654,21 @@
               </select>
             </div>
 
+            <div id="tr-bulk-bar" class="bulk-bar hidden">
+              <span id="tr-bulk-count">0 registro(s) selecionado(s)</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <input type="number" id="tr-bulk-pct-val" class="form-control" min="0" max="100" value="100" style="width:74px; padding:4px 8px; font-size:0.8rem;" title="Novo % de progresso" />
+                <button id="btn-tr-bulk-progress" class="btn btn-success btn-sm">📈 Aplicar Progresso (%)</button>
+                <button id="btn-tr-bulk-clear" class="btn btn-secondary btn-sm">Desmarcar</button>
+                <button id="btn-tr-bulk-trash" class="btn btn-danger btn-sm">🗑️ Lixeira (30d)</button>
+              </div>
+            </div>
+
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
+                    <th class="cb-cell"><input type="checkbox" id="tr-select-all" title="Selecionar todos visíveis" /></th>
                     <th>Colaborador</th>
                     <th>Empresa / Setor / Cargo</th>
                     <th>Curso / Turma</th>
@@ -3179,7 +3181,7 @@
             <!-- CURSOS -->
             
             <!-- ABA: FUNCIONÁRIOS -->
-            <div id="bt-employees" class="basetab-panel hidden">
+            <div id="bt-employees" class="basetab-content hidden">
               <div class="toolbar" style="margin-bottom:12px;">
                 <input type="text" id="emp-filter-search" class="form-control search-input" placeholder="Buscar funcionário por nome, CPF, matrícula ou e-mail..." />
                 <select id="emp-filter-company" class="form-control"><option value="">Todas as empresas</option></select>
@@ -10359,10 +10361,9 @@
         } catch (_) {}
       }
 
-      init();
-    })();
-  
-      // === V12_ERP_NAV_JS ===
+
+      // === V19: ALL UPGRADE MODULES MERGED INSIDE MAIN CLOSURE ===
+// === V12_ERP_NAV_JS ===
       const V12_ALL_SCREENS = [
         { key: "cadastros-base:bt-classes", page: "cadastros-base", subtab: "bt-classes", icon: "👥", title: "Turmas", desc: "Agenda, matrículas e listas de presença", perm: "cadastros_base.gerenciar" },
         { key: "treinamentos", page: "treinamentos", icon: "🎓", title: "Treinamentos", desc: "Controle de colaboradores e reciclagens", perm: "cadastros.ver" },
@@ -11778,6 +11779,10 @@
         }
       })();
 
-    </script>
+      window.navigateTo = navigateTo;
+      window.closeAllTopbarDropdowns = closeAllTopbarDropdowns;
+      init();
+    })();
+  </script>
 </body>
 </html>
