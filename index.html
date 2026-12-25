@@ -5301,41 +5301,68 @@
         }
       }
 
+      /* === V18_SYNC_RESILIENCE === */
       async function cloudPull(silent) {
-        if (!cloudCfg.url) { if (!silent) showToast("Configure a URL do Banco em Nuvem primeiro.", "danger"); return false; }
+        const targetUrl = (cloudCfg && cloudCfg.url) || DEFAULT_CLOUD_URL;
+        if (!targetUrl) { if (!silent) showToast("Configure a URL do Banco em Nuvem primeiro.", "danger"); return false; }
         setCloudPillBusy("☁️ Carregando da nuvem...");
+        let data = null;
         try {
-          const sep = cloudCfg.url.includes("?") ? "&" : "?";
-          const res = await fetch(cloudCfg.url + sep + "action=pull&token=" + encodeURIComponent(cloudCfg.token || ""));
-          const data = await res.json();
-          if (!data || !data.ok) {
+          const sep = targetUrl.includes("?") ? "&" : "?";
+          const reqUrl = targetUrl + sep + "action=pull&token=" + encodeURIComponent((cloudCfg && cloudCfg.token) || "") + "&_t=" + Date.now();
+          let res;
+          try {
+            res = await fetch(reqUrl, { method: "GET", mode: "cors", redirect: "follow", cache: "no-store" });
+          } catch (firstErr) {
+            // Automatic 1-retry for Google Apps Script cold-start / transient redirect
+            await new Promise(r => setTimeout(r, 1400));
+            res = await fetch(reqUrl + "r", { method: "GET", mode: "cors", redirect: "follow", cache: "no-store" });
+          }
+          const rawTxt = await res.text();
+          try {
+            data = JSON.parse(rawTxt);
+          } catch (parseErr) {
             updateCloudUI();
-            if (!silent) showToast("Erro ao baixar: " + ((data && data.error) || "Falha"), "danger");
+            if (!silent) showToast("Resposta inesperada do Apps Script (HTTP " + res.status + "). Verifique se a implantação está como 'Qualquer pessoa'.", "danger");
             return false;
           }
-          if (data.empty || !data.data) {
-            updateCloudUI();
-            if (!silent) showToast("A planilha na nuvem ainda está vazia. Use 'Enviar Dados' primeiro.", "danger");
-            return false;
-          }
+        } catch (netErr) {
+          updateCloudUI();
+          if (!silent) showToast("Erro de conexão com o Google Sheets: " + (netErr && netErr.message ? netErr.message : "verifique sua internet ou a URL do Apps Script."), "danger");
+          return false;
+        }
+
+        if (!data || !data.ok) {
+          updateCloudUI();
+          if (!silent) showToast("Erro ao baixar: " + ((data && data.error) || "Falha"), "danger");
+          return false;
+        }
+        if (data.empty || !data.data) {
+          updateCloudUI();
+          if (!silent) showToast("A planilha na nuvem ainda está vazia. Use 'Enviar Dados' primeiro.", "danger");
+          return false;
+        }
+
+        try {
           migrateDB(data.data);
           db = data.data;
           purgeExpiredTrash();
-          cloudCfg.lastSync = data.updatedAt || new Date().toISOString();
+          cloudCfg.lastSync = (typeof data.updatedAt === "string" && data.updatedAt) ? data.updatedAt : new Date().toISOString();
           saveDB(true);
           saveCloudConfig();
           if (currentUser) {
-            const refreshedUser = db.users.find(u => u.id === currentUser.id && u.active);
+            const refreshedUser = (db.users || []).find(u => u.id === currentUser.id && u.active);
             if (refreshedUser) currentUser = refreshedUser;
             applyPermissionsUI();
             renderCurrentPage();
           }
           if (!silent) showToast("Dados atualizados da nuvem (Google Sheets)!", "success");
           return true;
-        } catch (_) {
+        } catch (uiErr) {
+          console.error("Erro ao renderizar dados sincronizados:", uiErr);
           updateCloudUI();
-          if (!silent) showToast("Erro de rede ao baixar dados da nuvem.", "danger");
-          return false;
+          if (!silent) showToast("Dados baixados, mas houve um aviso na tela (" + (uiErr && uiErr.message ? uiErr.message : "atualize a página") + ").", "warning");
+          return true;
         }
       }
 
