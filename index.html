@@ -2574,7 +2574,7 @@
         </div>
 
         <!-- PILAR COMERCIAL: VENDAS & LOJA EAD -->
-        <div class="nav-pillar" data-pillar="comercial-ead">
+        <div class="nav-pillar" data-pillar="comercial-ead" style="display:none !important;">
           <button type="button" class="nav-pillar-header">
             <span>💰</span> <span>Financeiro &amp; Comercial</span> <span class="nav-pillar-chevron">▸</span>
           </button>
@@ -2670,9 +2670,18 @@
         </div>
         <div class="topbar-actions">
           <a href="hub.html" class="btn btn-outline btn-sm" style="text-decoration:none;white-space:nowrap;border-color:#0B68B8;color:#0B68B8;font-weight:700;" title="Abrir Central de Plataformas para alternar entre ERP, Studio, Financeiro, Vitrine e Aluno">⊞ Portais</a>
-          <div id="client-context-bar" class="client-context-bar" title="Alternar visualização entre Todas as Empresas ou um Cliente/Grupo específico">
+          <a href="ead.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="text-decoration:none;white-space:nowrap;border-color:#d97706;color:#b45309;font-weight:700;" title="Abrir Vitrine Pública de Cursos EAD">🛒 Vitrine EAD</a>
+          <div id="client-context-bar" class="client-context-bar" style="position:relative;" title="Pesquisar e alternar por Nome da Empresa, Grupo ou CNPJ">
             <span class="client-context-label">🏢 Cliente:</span>
-            <select id="global-company-select" class="client-context-select" aria-label="Filtrar visualização por empresa"></select>
+            <select id="global-company-select" class="client-context-select" aria-label="Filtrar visualização por empresa" style="display:none;"></select>
+            <button type="button" id="client-picker-trigger" style="display:inline-flex;align-items:center;gap:6px;background:transparent;border:none;font:inherit;font-size:0.82rem;font-weight:700;color:#0f172a;cursor:pointer;max-width:250px;padding:2px 4px;">
+              <span id="client-picker-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Todas as Empresas (Geral)</span>
+              <span style="font-size:0.7rem;color:#64748b;">▾</span>
+            </button>
+            <div id="client-picker-popover" class="hidden" style="position:absolute;top:calc(100% + 6px);left:0;width:360px;max-width:90vw;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 40px rgba(15,23,42,0.18);z-index:1200;padding:10px;">
+              <input type="text" id="client-picker-search" placeholder="🔎 Pesquisar por nome, palavra-chave ou CNPJ..." autocomplete="off" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.82rem;margin-bottom:8px;" />
+              <div id="client-picker-list" style="max-height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;"></div>
+            </div>
           </div>
           <span id="cloud-status-pill" class="cloud-pill" title="Status do banco de dados">💾 Modo Local</span>
           <button id="btn-quick-sync" class="btn btn-secondary btn-sm hidden" title="Sincronizar agora com Google Sheets">🔄 Sincronizar</button>
@@ -7559,7 +7568,7 @@
       function logout() {
         if (currentUser) logAction("LOGOUT", "Autenticação", `Usuário "${currentUser.email}" saiu do sistema.`);
         currentUser = null;
-        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+        try { sessionStorage.removeItem(SESSION_KEY); sessionStorage.removeItem("digitech_admin_sso_v1"); } catch (_) {}
         document.getElementById("app-view").classList.add("hidden");
         document.getElementById("login-view").classList.remove("hidden");
         document.getElementById("login-password").value = "";
@@ -15743,15 +15752,16 @@
         // Auto-SSO login into index.html if already authenticated in hub/studio/financeiro!
         setTimeout(() => {
           try {
-            if (!currentUser) {
-              const sso = JSON.parse(sessionStorage.getItem(ADMIN_SSO_KEY) || "null");
-              if (sso && sso.email) {
+            const sso = JSON.parse(sessionStorage.getItem(ADMIN_SSO_KEY) || "null");
+            if (sso && sso.email) {
+              const curEmail = currentUser ? String(currentUser.email || "").toLowerCase() : "";
+              if (curEmail !== sso.email.toLowerCase()) {
                 const u = (db.users || []).find(x => String(x.email || "").toLowerCase() === sso.email.toLowerCase() && x.active);
                 if (u) enterApp(u, false);
               }
             }
           } catch (e) {}
-        }, 450);
+        }, 350);
 
         const sel = document.getElementById("pm-user-select");
         if (sel) sel.addEventListener("change", renderPortalMatrixTab);
@@ -15796,6 +15806,96 @@
         document.querySelectorAll('[data-acctab="tab-portal-matrix"]').forEach(b => {
           b.addEventListener("click", () => setTimeout(renderPortalMatrixTab, 50));
         });
+      })();
+
+
+      // =========================================================
+      // V33: SELETOR GLOBAL DE CLIENTE COM BUSCA POR NOME E CNPJ
+      // =========================================================
+      (function wireSearchableClientPicker() {
+        const sel = document.getElementById("global-company-select");
+        const trigger = document.getElementById("client-picker-trigger");
+        const labelEl = document.getElementById("client-picker-label");
+        const pop = document.getElementById("client-picker-popover");
+        const searchInp = document.getElementById("client-picker-search");
+        const listEl = document.getElementById("client-picker-list");
+        if (!sel || !trigger || !pop || !searchInp || !listEl) return;
+
+        function getCnpjForCompanyName(name) {
+          if (!name || !db || !Array.isArray(db.companies)) return "";
+          const norm = String(name).trim().toLowerCase();
+          const c = db.companies.find(x => String(x.name || "").trim().toLowerCase() === norm);
+          return c && c.cnpj ? String(c.cnpj).trim() : "";
+        }
+
+        function syncTriggerLabel() {
+          const opt = sel.options[sel.selectedIndex];
+          if (!opt) { labelEl.textContent = "Todas as Empresas (Geral)"; return; }
+          const cnpj = getCnpjForCompanyName(opt.value);
+          labelEl.textContent = cnpj ? `${opt.textContent} • ${cnpj}` : opt.textContent;
+        }
+
+        function renderList(filterText) {
+          const q = String(filterText || "").trim().toLowerCase();
+          const qDigits = q.replace(/\D/g, "");
+          const items = [];
+          Array.from(sel.options).forEach(opt => {
+            const val = opt.value;
+            const txt = opt.textContent || "";
+            const isGroup = val.startsWith("GROUP::");
+            const isAll = val === "" || val === "ALL";
+            const cnpj = (!isGroup && !isAll) ? getCnpjForCompanyName(val) : "";
+            const cnpjDigits = cnpj.replace(/\D/g, "");
+            if (q) {
+              const matchName = txt.toLowerCase().includes(q) || val.toLowerCase().includes(q);
+              const matchCnpj = (cnpj && cnpj.toLowerCase().includes(q)) || (qDigits.length >= 2 && cnpjDigits.includes(qDigits));
+              if (!matchName && !matchCnpj) return;
+            }
+            items.push({ val, txt, cnpj, isGroup, isAll, selected: sel.value === val });
+          });
+
+          if (!items.length) {
+            listEl.innerHTML = '<div style="padding:12px;text-align:center;font-size:0.8rem;color:#64748b;">Nenhuma empresa encontrada para esta busca.</div>';
+            return;
+          }
+
+          listEl.innerHTML = items.map(it => `
+            <button type="button" class="cp-opt-btn" data-val="${escapeHTML(it.val)}" style="text-align:left;padding:7px 10px;border-radius:8px;border:1px solid ${it.selected ? "#0B68B8" : "transparent"};background:${it.selected ? "#eff6ff" : "#fff"};cursor:pointer;display:flex;flex-direction:column;gap:2px;">
+              <span style="font-size:0.81rem;font-weight:${it.isAll || it.isGroup || it.selected ? "700" : "600"};color:#0f172a;">${escapeHTML(it.txt)}</span>
+              ${it.cnpj ? `<span style="font-size:0.72rem;color:#0B68B8;font-family:monospace;">CNPJ: ${escapeHTML(it.cnpj)}</span>` : ""}
+            </button>`).join("");
+
+          listEl.querySelectorAll(".cp-opt-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              sel.value = btn.getAttribute("data-val");
+              sel.dispatchEvent(new Event("change", { bubbles: true }));
+              syncTriggerLabel();
+              pop.classList.add("hidden");
+            });
+          });
+        }
+
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const opening = pop.classList.contains("hidden");
+          if (typeof closeAllTopbarDropdowns === "function") closeAllTopbarDropdowns();
+          if (opening) {
+            pop.classList.remove("hidden");
+            searchInp.value = "";
+            renderList("");
+            setTimeout(() => searchInp.focus(), 30);
+          }
+        });
+
+        pop.addEventListener("click", (e) => e.stopPropagation());
+        searchInp.addEventListener("input", () => renderList(searchInp.value));
+        document.addEventListener("click", () => pop.classList.add("hidden"));
+        sel.addEventListener("change", syncTriggerLabel);
+
+        // Observe programmatic updates to #global-company-select options
+        const obs = new MutationObserver(syncTriggerLabel);
+        obs.observe(sel, { childList: true, subtree: true });
+        setTimeout(syncTriggerLabel, 500);
       })();
 
       window.navigateTo = navigateTo;
