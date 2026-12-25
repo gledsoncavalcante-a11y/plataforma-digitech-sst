@@ -3361,6 +3361,15 @@
                 </div>
                 <button id="btn-new-company" class="btn btn-primary">+ Nova Empresa</button>
               </div>
+              <div class="toolbar" style="margin-bottom:12px;">
+                <input type="text" id="bc-comp-search" class="form-control search-input" placeholder="Buscar empresa, CNPJ, cidade ou contato..." />
+                <select id="bc-comp-group" class="form-control"><option value="">Todos os grupos</option></select>
+                <select id="bc-comp-status" class="form-control">
+                  <option value="">Todos os status</option>
+                  <option value="Ativa">Ativa</option>
+                  <option value="Inativa">Inativa</option>
+                </select>
+              </div>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -3379,6 +3388,10 @@
                   <div class="card-subtitle">Estruture departamentos e áreas operacionais por empresa</div>
                 </div>
                 <button id="btn-new-sector" class="btn btn-primary">+ Novo Setor</button>
+              </div>
+              <div class="toolbar" style="margin-bottom:12px;">
+                <input type="text" id="bc-sec-search" class="form-control search-input" placeholder="Buscar setor ou descrição..." />
+                <select id="bc-sec-company" class="form-control"><option value="">Todas as empresas</option></select>
               </div>
               <div class="table-wrap">
                 <table>
@@ -3399,6 +3412,10 @@
                 </div>
                 <button id="btn-new-jobrole" class="btn btn-primary">+ Novo Cargo</button>
               </div>
+              <div class="toolbar" style="margin-bottom:12px;">
+                <input type="text" id="bc-role-search" class="form-control search-input" placeholder="Buscar cargo, CBO/GHE ou descrição..." />
+                <select id="bc-role-sector" class="form-control"><option value="">Todos os setores</option></select>
+              </div>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -3414,7 +3431,8 @@
             <!-- ABA: FUNCIONÁRIOS -->
             <div id="bt-employees" class="basetab-content hidden">
               <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="emp-filter-search" class="form-control search-input" placeholder="Buscar funcionário por nome, CPF, matrícula ou e-mail..." />
+                <input type="text" id="emp-filter-search" class="form-control search-input" placeholder="Buscar funcionário por nome, CPF, matrícula, e-mail, setor ou cargo..." />
+                <select id="emp-filter-group" class="form-control"><option value="">Todos os grupos</option></select>
                 <select id="emp-filter-company" class="form-control"><option value="">Todas as empresas</option></select>
                 <select id="emp-filter-status" class="form-control">
                   <option value="">Todas as situações</option>
@@ -3451,6 +3469,15 @@
                 </div>
                 <button id="btn-new-course" class="btn btn-primary">+ Novo Curso</button>
               </div>
+              <div class="toolbar" style="margin-bottom:12px;">
+                <input type="text" id="bc-crs-search" class="form-control search-input" placeholder="Buscar por código NR, nome do curso, eSocial ou instrutor..." />
+                <select id="bc-crs-modality" class="form-control">
+                  <option value="">Todas as modalidades</option>
+                  <option value="Presencial">Presencial</option>
+                  <option value="Online (EAD)">Online (EAD)</option>
+                  <option value="Semipresencial">Semipresencial</option>
+                </select>
+              </div>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -3470,6 +3497,16 @@
                 </div>
                 <button id="btn-new-class" class="btn btn-primary">+ Nova Turma</button>
               </div>
+              <div class="toolbar" style="margin-bottom:12px;">
+                <input type="text" id="bc-cls-search" class="form-control search-input" placeholder="Buscar código da turma, curso, empresa ou instrutor..." />
+                <select id="bc-cls-course" class="form-control"><option value="">Todos os cursos</option></select>
+                <select id="bc-cls-status" class="form-control">
+                  <option value="">Todos os status</option>
+                  <option value="Planejada">Planejada</option>
+                  <option value="Em andamento">Em andamento</option>
+                  <option value="Concluída">Concluída</option>
+                </select>
+              </div>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -3487,6 +3524,14 @@
                   <div class="card-subtitle">Selecione instrutores prontos nas Turmas e preencha automaticamente Nome + Registro no Certificado PDF</div>
                 </div>
                 <button id="btn-new-instructor" class="btn btn-primary">+ Novo Instrutor</button>
+              </div>
+              <div class="toolbar" style="margin-bottom:12px;">
+                <input type="text" id="bc-inst-search" class="form-control search-input" placeholder="Buscar instrutor, registro profissional, especialidade ou e-mail..." />
+                <select id="bc-inst-status" class="form-control">
+                  <option value="">Todos os status</option>
+                  <option value="Ativo">Ativo</option>
+                  <option value="Inativo">Inativo</option>
+                </select>
               </div>
               <div class="table-wrap">
                 <table>
@@ -3513,6 +3558,9 @@
                 <div>
                   <button id="btn-save-matrix" class="btn btn-primary">💾 Salvar NRs Obrigatórias do Cargo</button>
                 </div>
+              </div>
+              <div class="toolbar" style="margin-bottom:10px;">
+                <input type="text" id="bc-mx-search" class="form-control search-input" placeholder="Filtrar NRs da matriz ou colaboradores no Gap de Conformidade..." />
               </div>
               <div id="mx-courses-grid" class="perm-grid" style="margin-bottom:20px;"></div>
 
@@ -5296,14 +5344,19 @@
 
   <!-- MODAL: CADASTRO / EDIÇÃO DE FUNCIONÁRIO -->
   <div id="modal-employee" class="modal-backdrop hidden">
-    <div class="modal" style="max-width:660px;">
+    <div class="modal" style="max-width:840px; max-height:92dvh; display:flex; flex-direction:column;">
       <div class="modal-header">
-        <h3 id="modal-employee-title">👷 Novo Funcionário</h3>
+        <div>
+          <h3 id="modal-employee-title" style="margin:0;">👷 Ficha do Trabalhador</h3>
+          <small id="modal-employee-subtitle" style="color:var(--text-muted);font-size:0.78rem;">Dados pessoais, vínculo organizacional (Grupo / Empresa / Setor / Cargo) e matrícula direta em Turmas</small>
+        </div>
         <button type="button" class="btn-icon" onclick="document.getElementById('modal-employee').classList.add('hidden')">✕</button>
       </div>
-      <form id="form-employee">
-        <div class="modal-body">
+      <form id="form-employee" style="display:flex; flex-direction:column; overflow:hidden; flex:1;">
+        <div class="modal-body" style="overflow-y:auto; flex:1;">
           <input type="hidden" id="emp-id" />
+
+          <div style="font-size:0.8rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;">1. Dados Pessoais &amp; Contato</div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="emp-name">Nome Completo *</label>
@@ -5328,6 +5381,26 @@
               <input type="text" id="emp-phone" class="form-control" placeholder="(92) 99999-0000" />
             </div>
           </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="emp-admission">Data de Admissão</label>
+              <input type="date" id="emp-admission" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-status">Situação</label>
+              <select id="emp-status" class="form-control">
+                <option value="Ativo">Ativo</option>
+                <option value="Afastado">Afastado</option>
+                <option value="Desligado">Desligado</option>
+              </select>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span style="font-size:0.8rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;">2. Vínculo Organizacional (Matriz)</span>
+            <span id="emp-group-badge" class="badge badge-primary" style="display:none;">📁 Grupo</span>
+          </div>
           <div class="form-row-3">
             <div class="form-group">
               <label class="form-label" for="emp-company">Empresa / Unidade *</label>
@@ -5345,24 +5418,34 @@
               <datalist id="emp-role-datalist"></datalist>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="emp-admission">Data de Admissão</label>
-              <input type="date" id="emp-admission" class="form-control" />
+          <label id="emp-sync-trainings-wrap" style="display:flex;align-items:center;gap:8px;font-size:0.79rem;color:var(--text-muted);margin-top:-4px;margin-bottom:8px;cursor:pointer;">
+            <input type="checkbox" id="emp-sync-trainings" checked />
+            Atualizar também Nome, CPF, Empresa, Setor e Cargo nos treinamentos já vinculados a este trabalhador
+          </label>
+
+          <!-- SEÇÃO 3: HISTÓRICO DE TREINAMENTOS & MATRÍCULA RÁPIDA EM TURMA -->
+          <div id="emp-trainings-section" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;">3. Treinamentos &amp; Vínculo a Turma</span>
+              <span id="emp-tr-count-badge" class="badge badge-info">0 curso(s)</span>
             </div>
-            <div class="form-group">
-              <label class="form-label" for="emp-status">Situação</label>
-              <select id="emp-status" class="form-control">
-                <option value="Ativo">Ativo</option>
-                <option value="Afastado">Afastado</option>
-                <option value="Desligado">Desligado</option>
-              </select>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px;">
+              <select id="emp-quick-class" class="form-control" style="flex:1;min-width:220px;"></select>
+              <button type="button" id="btn-emp-quick-enroll" class="btn btn-success btn-sm">➕ Vincular à Turma</button>
+            </div>
+            <div class="table-wrap" style="max-height:210px;overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr><th>Curso / NR</th><th>Turma</th><th>Data</th><th>Validade</th><th>Status</th></tr>
+                </thead>
+                <tbody id="emp-profile-trainings-body"></tbody>
+              </table>
             </div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-employee').classList.add('hidden')">Cancelar</button>
-          <button type="submit" class="btn btn-primary">💾 Salvar Funcionário</button>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-employee').classList.add('hidden')">Fechar</button>
+          <button type="submit" class="btn btn-primary">💾 Salvar Alterações</button>
         </div>
       </form>
     </div>
@@ -7259,9 +7342,30 @@
         document.getElementById("cnt-instructors").textContent = (db.instructors || []).length;
         renderMatrixTab();
 
-        // Companies
-        document.getElementById("companies-table-body").innerHTML = db.companies.length
-          ? db.companies.map(c => `
+        const _val = (id) => ((document.getElementById(id) || {}).value || "").trim();
+        const _fillSel = (id, vals, defLbl) => {
+          const el = document.getElementById(id);
+          if (!el) return "";
+          const prev = el.value;
+          el.innerHTML = `<option value="">${defLbl}</option>` + vals.map(v => `<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join("");
+          if (vals.includes(prev)) el.value = prev;
+          return el.value;
+        };
+
+        // Companies (filtered)
+        const compGroups = [...new Set(db.companies.map(c => c.group).filter(Boolean))].sort();
+        const compGrpF = _fillSel("bc-comp-group", compGroups, "Todos os grupos");
+        const compQ = _val("bc-comp-search").toLowerCase();
+        const compStF = _val("bc-comp-status");
+        const fCompanies = db.companies.filter(c => {
+          if (compGrpF && (c.group || "") !== compGrpF) return false;
+          if (compStF === "Ativa" && c.active === false) return false;
+          if (compStF === "Inativa" && c.active !== false) return false;
+          if (compQ && ![c.name, c.group, c.cnpj, c.city, c.contact].join(" ").toLowerCase().includes(compQ)) return false;
+          return true;
+        });
+        document.getElementById("companies-table-body").innerHTML = fCompanies.length
+          ? fCompanies.map(c => `
               <tr>
                 <td><strong>${escapeHTML(c.name)}</strong></td>
                 <td>${c.group ? `<span class="badge badge-primary">📁 ${escapeHTML(c.group)}</span>` : '<span style="color:var(--text-muted);">—</span>'}</td>
@@ -7274,12 +7378,20 @@
                   <button class="btn btn-danger btn-sm btn-del-comp" data-id="${c.id}">Excluir</button>
                 </div></td>
               </tr>`).join("")
-          : '<tr><td colspan="7" class="empty-state">Nenhuma empresa cadastrada.</td></tr>';
+          : '<tr><td colspan="7" class="empty-state">Nenhuma empresa encontrada com os filtros atuais.</td></tr>';
 
-        // Sectors
+        // Sectors (filtered)
         const scopedSectors = getScopedSectors();
-        document.getElementById("sectors-table-body").innerHTML = scopedSectors.length
-          ? scopedSectors.map(s => `
+        const secComps = [...new Set(scopedSectors.map(s => s.company).filter(Boolean))].sort();
+        const secCompF = _fillSel("bc-sec-company", secComps, "Todas as empresas");
+        const secQ = _val("bc-sec-search").toLowerCase();
+        const fSectors = scopedSectors.filter(s => {
+          if (secCompF && (s.company || "") !== secCompF) return false;
+          if (secQ && ![s.name, s.company, s.description].join(" ").toLowerCase().includes(secQ)) return false;
+          return true;
+        });
+        document.getElementById("sectors-table-body").innerHTML = fSectors.length
+          ? fSectors.map(s => `
               <tr>
                 <td><strong>${escapeHTML(s.name)}</strong></td>
                 <td>${escapeHTML(s.company || "Todas as empresas")}</td>
@@ -7289,11 +7401,19 @@
                   <button class="btn btn-danger btn-sm btn-del-sec" data-id="${s.id}">Excluir</button>
                 </div></td>
               </tr>`).join("")
-          : '<tr><td colspan="4" class="empty-state">Nenhum setor cadastrado.</td></tr>';
+          : '<tr><td colspan="4" class="empty-state">Nenhum setor encontrado com os filtros atuais.</td></tr>';
 
-        // Job Roles
-        document.getElementById("jobroles-table-body").innerHTML = db.jobRoles.length
-          ? db.jobRoles.map(j => `
+        // Job Roles (filtered)
+        const roleSecs = [...new Set(db.jobRoles.map(j => j.sector).filter(Boolean))].sort();
+        const roleSecF = _fillSel("bc-role-sector", roleSecs, "Todos os setores");
+        const roleQ = _val("bc-role-search").toLowerCase();
+        const fRoles = db.jobRoles.filter(j => {
+          if (roleSecF && (j.sector || "") !== roleSecF) return false;
+          if (roleQ && ![j.name, j.cbo, j.sector, j.description].join(" ").toLowerCase().includes(roleQ)) return false;
+          return true;
+        });
+        document.getElementById("jobroles-table-body").innerHTML = fRoles.length
+          ? fRoles.map(j => `
               <tr>
                 <td><strong>${escapeHTML(j.name)}</strong></td>
                 <td>${escapeHTML(j.cbo || "—")}</td>
@@ -7304,11 +7424,18 @@
                   <button class="btn btn-danger btn-sm btn-del-jr" data-id="${j.id}">Excluir</button>
                 </div></td>
               </tr>`).join("")
-          : '<tr><td colspan="5" class="empty-state">Nenhum cargo cadastrado.</td></tr>';
+          : '<tr><td colspan="5" class="empty-state">Nenhum cargo encontrado com os filtros atuais.</td></tr>';
 
-        // Courses
-        document.getElementById("courses-table-body").innerHTML = db.courses.length
-          ? db.courses.map(c => `
+        // Courses (filtered)
+        const crsQ = _val("bc-crs-search").toLowerCase();
+        const crsModF = _val("bc-crs-modality");
+        const fCourses = db.courses.filter(c => {
+          if (crsModF && (c.modality || "Presencial") !== crsModF) return false;
+          if (crsQ && ![c.code, c.name, c.esocialTable28, c.courseType, c.modality, c.defaultInstructor, c.technicalResponsible].join(" ").toLowerCase().includes(crsQ)) return false;
+          return true;
+        });
+        document.getElementById("courses-table-body").innerHTML = fCourses.length
+          ? fCourses.map(c => `
               <tr>
                 <td>
                   <span class="badge badge-primary">${escapeHTML(c.code || "CURSO")}</span>
@@ -7326,12 +7453,22 @@
                   <button class="btn btn-danger btn-sm btn-del-crs" data-id="${c.id}">Excluir</button>
                 </div></td>
               </tr>`).join("")
-          : '<tr><td colspan="6" class="empty-state">Nenhum curso cadastrado.</td></tr>';
+          : '<tr><td colspan="6" class="empty-state">Nenhum curso encontrado com os filtros atuais.</td></tr>';
 
-        // Classes
+        // Classes (filtered)
         const scopedClasses = getScopedClasses();
-        document.getElementById("classes-table-body").innerHTML = scopedClasses.length
-          ? scopedClasses.map(cl => {
+        const clsCourses = [...new Set(scopedClasses.map(cl => cl.course).filter(Boolean))].sort();
+        const clsCrsF = _fillSel("bc-cls-course", clsCourses, "Todos os cursos");
+        const clsStF = _val("bc-cls-status");
+        const clsQ = _val("bc-cls-search").toLowerCase();
+        const fClasses = scopedClasses.filter(cl => {
+          if (clsCrsF && (cl.course || "") !== clsCrsF) return false;
+          if (clsStF && (cl.status || "Planejada") !== clsStF) return false;
+          if (clsQ && ![cl.code, cl.course, cl.company, cl.instructor, cl.status].join(" ").toLowerCase().includes(clsQ)) return false;
+          return true;
+        });
+        document.getElementById("classes-table-body").innerHTML = fClasses.length
+          ? fClasses.map(cl => {
               const enrolled = db.trainings.filter(t => t.className === cl.code).length;
               const stCls = cl.status === "Concluída" ? "badge-success" : cl.status === "Em andamento" ? "badge-warning" : "badge-info";
               return `
@@ -7351,11 +7488,19 @@
                   </div></td>
                 </tr>`;
             }).join("")
-          : '<tr><td colspan="8" class="empty-state">Nenhuma turma cadastrada.</td></tr>';
+          : '<tr><td colspan="8" class="empty-state">Nenhuma turma encontrada com os filtros atuais.</td></tr>';
 
-        // Instructors
-        document.getElementById("instructors-table-body").innerHTML = (db.instructors || []).length
-          ? db.instructors.map(i => `
+        // Instructors (filtered)
+        const instQ = _val("bc-inst-search").toLowerCase();
+        const instStF = _val("bc-inst-status");
+        const fInstructors = (db.instructors || []).filter(i => {
+          if (instStF === "Ativo" && i.active === false) return false;
+          if (instStF === "Inativo" && i.active !== false) return false;
+          if (instQ && ![i.name, i.registration, i.specialty, i.email, i.phone].join(" ").toLowerCase().includes(instQ)) return false;
+          return true;
+        });
+        document.getElementById("instructors-table-body").innerHTML = fInstructors.length
+          ? fInstructors.map(i => `
               <tr>
                 <td><strong>${escapeHTML(i.name)}</strong></td>
                 <td><span class="badge badge-primary">${escapeHTML(i.registration || "—")}</span></td>
@@ -7367,7 +7512,7 @@
                   <button class="btn btn-danger btn-sm btn-del-inst" data-id="${i.id}">Excluir</button>
                 </div></td>
               </tr>`).join("")
-          : '<tr><td colspan="6" class="empty-state">Nenhum instrutor cadastrado.</td></tr>';
+          : '<tr><td colspan="6" class="empty-state">Nenhum instrutor encontrado com os filtros atuais.</td></tr>';
       }
 
       // BULK IMPORT ENGINE
@@ -11757,10 +11902,18 @@
         if (cntEl) cntEl.textContent = String(emps.length);
 
         const scoped = emps.filter(e => !e.company || matchesActiveScope(e.company));
+        const grpSel = document.getElementById("emp-filter-group");
+        if (grpSel) {
+          const prevG = grpSel.value;
+          const grps = [...new Set(scoped.map(e => getCompanyGroup(e.company)).filter(Boolean))].sort();
+          grpSel.innerHTML = '<option value="">Todos os grupos</option>' + grps.map(g => `<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`).join("");
+          if (grps.includes(prevG)) grpSel.value = prevG;
+        }
+        const gf = (grpSel && grpSel.value) || "";
         const compSel = document.getElementById("emp-filter-company");
         if (compSel) {
           const prev = compSel.value;
-          const comps = [...new Set(scoped.map(e => e.company).filter(Boolean))].sort();
+          const comps = [...new Set(scoped.filter(e => !gf || getCompanyGroup(e.company) === gf).map(e => e.company).filter(Boolean))].sort();
           compSel.innerHTML = '<option value="">Todas as empresas</option>' + comps.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
           if (comps.includes(prev)) compSel.value = prev;
         }
@@ -11770,10 +11923,11 @@
         const sf = ((document.getElementById("emp-filter-status") || {}).value || "");
 
         const filtered = scoped.filter(e => {
+          if (gf && getCompanyGroup(e.company) !== gf) return false;
           if (cf && e.company !== cf) return false;
           if (sf && (e.status || "Ativo") !== sf) return false;
           if (q) {
-            const hay = [e.name, e.cpf, e.matricula, e.email, e.company, e.sector, e.role].join(" ").toLowerCase();
+            const hay = [e.name, e.cpf, e.matricula, e.email, e.phone, e.company, getCompanyGroup(e.company), e.sector, e.role].join(" ").toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -11795,15 +11949,15 @@
           const stCls = (e.status || "Ativo") === "Ativo" ? "badge-success" : e.status === "Afastado" ? "badge-warning" : "badge-danger";
           return `
             <tr>
-              <td><strong>${escapeHTML(e.name)}</strong>${e.email ? `<div style="font-size:0.73rem;color:var(--text-muted);">${escapeHTML(e.email)}</div>` : ""}</td>
+              <td><button type="button" class="btn-edit-emp" data-id="${e.id}" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;color:var(--primary);font-weight:700;font-size:0.86rem;" title="Abrir Ficha do Trabalhador">${escapeHTML(e.name)}</button>${e.email || e.phone ? `<div style="font-size:0.73rem;color:var(--text-muted);">${escapeHTML([e.email, e.phone].filter(Boolean).join(" • "))}</div>` : ""}</td>
               <td>${escapeHTML(e.cpf || "—")}${e.matricula ? `<div style="font-size:0.72rem;color:var(--text-muted);">Mat.: ${escapeHTML(e.matricula)}</div>` : ""}</td>
-              <td>${escapeHTML(e.company || "—")}</td>
+              <td>${escapeHTML(e.company || "—")}${getCompanyGroup(e.company) ? `<div style="font-size:0.71rem;color:var(--primary);">📁 ${escapeHTML(getCompanyGroup(e.company))}</div>` : ""}</td>
               <td>${escapeHTML(e.role || "—")}${e.sector ? `<div style="font-size:0.72rem;color:var(--text-muted);">${escapeHTML(e.sector)}</div>` : ""}</td>
               <td style="white-space:nowrap;">${e.admissionDate ? formatDateBR(e.admissionDate) : "—"}</td>
               <td><span class="badge ${stCls}">${escapeHTML(e.status || "Ativo")}</span></td>
-              <td><span class="badge badge-info">${trCount} curso(s)</span></td>
+              <td><button type="button" class="badge badge-info btn-edit-emp" data-id="${e.id}" style="border:none;cursor:pointer;" title="Ver treinamentos e vincular a turmas">${trCount} curso(s)</button></td>
               <td><div class="actions-cell">
-                <button type="button" class="btn btn-secondary btn-sm btn-edit-emp" data-id="${e.id}">Editar</button>
+                <button type="button" class="btn btn-primary btn-sm btn-edit-emp" data-id="${e.id}" title="Abrir Ficha completa, corrigir dados ou matricular em Turma">👁️ Ficha / Editar</button>
                 <button type="button" class="btn btn-danger btn-sm btn-del-emp" data-id="${e.id}">Excluir</button>
               </div></td>
             </tr>`;
@@ -11820,10 +11974,66 @@
         setDL("emp-role-datalist", (db.jobRoles || []).map(r => r.name).filter(Boolean).sort());
       }
 
+      function updateEmpGroupBadge(compName) {
+        const b = document.getElementById("emp-group-badge");
+        if (!b) return;
+        const grp = getCompanyGroup(compName || "");
+        if (grp) {
+          b.textContent = "📁 " + grp;
+          b.style.display = "inline-flex";
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function getEmployeeLinkedTrainings(emp) {
+        if (!emp) return [];
+        const cleanCpf = String(emp.cpf || "").replace(/\D/g, "");
+        return (db.trainings || []).filter(t =>
+          (cleanCpf && String(t.doc || "").replace(/\D/g, "") === cleanCpf) ||
+          (t.name && emp.name && t.name.toLowerCase() === emp.name.toLowerCase() && (!emp.company || (t.company || "") === emp.company))
+        );
+      }
+
+      function renderEmployeeProfileTrainings(emp) {
+        const sec = document.getElementById("emp-trainings-section");
+        const tbody = document.getElementById("emp-profile-trainings-body");
+        const badge = document.getElementById("emp-tr-count-badge");
+        const clsSel = document.getElementById("emp-quick-class");
+        if (!sec || !tbody) return;
+        if (!emp) {
+          sec.classList.add("hidden");
+          return;
+        }
+        sec.classList.remove("hidden");
+        const list = getEmployeeLinkedTrainings(emp);
+        if (badge) badge.textContent = list.length + " curso(s)";
+        if (clsSel) {
+          const classes = getScopedClasses().slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+          clsSel.innerHTML = '<option value="">Selecione uma Turma para vincular este trabalhador...</option>' +
+            classes.map(cl => `<option value="${escapeHTML(cl.id)}">${escapeHTML(cl.code)} — ${escapeHTML(cl.course || "")} (${formatDateBR(cl.date)})</option>`).join("");
+        }
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-state" style="padding:14px;">Nenhum treinamento registrado ainda. Selecione uma Turma acima para matricular este trabalhador.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(t => {
+          const st = typeof getTrainingStatus === "function" ? getTrainingStatus(t) : { label: t.status || "—", cls: "badge-info" };
+          return `
+            <tr>
+              <td><strong>${escapeHTML(t.course || "—")}</strong></td>
+              <td>${escapeHTML(t.className || "—")}</td>
+              <td style="white-space:nowrap;">${formatDateBR(t.date)}</td>
+              <td style="white-space:nowrap;">${t.expiryDate ? formatDateBR(t.expiryDate) : "—"}</td>
+              <td><span class="badge ${st.cls || "badge-info"}">${escapeHTML(st.label || t.status || "—")}</span></td>
+            </tr>`;
+        }).join("");
+      }
+
       function openEmployeeModal(empId) {
         populateEmployeeDatalists();
         const emp = empId ? ensureEmployeesArray().find(e => e.id === empId) : null;
-        document.getElementById("modal-employee-title").textContent = emp ? "✏️ Editar Funcionário" : "👷 Novo Funcionário";
+        document.getElementById("modal-employee-title").textContent = emp ? ("👷 Ficha do Trabalhador — " + emp.name) : "👷 Novo Funcionário";
         document.getElementById("emp-id").value = emp ? emp.id : "";
         document.getElementById("emp-name").value = emp ? (emp.name || "") : "";
         document.getElementById("emp-cpf").value = emp ? (emp.cpf || "") : "";
@@ -11835,6 +12045,10 @@
         document.getElementById("emp-role").value = emp ? (emp.role || "") : "";
         document.getElementById("emp-admission").value = emp ? (emp.admissionDate || "").slice(0, 10) : "";
         document.getElementById("emp-status").value = emp ? (emp.status || "Ativo") : "Ativo";
+        const syncWrap = document.getElementById("emp-sync-trainings-wrap");
+        if (syncWrap) syncWrap.style.display = emp ? "flex" : "none";
+        updateEmpGroupBadge(emp ? emp.company : "");
+        renderEmployeeProfileTrainings(emp);
         document.getElementById("modal-employee").classList.remove("hidden");
       }
 
@@ -11953,11 +12167,24 @@
               status: document.getElementById("emp-status").value || "Ativo"
             };
             if (!rec.name || !rec.company) { showToast("Preencha Nome e Empresa.", "warning"); return; }
+            let prevEmp = null;
             if (id) {
               const idx = emps.findIndex(x => x.id === id);
-              if (idx >= 0) emps[idx] = rec;
+              if (idx >= 0) { prevEmp = { ...emps[idx] }; emps[idx] = rec; }
             } else {
               emps.unshift(rec);
+            }
+            // Auto-propagate corrected personal/org data to linked trainings if checked
+            const syncTrCb = document.getElementById("emp-sync-trainings");
+            if (prevEmp && syncTrCb && syncTrCb.checked) {
+              const linked = getEmployeeLinkedTrainings(prevEmp);
+              linked.forEach(t => {
+                t.name = rec.name;
+                if (rec.cpf) t.doc = rec.cpf;
+                if (rec.company) t.company = rec.company;
+                if (rec.sector) t.sector = rec.sector;
+                if (rec.role) t.role = rec.role;
+              });
             }
             saveDB();
             if (typeof logAction === "function") logAction(id ? "EDITAR" : "CRIAR", "Funcionários", `${id ? "Atualizou" : "Cadastrou"} funcionário: ${rec.name} (${rec.company}).`);
@@ -12564,6 +12791,101 @@
             renderComercialEadPage();
           }
         });
+      })();
+
+      
+      // =========================================================
+      // v24: FILTROS EM TODAS AS ABAS DE CADASTROS BASE + FICHA DO TRABALHADOR
+      // =========================================================
+      (function initV24BaseFiltersAndFicha() {
+        const bindBaseFilter = (id, ev) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener(ev, () => renderBaseCatalogsPage());
+        };
+        [
+          ["bc-comp-search", "input"], ["bc-comp-group", "change"], ["bc-comp-status", "change"],
+          ["bc-sec-search", "input"], ["bc-sec-company", "change"],
+          ["bc-role-search", "input"], ["bc-role-sector", "change"],
+          ["bc-crs-search", "input"], ["bc-crs-modality", "change"],
+          ["bc-cls-search", "input"], ["bc-cls-course", "change"], ["bc-cls-status", "change"],
+          ["bc-inst-search", "input"], ["bc-inst-status", "change"]
+        ].forEach(([id, ev]) => bindBaseFilter(id, ev));
+
+        const empGrpEl = document.getElementById("emp-filter-group");
+        if (empGrpEl) empGrpEl.addEventListener("change", () => renderEmployeesTab());
+
+        const empCompInput = document.getElementById("emp-company");
+        if (empCompInput) empCompInput.addEventListener("input", () => updateEmpGroupBadge(empCompInput.value));
+
+        // Quick-filter for Matriz por Cargo (NRs grid + Gap table)
+        const mxSearch = document.getElementById("bc-mx-search");
+        if (mxSearch) {
+          mxSearch.addEventListener("input", () => {
+            const q = (mxSearch.value || "").trim().toLowerCase();
+            document.querySelectorAll("#mx-courses-grid > *").forEach(el => {
+              el.style.display = !q || el.textContent.toLowerCase().includes(q) ? "" : "none";
+            });
+            document.querySelectorAll("#mx-gaps-body tr").forEach(tr => {
+              if (tr.querySelector(".empty-state")) return;
+              tr.style.display = !q || tr.textContent.toLowerCase().includes(q) ? "" : "none";
+            });
+          });
+        }
+
+        // Quick-enroll worker into a Turma directly from their Ficha
+        const quickEnrollBtn = document.getElementById("btn-emp-quick-enroll");
+        if (quickEnrollBtn) {
+          quickEnrollBtn.addEventListener("click", () => {
+            const empId = (document.getElementById("emp-id") || {}).value;
+            const clsId = (document.getElementById("emp-quick-class") || {}).value;
+            if (!empId) { showToast("Salve o funcionário primeiro antes de vincular a uma turma.", "warning"); return; }
+            if (!clsId) { showToast("Selecione uma Turma para vincular.", "warning"); return; }
+            const emp = ensureEmployeesArray().find(e => e.id === empId);
+            const cl = (db.classes || []).find(c => c.id === clsId);
+            if (!emp || !cl) return;
+
+            const cleanCpf = String(emp.cpf || "").replace(/\D/g, "");
+            const already = (db.trainings || []).some(t =>
+              t.className === cl.code && (
+                (cleanCpf && String(t.doc || "").replace(/\D/g, "") === cleanCpf) ||
+                (t.name && emp.name && t.name.toLowerCase() === emp.name.toLowerCase())
+              )
+            );
+            if (already) {
+              showToast(`${emp.name} já está matriculado na turma ${cl.code}.`, "warning");
+              return;
+            }
+            const crsObj = (db.courses || []).find(c => c.name === cl.course) || {};
+            const trDate = cl.date || new Date().toISOString().slice(0, 10);
+            const valMonths = Number(crsObj.validityMonths || 12);
+            const expDate = typeof addMonthsISO === "function" ? addMonthsISO(trDate, valMonths) : "";
+            const newTr = {
+              id: uid("tr"),
+              name: emp.name,
+              doc: emp.cpf || emp.matricula || "",
+              company: emp.company || cl.company || "",
+              sector: emp.sector || "",
+              role: emp.role || "",
+              course: cl.course || "",
+              className: cl.code || "",
+              modality: crsObj.modality || "Presencial",
+              status: cl.status === "Concluída" ? "REALIZADO" : "AGENDADO",
+              date: trDate,
+              validityMonths: valMonths,
+              expiryDate: expDate,
+              hours: Number(crsObj.hours || 8),
+              instructor: cl.instructor || crsObj.defaultInstructor || "",
+              notes: "Matriculado pela Ficha do Trabalhador"
+            };
+            db.trainings.unshift(newTr);
+            saveDB();
+            if (typeof logAction === "function") logAction("CRIAR", "Funcionários", `Vinculou ${emp.name} à turma ${cl.code} (${cl.course}).`);
+            renderEmployeeProfileTrainings(emp);
+            renderEmployeesTab();
+            renderBaseCatalogsPage();
+            showToast(`✅ ${emp.name} vinculado à turma ${cl.code}!`, "success");
+          });
+        }
       })();
 
       window.navigateTo = navigateTo;
