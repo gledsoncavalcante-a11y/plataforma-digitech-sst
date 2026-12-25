@@ -2881,7 +2881,7 @@
             </div>
 
             <div class="toolbar">
-              <input type="text" id="filter-search" class="form-control search-input" placeholder="Buscar por nome, CPF, empresa, setor, cargo, curso ou turma..." />
+              <input type="text" id="filter-search" class="form-control search-input" autocomplete="off" placeholder="Buscar por nome, CPF, empresa, setor, cargo, curso ou turma..." />
               <select id="filter-status" class="form-control">
                 <option value="">Todas as situações</option>
                 <option value="EM_DIA">Realizado (Em dia)</option>
@@ -2958,6 +2958,7 @@
                 </div>
                 <div class="form-group" style="margin-bottom:0;">
                   <label class="form-label" for="exam-student-select">2. Selecione a Matrícula / Colaborador</label>
+                  <input type="text" id="exam-student-search" class="form-control" autocomplete="off" placeholder="Filtrar aluno por nome, CPF ou empresa..." style="margin-bottom:6px;padding:6px 10px;font-size:0.82rem;" />
                   <select id="exam-student-select" class="form-control"></select>
                 </div>
               </div>
@@ -3096,7 +3097,7 @@
             </div>
 
             <div class="toolbar">
-              <input type="text" id="cert-filter-search" class="form-control search-input" placeholder="Buscar por colaborador, CPF, código de autenticidade ou curso..." />
+              <input type="text" id="cert-filter-search" class="form-control search-input" autocomplete="off" placeholder="Buscar por colaborador, CPF, código de autenticidade ou curso..." />
               <select id="cert-filter-course" class="form-control"><option value="">Todos os cursos</option></select>
               <select id="cert-filter-class" class="form-control"><option value="">Todas as turmas</option></select>
               <select id="cert-filter-status" class="form-control">
@@ -3309,7 +3310,7 @@
             </div>
 
             <div class="toolbar">
-              <input type="text" id="ged-search" class="form-control search-input" placeholder="Buscar por código, nome do arquivo, colaborador, CPF/matrícula..." />
+              <input type="text" id="ged-search" class="form-control search-input" autocomplete="off" placeholder="Buscar por código, nome do arquivo, colaborador, CPF/matrícula..." />
               <select id="ged-type" class="form-control">
                 <option value="">Todos os tipos GED</option>
                 <option value="CERTIFICADO">Certificado de Treinamento</option>
@@ -3378,7 +3379,7 @@
                 <button id="btn-new-company" class="btn btn-primary">+ Nova Empresa</button>
               </div>
               <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="bc-comp-search" class="form-control search-input" placeholder="Buscar empresa, CNPJ, cidade ou contato..." />
+                <input type="text" id="bc-comp-search" class="form-control search-input" autocomplete="off" placeholder="Buscar empresa, CNPJ, cidade ou contato..." />
                 <select id="bc-comp-group" class="form-control"><option value="">Todos os grupos</option></select>
                 <select id="bc-comp-status" class="form-control">
                   <option value="">Todos os status</option>
@@ -3406,7 +3407,7 @@
                 <button id="btn-new-sector" class="btn btn-primary">+ Novo Setor</button>
               </div>
               <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="bc-sec-search" class="form-control search-input" placeholder="Buscar setor ou descrição..." />
+                <input type="text" id="bc-sec-search" class="form-control search-input" autocomplete="off" placeholder="Buscar setor ou descrição..." />
                 <select id="bc-sec-company" class="form-control"><option value="">Todas as empresas</option></select>
               </div>
               <div class="table-wrap">
@@ -3429,7 +3430,7 @@
                 <button id="btn-new-jobrole" class="btn btn-primary">+ Novo Cargo</button>
               </div>
               <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="bc-role-search" class="form-control search-input" placeholder="Buscar cargo, CBO/GHE ou descrição..." />
+                <input type="text" id="bc-role-search" class="form-control search-input" autocomplete="off" placeholder="Buscar cargo, CBO/GHE ou descrição..." />
                 <select id="bc-role-sector" class="form-control"><option value="">Todos os setores</option></select>
               </div>
               <div class="table-wrap">
@@ -3447,7 +3448,7 @@
             <!-- ABA: FUNCIONÁRIOS -->
             <div id="bt-employees" class="basetab-content hidden">
               <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="emp-filter-search" class="form-control search-input" placeholder="Buscar funcionário por nome, CPF, matrícula, e-mail, setor ou cargo..." />
+                <input type="text" id="emp-filter-search" class="form-control search-input" autocomplete="off" placeholder="Buscar funcionário por nome, CPF, matrícula, e-mail, setor ou cargo..." />
                 <select id="emp-filter-group" class="form-control"><option value="">Todos os grupos</option></select>
                 <select id="emp-filter-company" class="form-control"><option value="">Todas as empresas</option></select>
                 <select id="emp-filter-status" class="form-control">
@@ -3486,7 +3487,7 @@
                 <button id="btn-new-course" class="btn btn-primary">+ Novo Curso</button>
               </div>
               <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="bc-crs-search" class="form-control search-input" placeholder="Buscar por código NR, nome do curso, eSocial ou instrutor..." />
+                <input type="text" id="bc-crs-search" class="form-control search-input" autocomplete="off" placeholder="Buscar por código NR, nome do curso, eSocial ou instrutor..." />
                 <select id="bc-crs-modality" class="form-control">
                   <option value="">Todas as modalidades</option>
                   <option value="Presencial">Presencial</option>
@@ -3514,7 +3515,7 @@
                 <button id="btn-new-class" class="btn btn-primary">+ Nova Turma</button>
               </div>
               <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="bc-cls-search" class="form-control search-input" placeholder="Buscar código da turma, curso, empresa ou instrutor..." />
+                <input type="text" id="bc-cls-search" class="form-control search-input" autocomplete="off" placeholder="Buscar código da turma, curso, empresa ou instrutor..." />
                 <select id="bc-cls-course" class="form-control"><option value="">Todos os cursos</option></select>
                 <select id="bc-cls-status" class="form-control">
                   <option value="">Todos os status</option>
@@ -3542,7 +3543,7 @@
                 <button id="btn-new-instructor" class="btn btn-primary">+ Novo Instrutor</button>
               </div>
               <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="bc-inst-search" class="form-control search-input" placeholder="Buscar instrutor, registro profissional, especialidade ou e-mail..." />
+                <input type="text" id="bc-inst-search" class="form-control search-input" autocomplete="off" placeholder="Buscar instrutor, registro profissional, especialidade ou e-mail..." />
                 <select id="bc-inst-status" class="form-control">
                   <option value="">Todos os status</option>
                   <option value="Ativo">Ativo</option>
@@ -3576,7 +3577,7 @@
                 </div>
               </div>
               <div class="toolbar" style="margin-bottom:10px;">
-                <input type="text" id="bc-mx-search" class="form-control search-input" placeholder="Filtrar NRs da matriz ou colaboradores no Gap de Conformidade..." />
+                <input type="text" id="bc-mx-search" class="form-control search-input" autocomplete="off" placeholder="Filtrar NRs da matriz ou colaboradores no Gap de Conformidade..." />
               </div>
               <div id="mx-courses-grid" class="perm-grid" style="margin-bottom:20px;"></div>
 
@@ -3808,7 +3809,7 @@
             </div>
 
             <div class="toolbar">
-              <input type="text" id="trash-search" class="form-control search-input" placeholder="Buscar na lixeira por nome, empresa, curso ou usuário..." />
+              <input type="text" id="trash-search" class="form-control search-input" autocomplete="off" placeholder="Buscar na lixeira por nome, empresa, curso ou usuário..." />
               <select id="trash-type" class="form-control">
                 <option value="">Todos os tipos</option>
                 <option value="trainings">Treinamentos</option>
@@ -3854,7 +3855,7 @@
             </div>
 
             <div class="toolbar">
-              <input type="text" id="log-search" class="form-control search-input" placeholder="Buscar por detalhe, usuário ou registro..." />
+              <input type="text" id="log-search" class="form-control search-input" autocomplete="off" placeholder="Buscar por detalhe, usuário ou registro..." />
               <select id="log-user" class="form-control"><option value="">Todos os usuários</option></select>
               <select id="log-module" class="form-control">
                 <option value="">Todos os módulos</option>
@@ -3932,6 +3933,21 @@
               </label>
             </div>
 
+            <!-- INDICADOR VISUAL EM TEMPO REAL DE CAPACIDADE DO BANCO (v29) -->
+            <div id="cloud-capacity-card" style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin-bottom:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                <div>
+                  <strong style="font-size:0.9rem;color:#073B6E;">📊 Capacidade &amp; Saúde do Banco em Tempo Real</strong>
+                  <div id="cloud-cap-sub" style="font-size:0.76rem;color:#475569;margin-top:2px;">Calculando tamanho atual da base de dados...</div>
+                </div>
+                <span id="cloud-cap-badge" class="badge badge-success">🟢 Zona Verde</span>
+              </div>
+              <div class="bar-track" style="height:12px;margin-bottom:8px;background:#e2e8f0;">
+                <div id="cloud-cap-bar" class="bar-fill" style="width:9%;background:#16a34a;transition:width 0.3s ease;"></div>
+              </div>
+              <div id="cloud-cap-metrics" style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.76rem;color:#334155;"></div>
+            </div>
+
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
               <button id="btn-cloud-save" class="btn btn-primary">💾 Salvar Configuração</button>
               <button id="btn-cloud-ping" class="btn btn-secondary">🔌 Testar Conexão</button>
@@ -3996,7 +4012,7 @@
                 </select>
                 <input type="date" id="sigq-date-start" class="form-control" title="Data inicial" />
                 <input type="date" id="sigq-date-end" class="form-control" title="Data final" />
-                <input type="text" id="sigq-search" class="form-control search-input" placeholder="Buscar por colaborador, CPF ou código..." />
+                <input type="text" id="sigq-search" class="form-control search-input" autocomplete="off" placeholder="Buscar por colaborador, CPF ou código..." />
               </div>
 
               <div style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
@@ -4180,7 +4196,7 @@
             <div id="et-orders" class="eadtab-content">
               <div id="fin-audit-alerts-box" class="hidden" style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:12px 14px;margin-bottom:14px;"></div>
               <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="fin-filter-search" class="form-control search-input" placeholder="Buscar por nº pedido, cliente, empresa, CPF, e-mail ou curso..." />
+                <input type="text" id="fin-filter-search" class="form-control search-input" autocomplete="off" placeholder="Buscar por nº pedido, cliente, empresa, CPF, e-mail ou curso..." />
                 <select id="fin-filter-origin" class="form-control">
                   <option value="">Todas as origens</option>
                   <option value="LOJA_EAD">🌐 Loja EAD</option>
@@ -4783,11 +4799,17 @@
           <div id="cls-participants-box" style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px 14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
               <strong style="font-size:0.85rem; color:var(--primary);">👥 Participantes Inscritos nesta Turma (<span id="cls-part-count">0</span>)</strong>
+              <button type="button" id="btn-cls-open-new-emp" class="btn btn-secondary btn-sm" style="font-size:0.74rem;padding:4px 9px;" title="Abrir ficha completa para cadastrar novo funcionário">+ Cadastrar Novo Funcionário</button>
+            </div>
+            <div style="margin-bottom:8px;">
+              <select id="cls-emp-picker" class="form-control" style="padding:6px 10px; font-size:0.82rem;">
+                <option value="">👷 Selecionar funcionário já cadastrado na base (preenche automaticamente)...</option>
+              </select>
             </div>
             <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-              <input type="text" id="cls-add-emp-name" class="form-control" placeholder="Nome do colaborador para inscrever..." style="flex:2; min-width:180px; padding:6px 10px; font-size:0.82rem;" />
-              <input type="text" id="cls-add-emp-doc" class="form-control" placeholder="CPF / Matrícula" style="flex:1; min-width:120px; padding:6px 10px; font-size:0.82rem;" />
-              <button type="button" id="btn-cls-add-emp" class="btn btn-success btn-sm">+ Adicionar Funcionário</button>
+              <input type="text" id="cls-add-emp-name" class="form-control" autocomplete="off" placeholder="Ou digite o nome (será salvo também em Funcionários)..." style="flex:2; min-width:180px; padding:6px 10px; font-size:0.82rem;" />
+              <input type="text" id="cls-add-emp-doc" class="form-control" autocomplete="off" placeholder="CPF / Matrícula" style="flex:1; min-width:120px; padding:6px 10px; font-size:0.82rem;" />
+              <button type="button" id="btn-cls-add-emp" class="btn btn-success btn-sm">+ Adicionar na Turma</button>
             </div>
             <div id="cls-part-list" style="max-height:130px; overflow-y:auto; font-size:0.8rem;"></div>
           </div>
@@ -6145,7 +6167,55 @@
         updateCloudUI();
       }
 
+      function updateCloudCapacityGauge() {
+        const sub = document.getElementById("cloud-cap-sub");
+        const badge = document.getElementById("cloud-cap-badge");
+        const bar = document.getElementById("cloud-cap-bar");
+        const met = document.getElementById("cloud-cap-metrics");
+        if (!sub || !badge || !bar || !db) return;
+        try {
+          const serialized = JSON.stringify(db);
+          const bytes = new Blob([serialized]).size;
+          const mb = bytes / (1024 * 1024);
+          const limitMb = 4.5; // Teto seguro do localStorage (~5 MB)
+          const pct = Math.min(100, (mb / limitMb) * 100);
+          const mbStr = mb.toFixed(2).replace(".", ",");
+          const limStr = limitMb.toFixed(1).replace(".", ",");
+          const pctStr = pct.toFixed(1).replace(".", ",");
+          const folgaStr = Math.max(0, 100 - pct).toFixed(1).replace(".", ",");
+
+          sub.innerHTML = `Tamanho atual do banco: <strong>${mbStr} MB / ${limStr} MB — ${pctStr}% usado</strong> (Folga de ${folgaStr}%)`;
+          bar.style.width = Math.max(2, pct).toFixed(1) + "%";
+          if (pct < 65) {
+            bar.style.background = "#16a34a";
+            badge.className = "badge badge-success";
+            badge.textContent = "🟢 Zona Verde — Capacidade Confortável";
+          } else if (pct < 85) {
+            bar.style.background = "#d97706";
+            badge.className = "badge badge-warning";
+            badge.textContent = "🟡 Zona Amarela — Planejar Arquivamento Anual";
+          } else {
+            bar.style.background = "#dc2626";
+            badge.className = "badge badge-danger";
+            badge.textContent = "🔴 Zona Crítica — Migrar p/ Fase 3 (Cloud DB)";
+          }
+          if (met) {
+            const counts = [
+              `🏢 ${(db.companies || []).length} empresas`,
+              `👷 ${(db.employees || []).length} funcionários`,
+              `📚 ${(db.courses || []).length} cursos`,
+              `📅 ${(db.classes || []).length} turmas`,
+              `🎓 ${(db.trainings || []).length} matrículas`,
+              `📁 ${(db.gedDocs || []).length} docs GED`,
+              `💰 ${(db.eadOrders || []).length} lanç. financeiros`
+            ];
+            met.innerHTML = counts.map(c => `<span style="background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:3px 9px;font-weight:600;">${c}</span>`).join("");
+          }
+        } catch (_) {}
+      }
+
       function updateCloudUI() {
+        updateCloudCapacityGauge();
         const pill = document.getElementById("cloud-status-pill");
         const quickBtn = document.getElementById("btn-quick-sync");
         const badge = document.getElementById("cloud-card-badge");
@@ -8377,12 +8447,17 @@
         populateSelectOptions("exam-course-select", courseNames, "Selecione o curso...");
         populateSelectOptions("bank-course-select", courseNames, "Selecione o curso...");
 
-        const exCrs = document.getElementById("exam-course-select").value;
+        const exCrs = (document.getElementById("exam-course-select").value || "").trim().toLowerCase();
+        const stQ = ((document.getElementById("exam-student-search") || {}).value || "").trim().toLowerCase();
         const stSel = document.getElementById("exam-student-select");
-        const students = getScopedTrainings().filter(t => !exCrs || t.course === exCrs);
+        const students = getScopedTrainings()
+          .filter(t => !exCrs || String(t.course || "").trim().toLowerCase() === exCrs)
+          .filter(t => !stQ || [t.name, t.doc, t.company, t.className].join(" ").toLowerCase().includes(stQ))
+          .slice()
+          .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR"));
         const prevSt = stSel.value;
-        stSel.innerHTML = '<option value="">Selecione o colaborador / matrícula...</option>' +
-          students.slice(0, 300).map(t => `<option value="${t.id}">${escapeHTML(t.name)} — ${escapeHTML(t.company)} (${t.type === "REALIZADO" ? "Realizado" : "Pendente"})</option>`).join("");
+        stSel.innerHTML = `<option value="">Selecione o colaborador / matrícula (${students.length} encontrado(s))...</option>` +
+          students.map(t => `<option value="${t.id}">${escapeHTML(t.name)} — ${escapeHTML(t.company || "Turma Aberta")}${t.className ? " [" + escapeHTML(t.className) + "]" : ""} (${t.type === "REALIZADO" ? "Realizado" : "Pendente"})</option>`).join("");
         if (students.some(s => s.id === prevSt)) stSel.value = prevSt;
 
         renderTakeExamQuestions();
@@ -9685,16 +9760,45 @@
           const empName = document.getElementById("cls-add-emp-name").value.trim();
           const empDoc = document.getElementById("cls-add-emp-doc").value.trim();
           if (!code || !course) { showToast("Preencha o Código da Turma e o Curso antes de adicionar funcionários.", "danger"); return; }
-          if (!empName) { showToast("Digite o nome do colaborador.", "danger"); return; }
+          if (!empName) { showToast("Selecione um funcionário da base ou digite o nome.", "danger"); return; }
+
+          // Sync with Cadastros Base -> Funcionários (ensure worker exists in db.employees!)
+          if (!Array.isArray(db.employees)) db.employees = [];
+          const pickedId = (document.getElementById("cls-emp-picker") || {}).value || "";
+          const cleanDoc = empDoc.replace(/\D/g, "");
+          let empObj = pickedId
+            ? db.employees.find(e => e.id === pickedId)
+            : db.employees.find(e =>
+                (cleanDoc && String(e.cpf || "").replace(/\D/g, "") === cleanDoc) ||
+                (e.name && e.name.toLowerCase() === empName.toLowerCase())
+              );
+          const compVal = (empObj && empObj.company) || document.getElementById("cls-company").value || "Turma Aberta";
+          if (!empObj) {
+            empObj = {
+              id: uid("emp"),
+              name: empName,
+              cpf: empDoc,
+              matricula: "",
+              email: "",
+              phone: "",
+              company: compVal,
+              sector: "",
+              role: "",
+              admissionDate: new Date().toISOString().slice(0, 10),
+              status: "Ativo"
+            };
+            db.employees.unshift(empObj);
+          }
+
           const crsObj = db.courses.find(c => c.name === course);
           const clsStatus = document.getElementById("cls-status").value;
-          db.trainings.push({
+          db.trainings.unshift({
             id: uid("tr"),
-            name: empName,
-            doc: empDoc,
-            company: document.getElementById("cls-company").value || "Turma Aberta",
-            sector: "",
-            role: "",
+            name: empObj.name || empName,
+            doc: empObj.cpf || empDoc || empObj.matricula || "",
+            company: compVal,
+            sector: empObj.sector || "",
+            role: empObj.role || "",
             course,
             className: code,
             modality: document.getElementById("cls-modality").value,
@@ -9706,11 +9810,31 @@
             instructor: document.getElementById("cls-instructor").value,
             notes: "Inscrito diretamente pela Turma " + code
           });
+
+          if (typeof registerFinancialPendingFromEnrollment === "function") {
+            registerFinancialPendingFromEnrollment({
+              origin: "MATRICULA_ERP",
+              buyerName: empObj.name || empName,
+              buyerDoc: empObj.cpf || empDoc || "",
+              buyerEmail: empObj.email || "",
+              phone: empObj.phone || "",
+              company: compVal,
+              course,
+              className: code,
+              qty: 1
+            });
+          }
+
           saveDB();
           document.getElementById("cls-add-emp-name").value = "";
           document.getElementById("cls-add-emp-doc").value = "";
+          const pk = document.getElementById("cls-emp-picker");
+          if (pk) pk.value = "";
           renderClassParticipants(code);
-          showToast("Colaborador inscrito na turma!", "success");
+          if (typeof renderEmployeesTab === "function") renderEmployeesTab();
+          if (typeof renderComercialEadPage === "function") renderComercialEadPage();
+          if (typeof updateTopbarBell === "function") updateTopbarBell();
+          showToast("✅ Colaborador inscrito na turma, sincronizado em Funcionários e enviado ao Financeiro!", "success");
         });
         document.getElementById("cls-part-list").addEventListener("click", (e) => {
           const br = e.target.closest(".btn-cls-rem-emp");
@@ -9744,9 +9868,38 @@
             status: document.getElementById("cls-status").value,
             notes: document.getElementById("cls-notes").value.trim()
           };
-          if (id) { const idx = db.classes.findIndex(x => x.id === id); if (idx >= 0) db.classes[idx] = payload; logAction("EDITAR", "Turmas", `Editada turma "${payload.code}".`); }
-          else { db.classes.push(payload); logAction("CRIAR", "Turmas", `Cadastrada turma "${payload.code}" (${payload.course}).`); }
-          saveDB(); closeModal("modal-class"); renderBaseCatalogsPage(); showToast("Turma salva!", "success");
+          let prevCode = "";
+          if (id) {
+            const idx = db.classes.findIndex(x => x.id === id);
+            if (idx >= 0) { prevCode = db.classes[idx].code || ""; db.classes[idx] = payload; }
+            logAction("EDITAR", "Turmas", `Editada turma "${payload.code}".`);
+          } else {
+            db.classes.unshift(payload);
+            logAction("CRIAR", "Turmas", `Cadastrada turma "${payload.code}" (${payload.course}).`);
+          }
+          // Sync classCode rename & Concluída status -> linked trainings in Controle de Treinamentos, Certificados & Provas
+          let syncedCount = 0;
+          (db.trainings || []).forEach(t => {
+            if (prevCode && prevCode !== payload.code && t.className === prevCode) {
+              t.className = payload.code;
+            }
+            if (t.className === payload.code) {
+              if (payload.course) t.course = payload.course;
+              if (payload.instructor && !t.instructor) t.instructor = payload.instructor;
+              if (payload.status === "Concluída" && t.type !== "REALIZADO") {
+                t.type = "REALIZADO";
+                t.progress = 100;
+                syncedCount++;
+              }
+            }
+          });
+          saveDB();
+          closeModal("modal-class");
+          if (typeof renderAll === "function") renderAll();
+          else renderBaseCatalogsPage();
+          showToast(syncedCount > 0
+            ? `✅ Turma salva e ${syncedCount} matrícula(s) atualizada(s) automaticamente para REALIZADO!`
+            : "Turma salva e sincronizada!", "success");
         });
         document.getElementById("classes-table-body").addEventListener("click", (e) => {
           const ba = e.target.closest(".btn-att-cls");
@@ -14079,6 +14232,62 @@
             showToast("Alerta financeiro marcado como conferido!", "success");
           });
         }
+      })();
+
+
+      // =========================================================
+      // v29: PICKER DE FUNCIONÁRIOS NA TURMA + BUSCA EM PROVAS + MEDIDOR DO BANCO
+      // =========================================================
+      function refreshClassEmpPicker() {
+        const pk = document.getElementById("cls-emp-picker");
+        if (!pk || !db) return;
+        const emps = (db.employees || [])
+          .filter(e => (e.status || "Ativo") !== "Desligado" && (!e.company || matchesActiveScope(e.company)))
+          .slice()
+          .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR"));
+        pk.innerHTML = `<option value="">👷 Selecionar funcionário já cadastrado na base (${emps.length})...</option>` +
+          emps.map(e => `<option value="${escapeHTML(e.id)}">${escapeHTML(e.name)}${e.cpf ? " (" + escapeHTML(e.cpf) + ")" : ""} — ${escapeHTML(e.company || "")}</option>`).join("");
+      }
+
+      (function initV29Integrations() {
+        // Refresh employee picker whenever modal-class opens
+        const origOpenCls = typeof openClsModal === "function" ? openClsModal : null;
+        if (origOpenCls) {
+          const newClsBtn = document.getElementById("btn-new-class");
+          if (newClsBtn) newClsBtn.addEventListener("click", () => setTimeout(refreshClassEmpPicker, 30));
+          const clsTbody = document.getElementById("classes-table-body");
+          if (clsTbody) clsTbody.addEventListener("click", (e) => {
+            if (e.target.closest(".btn-edit-cls")) setTimeout(refreshClassEmpPicker, 30);
+          });
+        }
+
+        const clsPk = document.getElementById("cls-emp-picker");
+        if (clsPk) {
+          clsPk.addEventListener("change", () => {
+            const emp = (db.employees || []).find(e => e.id === clsPk.value);
+            if (!emp) return;
+            const nm = document.getElementById("cls-add-emp-name");
+            const dc = document.getElementById("cls-add-emp-doc");
+            if (nm) nm.value = emp.name || "";
+            if (dc) dc.value = emp.cpf || emp.matricula || "";
+          });
+        }
+
+        const openNewEmpFromCls = document.getElementById("btn-cls-open-new-emp");
+        if (openNewEmpFromCls) {
+          openNewEmpFromCls.addEventListener("click", () => {
+            if (typeof openEmployeeModal === "function") openEmployeeModal(null);
+          });
+        }
+
+        const exStSearch = document.getElementById("exam-student-search");
+        if (exStSearch) {
+          exStSearch.addEventListener("input", () => {
+            if (typeof renderExamsPage === "function") renderExamsPage();
+          });
+        }
+
+        setTimeout(() => { if (typeof updateCloudCapacityGauge === "function") updateCloudCapacityGauge(); }, 300);
       })();
 
       window.navigateTo = navigateTo;
