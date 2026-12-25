@@ -3756,6 +3756,7 @@
             <div class="tabs">
               <button class="tab-btn active" data-acctab="tab-users">👤 Usuários do Sistema (Login)</button>
               <button class="tab-btn" data-acctab="tab-roles">🛡️ Perfis de Acesso</button>
+              <button class="tab-btn" data-acctab="tab-portal-matrix">🔐 Matriz de Portais (C/I/A/E)</button>
             </div>
 
             <div id="tab-users" class="acctab-content">
@@ -3793,7 +3794,56 @@
                 </table>
               </div>
             </div>
-          </div>
+          
+            <div id="tab-portal-matrix" class="acctab-content hidden">
+              <div class="card-header" style="flex-wrap:wrap;gap:10px;">
+                <div>
+                  <div class="card-title">🔐 Matriz de Portais &amp; Permissões CRUD (Consultar / Incluir / Alterar / Excluir)</div>
+                  <div class="card-subtitle">Defina exatamente quais portais HTML cada usuário pode acessar e quais operações (C / I / A / E) estão liberadas</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-pm-save-all">💾 Salvar Permissões na Nuvem</button>
+              </div>
+
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin-bottom:14px;display:grid;grid-template-columns:minmax(240px,1.2fr) minmax(240px,1.4fr);gap:14px;align-items:end;">
+                <div>
+                  <label class="form-label" for="pm-user-select">1. Selecione o Usuário do Sistema</label>
+                  <select id="pm-user-select" class="form-control"></select>
+                </div>
+                <div>
+                  <label class="form-label">2. Aplicar Modelo Rápido de Perfil (ou marque manualmente abaixo)</label>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm pm-preset" data-preset="admin">👑 Admin Total</button>
+                    <button type="button" class="btn btn-outline btn-sm pm-preset" data-preset="financeiro">💰 Financeiro</button>
+                    <button type="button" class="btn btn-outline btn-sm pm-preset" data-preset="studio">🎬 Produtor EAD</button>
+                    <button type="button" class="btn btn-outline btn-sm pm-preset" data-preset="gestor_cliente">🏢 Gestor Cliente</button>
+                    <button type="button" class="btn btn-outline btn-sm pm-preset" data-preset="operador">👷 Operador SST</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-wrap" style="margin-bottom:14px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Portal / Módulo HTML</th>
+                      <th style="text-align:center;">👁️ Consultar</th>
+                      <th style="text-align:center;">➕ Incluir</th>
+                      <th style="text-align:center;">✏️ Alterar</th>
+                      <th style="text-align:center;">🗑️ Excluir</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pm-matrix-tbody"></tbody>
+                </table>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;">
+                <div style="font-size:0.82rem;color:#1e3a5f;">
+                  <strong>🔑 Chave de Acesso Rápido:</strong> Envie o link direto do portal permitido + orientações de login para o usuário selecionado.
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-pm-copy-invite">📋 Copiar Convite &amp; Link do Portal</button>
+              </div>
+            </div>
+</div>
         </section>
 
 
@@ -15575,6 +15625,177 @@
         });
 
         setTimeout(renderSafetyOpsCards, 350);
+      })();
+
+
+      // =========================================================
+      // V32: MATRIZ DE PORTAIS CRUD (C/I/A/E) + SHARED ADMIN SSO
+      // =========================================================
+      const ADMIN_SSO_KEY = "digitech_admin_sso_v1";
+
+      function defaultPortalAccessForUser(u) {
+        const isAdmin = !u || String(u.roleId || "").toLowerCase().includes("admin") || String(u.role || "").toLowerCase().includes("admin");
+        if (isAdmin) {
+          return {
+            hub: { consultar: true, incluir: true, alterar: true, excluir: true },
+            erp: { consultar: true, incluir: true, alterar: true, excluir: true },
+            studio: { consultar: true, incluir: true, alterar: true, excluir: true },
+            financeiro: { consultar: true, incluir: true, alterar: true, excluir: true }
+          };
+        }
+        return {
+          hub: { consultar: true, incluir: false, alterar: false, excluir: false },
+          erp: { consultar: true, incluir: true, alterar: true, excluir: false },
+          studio: { consultar: false, incluir: false, alterar: false, excluir: false },
+          financeiro: { consultar: false, incluir: false, alterar: false, excluir: false }
+        };
+      }
+
+      const PM_PRESETS = {
+        admin: {
+          hub: { consultar: true, incluir: true, alterar: true, excluir: true },
+          erp: { consultar: true, incluir: true, alterar: true, excluir: true },
+          studio: { consultar: true, incluir: true, alterar: true, excluir: true },
+          financeiro: { consultar: true, incluir: true, alterar: true, excluir: true }
+        },
+        financeiro: {
+          hub: { consultar: true, incluir: false, alterar: false, excluir: false },
+          erp: { consultar: false, incluir: false, alterar: false, excluir: false },
+          studio: { consultar: false, incluir: false, alterar: false, excluir: false },
+          financeiro: { consultar: true, incluir: true, alterar: true, excluir: true }
+        },
+        studio: {
+          hub: { consultar: true, incluir: false, alterar: false, excluir: false },
+          erp: { consultar: false, incluir: false, alterar: false, excluir: false },
+          studio: { consultar: true, incluir: true, alterar: true, excluir: false },
+          financeiro: { consultar: false, incluir: false, alterar: false, excluir: false }
+        },
+        gestor_cliente: {
+          hub: { consultar: false, incluir: false, alterar: false, excluir: false },
+          erp: { consultar: true, incluir: false, alterar: false, excluir: false },
+          studio: { consultar: false, incluir: false, alterar: false, excluir: false },
+          financeiro: { consultar: false, incluir: false, alterar: false, excluir: false }
+        },
+        operador: {
+          hub: { consultar: true, incluir: false, alterar: false, excluir: false },
+          erp: { consultar: true, incluir: true, alterar: true, excluir: false },
+          studio: { consultar: false, incluir: false, alterar: false, excluir: false },
+          financeiro: { consultar: false, incluir: false, alterar: false, excluir: false }
+        }
+      };
+
+      const PM_PORTALS = [
+        { key: "hub", label: "⊞ Central de Plataformas (hub.html)", desc: "Painel executivo para alternar entre portais" },
+        { key: "erp", label: "🏢 ERP Técnico SST (index.html)", desc: "Turmas, Trabalhadores, Certificados, CIPA, GED e Nuvem" },
+        { key: "studio", label: "🎬 Studio de Cursos EAD (studio.html)", desc: "Criar cursos, subir vídeos no Drive, apostilas e provas" },
+        { key: "financeiro", label: "💰 Departamento Financeiro (financeiro.html)", desc: "Contas a Receber/Pagar, Recibos PDF, B2B e Preços" }
+      ];
+
+      function renderPortalMatrixTab() {
+        const sel = document.getElementById("pm-user-select");
+        const tbody = document.getElementById("pm-matrix-tbody");
+        if (!sel || !tbody) return;
+        const users = db.users || [];
+        const prevVal = sel.value;
+        sel.innerHTML = users.map(u => `<option value="${escapeHTML(u.id)}" ${u.id === prevVal ? "selected" : ""}>${escapeHTML(u.name || u.email)} (${escapeHTML(u.email)})</option>`).join("");
+        const user = users.find(u => u.id === sel.value) || users[0];
+        if (!user) { tbody.innerHTML = ""; return; }
+        if (!user.portalAccess) user.portalAccess = defaultPortalAccessForUser(user);
+
+        tbody.innerHTML = PM_PORTALS.map(pt => {
+          const perm = user.portalAccess[pt.key] || { consultar: false, incluir: false, alterar: false, excluir: false };
+          return `<tr>
+            <td><strong>${pt.label}</strong><div style="font-size:0.74rem;color:#64748b;">${pt.desc}</div></td>
+            ${["consultar", "incluir", "alterar", "excluir"].map(act => `
+              <td style="text-align:center;">
+                <input type="checkbox" class="pm-chk" data-portal="${pt.key}" data-act="${act}" ${perm[act] ? "checked" : ""} style="width:18px;height:18px;cursor:pointer;" />
+              </td>`).join("")}
+          </tr>`;
+        }).join("");
+
+        tbody.querySelectorAll(".pm-chk").forEach(chk => {
+          chk.addEventListener("change", () => {
+            const pKey = chk.dataset.portal;
+            const act = chk.dataset.act;
+            if (!user.portalAccess[pKey]) user.portalAccess[pKey] = { consultar: false, incluir: false, alterar: false, excluir: false };
+            user.portalAccess[pKey][act] = chk.checked;
+            if (chk.checked && act !== "consultar") {
+              user.portalAccess[pKey].consultar = true;
+              const cBox = tbody.querySelector(`.pm-chk[data-portal="${pKey}"][data-act="consultar"]`);
+              if (cBox) cBox.checked = true;
+            }
+          });
+        });
+      }
+
+      // Hook SSO write on enterApp & clear on logout
+      const _origEnterAppV32 = typeof enterApp === "function" ? enterApp : null;
+      if (_origEnterAppV32) {
+        enterApp = function(user, recordLogin) {
+          try {
+            if (user && user.email) sessionStorage.setItem(ADMIN_SSO_KEY, JSON.stringify({ email: user.email, ts: Date.now() }));
+          } catch (e) {}
+          _origEnterAppV32(user, recordLogin);
+        };
+      }
+
+      (function wireV32RbacAndSso() {
+        // Auto-SSO login into index.html if already authenticated in hub/studio/financeiro!
+        setTimeout(() => {
+          try {
+            if (!currentUser) {
+              const sso = JSON.parse(sessionStorage.getItem(ADMIN_SSO_KEY) || "null");
+              if (sso && sso.email) {
+                const u = (db.users || []).find(x => String(x.email || "").toLowerCase() === sso.email.toLowerCase() && x.active);
+                if (u) enterApp(u, false);
+              }
+            }
+          } catch (e) {}
+        }, 450);
+
+        const sel = document.getElementById("pm-user-select");
+        if (sel) sel.addEventListener("change", renderPortalMatrixTab);
+
+        document.querySelectorAll(".pm-preset").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const selEl = document.getElementById("pm-user-select");
+            const u = (db.users || []).find(x => x.id === (selEl && selEl.value));
+            if (!u) return;
+            const p = PM_PRESETS[btn.dataset.preset];
+            if (!p) return;
+            u.portalAccess = JSON.parse(JSON.stringify(p));
+            renderPortalMatrixTab();
+            showToast("Modelo aplicado! Clique em 💾 Salvar Permissões na Nuvem.", "info");
+          });
+        });
+
+        const btnSavePm = document.getElementById("btn-pm-save-all");
+        if (btnSavePm) btnSavePm.addEventListener("click", () => {
+          saveDB();
+          showToast("🔐 Matriz de Permissões (C/I/A/E) salva e sincronizada com todos os portais!", "success");
+        });
+
+        const btnCopyInv = document.getElementById("btn-pm-copy-invite");
+        if (btnCopyInv) btnCopyInv.addEventListener("click", () => {
+          const selEl = document.getElementById("pm-user-select");
+          const u = (db.users || []).find(x => x.id === (selEl && selEl.value));
+          if (!u) return;
+          const pa = u.portalAccess || defaultPortalAccessForUser(u);
+          const base = window.location.href.replace(/[^/]*$/, "");
+          let targetFile = "hub.html";
+          if (!pa.hub || !pa.hub.consultar) {
+            if (pa.studio && pa.studio.consultar) targetFile = "studio.html";
+            else if (pa.financeiro && pa.financeiro.consultar) targetFile = "financeiro.html";
+            else targetFile = "index.html";
+          }
+          const txt = `Olá ${u.name || ""}! Seu acesso à Plataforma Digitech SST foi liberado.\n\nLink do Portal: ${base}${targetFile}\nLogin: ${u.email}\n(Use sua senha cadastrada.)`;
+          navigator.clipboard.writeText(txt).then(() => showToast("📋 Convite com link do portal copiado!", "success")).catch(() => prompt("Copie o convite:", txt));
+        });
+
+        // Re-render matrix when tab is clicked
+        document.querySelectorAll('[data-acctab="tab-portal-matrix"]').forEach(b => {
+          b.addEventListener("click", () => setTimeout(renderPortalMatrixTab, 50));
+        });
       })();
 
       window.navigateTo = navigateTo;
