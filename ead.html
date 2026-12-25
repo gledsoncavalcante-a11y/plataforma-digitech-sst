@@ -460,25 +460,80 @@
       <div id="student-login-box" class="card" style="max-width:480px;margin:20px auto;">
         <h2>🎓 Área do Aluno — Digitech EAD</h2>
         <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 16px;">
-          Acesse com o <strong>e-mail</strong> ou <strong>CPF / matrícula</strong> cadastrado pela sua empresa para assistir às aulas e realizar a avaliação final.
+          Entre com seu <strong>e-mail</strong> e <strong>senha</strong> enviados após a confirmação da matrícula.
         </p>
-        <div style="display:flex;flex-direction:column;gap:12px;">
+
+        <!-- SUB-FORM 1: LOGIN NORMAL -->
+        <div id="stu-pane-login" style="display:flex;flex-direction:column;gap:12px;">
           <div>
             <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">E-mail ou CPF / Matrícula *</label>
-            <input type="text" id="stu-login-id" class="form-control" placeholder="Ex.: seuemail@gmail.com ou matrícula" />
+            <input type="text" id="stu-login-id" class="form-control" placeholder="seuemail@empresa.com" />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">Senha *</label>
+            <input type="password" id="stu-login-pass" class="form-control" placeholder="Digite sua senha" />
           </div>
           <button type="button" id="btn-stu-login" class="btn btn-primary">Entrar na Sala de Aula →</button>
-          <div id="stu-login-msg" style="font-size:0.82rem;color:var(--danger);"></div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:0.82rem;margin-top:4px;">
+            <button type="button" style="border:none;background:transparent;color:var(--primary);font-weight:600;cursor:pointer;padding:0;" onclick="showStuAuthPane('first')">✨ Primeiro acesso (Criar senha)</button>
+            <button type="button" style="border:none;background:transparent;color:var(--primary);font-weight:600;cursor:pointer;padding:0;" onclick="showStuAuthPane('recover')">📩 Esqueci minha senha</button>
+          </div>
         </div>
+
+        <!-- SUB-FORM 2: PRIMEIRO ACESSO / CRIAR SENHA -->
+        <div id="stu-pane-first" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:0.8rem;color:#1e3a8a;">
+            Já foi matriculado pela sua empresa mas ainda não definiu uma senha? Informe seu e-mail ou matrícula abaixo e crie sua senha pessoal.
+          </div>
+          <input type="text" id="stu-first-id" class="form-control" placeholder="Seu e-mail, CPF ou matrícula *" />
+          <input type="password" id="stu-first-p1" class="form-control" placeholder="Crie sua nova senha (mín. 6 caracteres) *" />
+          <input type="password" id="stu-first-p2" class="form-control" placeholder="Confirme sua nova senha *" />
+          <button type="button" id="btn-stu-first-save" class="btn btn-success">✅ Criar Senha e Entrar</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="showStuAuthPane('login')">← Voltar ao Login</button>
+        </div>
+
+        <!-- SUB-FORM 3: RECUPERAR SENHA POR E-MAIL -->
+        <div id="stu-pane-recover" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:0.8rem;color:#78350f;">
+            Informe o e-mail cadastrado nos seus dados pessoais. Enviaremos um <strong>código de 6 dígitos</strong> para você redefinir sua senha.
+          </div>
+          <input type="email" id="stu-rec-email" class="form-control" placeholder="Seu e-mail cadastrado *" />
+          <button type="button" id="btn-stu-rec-send" class="btn btn-primary btn-sm">📩 Enviar Código por E-mail</button>
+          <div id="stu-rec-step2" class="hidden" style="display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid #e2e8f0;">
+            <input type="text" id="stu-rec-code" class="form-control" placeholder="Código de 6 dígitos recebido no e-mail *" />
+            <input type="password" id="stu-rec-p1" class="form-control" placeholder="Nova senha (mín. 6 caracteres) *" />
+            <input type="password" id="stu-rec-p2" class="form-control" placeholder="Confirme a nova senha *" />
+            <button type="button" id="btn-stu-rec-confirm" class="btn btn-success">🔐 Redefinir Senha e Entrar</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="showStuAuthPane('login')">← Voltar ao Login</button>
+        </div>
+
+        <div id="stu-login-msg" style="font-size:0.82rem;color:var(--danger);margin-top:10px;"></div>
       </div>
 
-      <div id="student-dashboard-box" class="hidden">
+      <div id="student-dashboard-box"  class="hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
           <div>
             <h2 id="stu-welcome">Meus Treinamentos</h2>
             <p id="stu-meta" style="margin:2px 0 0;color:var(--muted);font-size:0.86rem;"></p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="studentLogout()">🚪 Sair da Área do Aluno</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('stu-change-pass-box').classList.toggle('hidden')">🔑 Alterar Minha Senha</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="studentLogout()">🚪 Sair</button>
+          </div>
+        </div>
+        
+        <div id="stu-change-pass-box" class="card hidden" style="max-width:460px;margin-bottom:18px;border-color:#bfdbfe;background:#f8fafc;">
+          <h3 style="margin-bottom:8px;">🔑 Alterar Minha Senha</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <input type="password" id="stu-chg-cur" class="form-control" placeholder="Senha atual *" />
+            <input type="password" id="stu-chg-n1" class="form-control" placeholder="Nova senha (mín. 6 caracteres) *" />
+            <input type="password" id="stu-chg-n2" class="form-control" placeholder="Confirmar nova senha *" />
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="btn-stu-chg-save" class="btn btn-primary btn-sm">💾 Salvar Nova Senha</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('stu-change-pass-box').classList.add('hidden')">Cancelar</button>
+            </div>
+          </div>
         </div>
         <div id="stu-enrollments-list" class="courses-grid"></div>
       </div>
@@ -996,17 +1051,27 @@
       });
 
       // STUDENT PORTAL & CLASSROOM
-      document.getElementById("btn-stu-login").addEventListener("click", async () => {
-        const idVal = (document.getElementById("stu-login-id").value || "").trim().toLowerCase();
-        const msg = document.getElementById("stu-login-msg");
-        msg.textContent = "";
-        if (!idVal) { msg.textContent = "Informe seu e-mail, CPF ou matrícula."; return; }
-        msg.textContent = "Carregando suas matrículas...";
-        if (!cloudDB) await pullCloud();
+      /* === V22_STUDENT_AUTH_EAD === */
+      let pendingStuRecovery = null;
+
+      async function sha256Hex(str) {
+        const buf = new TextEncoder().encode(String(str || ""));
+        const hash = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      window.showStuAuthPane = function(pane) {
+        ["login","first","recover"].forEach(p => {
+          const el = document.getElementById("stu-pane-" + p);
+          if (el) el.classList.toggle("hidden", p !== pane);
+        });
+        document.getElementById("stu-login-msg").textContent = "";
+      };
+
+      function findStudentAndEnrollments(idVal) {
         const trs = (cloudDB && cloudDB.trainings) || [];
         const emps = (cloudDB && cloudDB.employees) || [];
         const cleanNum = idVal.replace(/\D/g, "");
-
         const empMatch = emps.find(e =>
           (e.email && e.email.toLowerCase() === idVal) ||
           (cleanNum && String(e.cpf || "").replace(/\D/g, "") === cleanNum) ||
@@ -1016,20 +1081,171 @@
           const hay = (String(t.doc || "") + " " + String(t.notes || "") + " " + String(t.name || "")).toLowerCase();
           return hay.includes(idVal) || (empMatch && t.name && t.name.toLowerCase() === empMatch.name.toLowerCase());
         });
+        return { empMatch, myTrs };
+      }
 
-        if (!myTrs.length && !empMatch) {
-          msg.textContent = "Nenhuma matrícula encontrada com esse e-mail/matrícula. Verifique com seu RH ou compre um curso na vitrine.";
-          return;
-        }
+      function completeStudentLogin(empMatch, myTrs, fallbackEmail) {
         activeStudent = {
+          empRef: empMatch || null,
           name: (empMatch && empMatch.name) || (myTrs[0] && myTrs[0].name) || "Aluno",
-          email: (empMatch && empMatch.email) || idVal,
+          email: (empMatch && empMatch.email) || fallbackEmail,
           company: (empMatch && empMatch.company) || (myTrs[0] && myTrs[0].company) || "",
           doc: (empMatch && (empMatch.cpf || empMatch.matricula)) || (myTrs[0] && myTrs[0].doc) || "",
           enrollments: myTrs
         };
-        msg.textContent = "";
+        document.getElementById("stu-login-msg").textContent = "";
+        document.getElementById("stu-login-pass").value = "";
         renderStudentDashboard();
+        if (empMatch && empMatch.mustChangePassword) {
+          document.getElementById("stu-change-pass-box").classList.remove("hidden");
+          toast("Bem-vindo! Se desejar, altere sua senha provisória acima.");
+        }
+      }
+
+      // 1. Login com E-mail + Senha
+      document.getElementById("btn-stu-login").addEventListener("click", async () => {
+        const idVal = (document.getElementById("stu-login-id").value || "").trim().toLowerCase();
+        const pass = document.getElementById("stu-login-pass").value || "";
+        const msg = document.getElementById("stu-login-msg");
+        msg.textContent = "";
+        if (!idVal) { msg.textContent = "Informe seu e-mail, CPF ou matrícula."; return; }
+        msg.textContent = "Verificando credenciais...";
+        await pullCloud();
+        const { empMatch, myTrs } = findStudentAndEnrollments(idVal);
+        if (!empMatch && !myTrs.length) {
+          msg.textContent = "Cadastro não encontrado. Verifique seu e-mail ou adquira um curso na vitrine.";
+          return;
+        }
+        if (empMatch && empMatch.passwordHash) {
+          if (!pass) { msg.textContent = "Digite sua senha de acesso."; return; }
+          const h = await sha256Hex(pass);
+          if (h !== empMatch.passwordHash) {
+            msg.textContent = "Senha incorreta. Clique em 'Esqueci minha senha' para redefinir por e-mail.";
+            return;
+          }
+          completeStudentLogin(empMatch, myTrs, idVal);
+        } else {
+          // Imported employee without password yet -> guide to Primeiro Acesso!
+          msg.textContent = "Você ainda não criou sua senha pessoal. Use 'Primeiro acesso (Criar senha)' abaixo!";
+          document.getElementById("stu-first-id").value = idVal;
+          showStuAuthPane("first");
+        }
+      });
+
+      // 2. Primeiro Acesso (Criar Senha)
+      document.getElementById("btn-stu-first-save").addEventListener("click", async () => {
+        const idVal = (document.getElementById("stu-first-id").value || "").trim().toLowerCase();
+        const p1 = document.getElementById("stu-first-p1").value || "";
+        const p2 = document.getElementById("stu-first-p2").value || "";
+        const msg = document.getElementById("stu-login-msg");
+        msg.textContent = "";
+        if (!idVal) { msg.textContent = "Informe seu e-mail, CPF ou matrícula."; return; }
+        if (p1.length < 6) { msg.textContent = "A senha deve ter pelo menos 6 caracteres."; return; }
+        if (p1 !== p2) { msg.textContent = "As senhas não coincidem."; return; }
+        await pullCloud();
+        let { empMatch, myTrs } = findStudentAndEnrollments(idVal);
+        if (!empMatch && !myTrs.length) {
+          msg.textContent = "Nenhuma matrícula encontrada com esse dado.";
+          return;
+        }
+        if (empMatch && empMatch.passwordHash) {
+          msg.textContent = "Você já possui senha cadastrada. Faça login ou use 'Esqueci minha senha'.";
+          return;
+        }
+        const h = await sha256Hex(p1);
+        if (!cloudDB.employees) cloudDB.employees = [];
+        if (!empMatch) {
+          empMatch = { id: "emp_" + Date.now(), name: myTrs[0].name, cpf: myTrs[0].doc || "", email: idVal.includes("@") ? idVal : "", company: myTrs[0].company || "", status: "Ativo" };
+          cloudDB.employees.unshift(empMatch);
+        }
+        empMatch.passwordHash = h;
+        empMatch.mustChangePassword = false;
+        await pushCloud();
+        toast("Senha criada com sucesso!");
+        completeStudentLogin(empMatch, myTrs, idVal);
+      });
+
+      // 3. Esqueci Minha Senha (Código de 6 dígitos por e-mail)
+      document.getElementById("btn-stu-rec-send").addEventListener("click", async () => {
+        const email = (document.getElementById("stu-rec-email").value || "").trim().toLowerCase();
+        const msg = document.getElementById("stu-login-msg");
+        msg.textContent = "";
+        if (!email || !email.includes("@")) { msg.textContent = "Informe um e-mail válido."; return; }
+        msg.textContent = "Enviando código de recuperação...";
+        await pullCloud();
+        const { empMatch, myTrs } = findStudentAndEnrollments(email);
+        if (!empMatch && !myTrs.length) {
+          msg.textContent = "E-mail não encontrado na base de alunos.";
+          return;
+        }
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        pendingStuRecovery = { email, code, expiresAt: Date.now() + 15 * 60 * 1000 };
+        try {
+          const r = await fetch(CLOUD_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "send_recovery_email", token: "", email, code })
+          });
+          const j = await r.json();
+          if (j && j.ok) {
+            msg.style.color = "#065f46";
+            msg.textContent = "✅ Código de 6 dígitos enviado para " + email + "! Verifique sua caixa de entrada ou spam.";
+            document.getElementById("stu-rec-step2").classList.remove("hidden");
+          } else {
+            msg.style.color = "var(--danger)";
+            msg.textContent = "Não foi possível enviar o e-mail: " + ((j && j.error) || "tente novamente");
+          }
+        } catch (_) {
+          msg.style.color = "var(--danger)";
+          msg.textContent = "Erro de conexão ao enviar o código.";
+        }
+      });
+
+      document.getElementById("btn-stu-rec-confirm").addEventListener("click", async () => {
+        const code = (document.getElementById("stu-rec-code").value || "").trim();
+        const p1 = document.getElementById("stu-rec-p1").value || "";
+        const p2 = document.getElementById("stu-rec-p2").value || "";
+        const msg = document.getElementById("stu-login-msg");
+        msg.style.color = "var(--danger)";
+        if (!pendingStuRecovery || Date.now() > pendingStuRecovery.expiresAt) { msg.textContent = "Solicite um novo código."; return; }
+        if (code !== pendingStuRecovery.code) { msg.textContent = "Código inválido."; return; }
+        if (p1.length < 6) { msg.textContent = "A nova senha deve ter pelo menos 6 caracteres."; return; }
+        if (p1 !== p2) { msg.textContent = "As senhas não coincidem."; return; }
+        let { empMatch, myTrs } = findStudentAndEnrollments(pendingStuRecovery.email);
+        const h = await sha256Hex(p1);
+        if (!cloudDB.employees) cloudDB.employees = [];
+        if (!empMatch) {
+          empMatch = { id: "emp_" + Date.now(), name: (myTrs[0] && myTrs[0].name) || "Aluno", email: pendingStuRecovery.email, company: (myTrs[0] && myTrs[0].company) || "", status: "Ativo" };
+          cloudDB.employees.unshift(empMatch);
+        }
+        empMatch.passwordHash = h;
+        empMatch.mustChangePassword = false;
+        await pushCloud();
+        pendingStuRecovery = null;
+        toast("Senha redefinida com sucesso!");
+        completeStudentLogin(empMatch, myTrs, empMatch.email);
+      });
+
+      // 4. Alterar Minha Senha (dentro da Área do Aluno)
+      document.getElementById("btn-stu-chg-save").addEventListener("click", async () => {
+        if (!activeStudent || !activeStudent.empRef) { toast("Perfil não vinculado."); return; }
+        const cur = document.getElementById("stu-chg-cur").value || "";
+        const n1 = document.getElementById("stu-chg-n1").value || "";
+        const n2 = document.getElementById("stu-chg-n2").value || "";
+        if (activeStudent.empRef.passwordHash) {
+          const ch = await sha256Hex(cur);
+          if (ch !== activeStudent.empRef.passwordHash) { toast("Senha atual incorreta."); return; }
+        }
+        if (n1.length < 6) { toast("A nova senha deve ter pelo menos 6 caracteres."); return; }
+        if (n1 !== n2) { toast("As novas senhas não coincidem."); return; }
+        activeStudent.empRef.passwordHash = await sha256Hex(n1);
+        activeStudent.empRef.mustChangePassword = false;
+        await pushCloud();
+        document.getElementById("stu-chg-cur").value = "";
+        document.getElementById("stu-chg-n1").value = "";
+        document.getElementById("stu-chg-n2").value = "";
+        document.getElementById("stu-change-pass-box").classList.add("hidden");
+        toast("✅ Senha alterada e salva na nuvem com sucesso!");
       });
 
       window.studentLogout = function() {
