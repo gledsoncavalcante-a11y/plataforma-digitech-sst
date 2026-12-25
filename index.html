@@ -4323,6 +4323,7 @@
                 </p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-sm" id="btn-st-dup-draft" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.35);" title="Cria uma cópia em rascunho para testar alterações sem afetar o curso publicado">📋 Duplicar Rascunho</button>
                 <button type="button" class="btn btn-sm" id="btn-st-new-course" style="background:#fff;color:#073B6E;font-weight:700;border:none;">➕ Novo Curso (Rascunho)</button>
                 <button type="button" class="btn btn-sm" id="btn-st-preview" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.35);">👁️ Pré-visualizar como Aluno</button>
                 <button type="button" class="btn btn-sm" id="btn-st-save-top" style="background:#10b981;color:#fff;font-weight:700;border:none;">💾 Salvar Curso</button>
@@ -4348,6 +4349,14 @@
             </div>
           </div>
 
+          <!-- BARREIRA DE SEGURANÇA PARA CURSO PUBLICADO (v31) -->
+          <div id="st-live-warning" class="hidden" style="margin-bottom:12px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div style="font-size:0.82rem;color:#92400e;line-height:1.4;">
+              <strong>🛡️ Curso em Operação (PUBLICADO):</strong> As alterações só vão ao ar quando você clicar em <strong>💾 Salvar Curso</strong> — e um <strong>Snapshot automático de backup</strong> é gravado antes de salvar para você poder desfazer a qualquer momento. Para testes grandes, use <strong>📋 Duplicar Rascunho</strong>.
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('nuvem')" style="border-color:#d97706;color:#92400e;white-space:nowrap;">🛡️ Ver Backups</button>
+          </div>
+
           <!-- STUDIO STEP TABS -->
           <div class="card" style="margin-bottom:14px;padding:10px 14px;">
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
@@ -4368,7 +4377,53 @@
             <div class="card">
               <h3 style="margin:0 0 14px;font-size:1.05rem;">📋 Dados Comerciais, Identidade &amp; Capa do Curso</h3>
               <div style="display:grid;grid-template-columns:minmax(280px,1.6fr) minmax(240px,1fr);gap:18px;align-items:start;">
-                <div class="form-grid">
+                
+            <!-- MODO MANUTENÇÃO PROFISSIONAL & CENTRAL DE BACKUP / SNAPSHOTS (v31) -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-bottom:18px;">
+              <!-- CARD 1: MODO MANUTENÇÃO -->
+              <div id="cloud-maintenance-card" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                  <strong style="font-size:0.92rem;color:#073B6E;">🚧 Modo Manutenção (Vitrine &amp; Portal)</strong>
+                  <span id="maint-status-badge" class="badge badge-success">🟢 ONLINE</span>
+                </div>
+                <p style="font-size:0.79rem;color:#475569;margin:0 0 10px;line-height:1.45;">
+                  Ative antes de fazer grandes alterações estruturais. Os alunos verão uma tela profissional da Digitech avisando que voltaremos em breve, sem erros.
+                </p>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+                  <input type="text" id="maint-msg" placeholder="Mensagem de manutenção para os alunos..." style="width:100%;font-size:0.8rem;" />
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <input type="text" id="maint-eta" placeholder="Previsão (ex.: Voltamos às 18h)" style="font-size:0.8rem;" />
+                    <input type="text" id="maint-contact" placeholder="Contato / Suporte" style="font-size:0.8rem;" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" id="btn-maint-toggle" style="background:#f59e0b;color:#1e293b;font-weight:700;border:none;">🚧 Ativar Modo Manutenção</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-maint-save-text">💾 Salvar Mensagem</button>
+                </div>
+              </div>
+
+              <!-- CARD 2: BACKUP & PONTOS DE RESTAURAÇÃO (SNAPSHOTS) -->
+              <div id="cloud-backup-card" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <strong style="font-size:0.92rem;color:#073B6E;">🛡️ Backup &amp; Restauração (Snapshots)</strong>
+                  <span id="snap-count-badge" class="badge badge-primary">0 snapshots</span>
+                </div>
+                <p style="font-size:0.79rem;color:#475569;margin:0 0 10px;line-height:1.45;">
+                  O sistema salva pontos de restauração automáticos antes de alterações em cursos e preços. Se algo sair errado, restaure a versão anterior em 1 clique.
+                </p>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-snap-create">💾 Criar Ponto Agora</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-snap-download">⬇️ Baixar .JSON</button>
+                  <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;">
+                    📤 Restaurar .JSON
+                    <input type="file" id="inp-snap-upload" accept=".json,application/json" style="display:none;" />
+                  </label>
+                </div>
+                <div id="safety-snapshots-list" style="display:flex;flex-direction:column;gap:6px;max-height:165px;overflow-y:auto;"></div>
+              </div>
+            </div>
+
+            <div class="form-grid">
                   <div class="form-group full">
                     <label>Título Oficial do Curso *</label>
                     <input type="text" id="st-title" placeholder="Ex.: NR 20 — Segurança com Líquidos e Inflamáveis (Intermediário)" />
@@ -13518,8 +13573,14 @@
           <td><span class="badge badge-primary">${escapeHTML(p.nrTag || "SST")}</span> <strong>${escapeHTML(p.title)}</strong></td>
           <td>${p.hours || 8}h • ${p.validityMonths || 24}m</td>
           <td>${(p.modules || []).length} módulo(s)</td>
-          <td><strong>${fmtBRL(p.price)}</strong></td>
-          <td><span class="badge ${p.active !== false ? "badge-success" : "badge-neutral"}">${p.active !== false ? "Ativo" : "Oculto"}</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span style="font-size:0.78rem;color:#64748b;font-weight:700;">R$</span>
+              <input type="number" class="fin-inline-price" data-id="${escapeHTML(p.id)}" value="${Number(p.price || 0).toFixed(2)}" min="0" step="0.01" style="width:92px;padding:4px 7px;font-size:0.82rem;font-weight:700;border-radius:7px;border:1px solid #cbd5e1;" />
+              <button type="button" class="btn btn-primary btn-sm btn-fin-save-price" data-id="${escapeHTML(p.id)}" title="Atualizar valor do curso no Financeiro e na Vitrine" style="padding:4px 8px;font-size:0.75rem;">💾</button>
+            </div>
+          </td>
+          <td><span class="badge ${p.active !== false ? "badge-success" : "badge-neutral"}">${p.active !== false ? "Publicado" : "Rascunho"}</span></td>
           <td><div class="actions-cell">
             <button type="button" class="btn btn-primary btn-sm btn-ead-open-modules" data-id="${p.id}" title="Organizar vídeos e arquivos por módulo">🎬 Módulos</button>
             <button type="button" class="btn btn-secondary btn-sm btn-ead-edit-prod" data-id="${p.id}">Editar</button>
@@ -15215,6 +15276,304 @@
           const p = document.getElementById("st-prev-player");
           if (p) p.innerHTML = "";
         });
+      })();
+
+
+      // =========================================================
+      // V31: BACKUP/SNAPSHOTS, MODO MANUTENÇÃO E BARREIRAS OPERACIONAIS
+      // =========================================================
+      const SNAPSHOTS_KEY = "digitech_safety_snapshots_v1";
+
+      function ensurePlatformSettings() {
+        if (!db.platformSettings || typeof db.platformSettings !== "object") {
+          db.platformSettings = {
+            maintenanceMode: false,
+            maintenanceMsg: "Estamos realizando melhorias programadas na Plataforma Digitech SST para oferecer uma experiência ainda melhor. Voltaremos em breve!",
+            maintenanceEta: "Retorno previsto em breve",
+            maintenanceContact: "financeiro@digitechocupacional.com"
+          };
+        }
+        return db.platformSettings;
+      }
+
+      function loadSafetySnapshots() {
+        try {
+          const raw = localStorage.getItem(SNAPSHOTS_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+
+      function saveSafetySnapshots(arr) {
+        const list = Array.isArray(arr) ? arr.slice(0, 6) : [];
+        while (list.length > 0) {
+          try {
+            localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(list));
+            return true;
+          } catch (e) {
+            list.pop(); // Free space if localStorage quota is tight
+          }
+        }
+        return false;
+      }
+
+      function createSafetySnapshot(reason) {
+        try {
+          const snaps = loadSafetySnapshots();
+          const now = new Date();
+          const snap = {
+            id: "snap_" + Date.now(),
+            ts: now.toISOString(),
+            label: reason || "Backup automático",
+            stats: {
+              courses: (db.eadProducts || []).length,
+              employees: (db.employees || []).length,
+              trainings: (db.trainings || []).length,
+              orders: (db.eadOrders || []).length
+            },
+            data: JSON.parse(JSON.stringify(db))
+          };
+          snaps.unshift(snap);
+          saveSafetySnapshots(snaps);
+          renderSafetyOpsCards();
+          return snap;
+        } catch (e) {
+          console.warn("Snapshot error:", e);
+          return null;
+        }
+      }
+
+      function restoreSafetySnapshot(snapId) {
+        const snaps = loadSafetySnapshots();
+        const target = snaps.find(s => s.id === snapId);
+        if (!target || !target.data) {
+          showToast("Snapshot não encontrado.", "danger");
+          return;
+        }
+        const dt = new Date(target.ts).toLocaleString("pt-BR");
+        if (!confirm(`Restaurar o sistema para o ponto de ${dt} (${target.label})?\n\nUm backup automático do estado atual será salvo antes da restauração.`)) return;
+        createSafetySnapshot("Auto-backup antes de restaurar " + dt);
+        db = JSON.parse(JSON.stringify(target.data));
+        saveDB();
+        renderSafetyOpsCards();
+        if (typeof renderCourseStudioPage === "function" && currentPage === "course-studio") renderCourseStudioPage();
+        if (typeof renderComercialEadPage === "function" && currentPage === "comercial-ead") renderComercialEadPage();
+        if (typeof updateCloudCapacityGauge === "function") updateCloudCapacityGauge();
+        showToast("✅ Sistema restaurado com sucesso e sincronizado com a nuvem!", "success");
+      }
+
+      function renderSafetyOpsCards() {
+        // 1. Maintenance Mode UI
+        const cfg = ensurePlatformSettings();
+        const badge = document.getElementById("maint-status-badge");
+        const btnToggle = document.getElementById("btn-maint-toggle");
+        const msgEl = document.getElementById("maint-msg");
+        const etaEl = document.getElementById("maint-eta");
+        const ctEl = document.getElementById("maint-contact");
+        if (msgEl && document.activeElement !== msgEl) msgEl.value = cfg.maintenanceMsg || "";
+        if (etaEl && document.activeElement !== etaEl) etaEl.value = cfg.maintenanceEta || "";
+        if (ctEl && document.activeElement !== ctEl) ctEl.value = cfg.maintenanceContact || "financeiro@digitechocupacional.com";
+        if (badge) {
+          if (cfg.maintenanceMode) {
+            badge.textContent = "🚧 EM MANUTENÇÃO";
+            badge.className = "badge badge-warning";
+          } else {
+            badge.textContent = "🟢 ONLINE";
+            badge.className = "badge badge-success";
+          }
+        }
+        if (btnToggle) {
+          if (cfg.maintenanceMode) {
+            btnToggle.textContent = "🟢 Reativar Plataforma (Voltar ao Ar)";
+            btnToggle.style.background = "#10b981";
+            btnToggle.style.color = "#fff";
+          } else {
+            btnToggle.textContent = "🚧 Ativar Modo Manutenção";
+            btnToggle.style.background = "#f59e0b";
+            btnToggle.style.color = "#1e293b";
+          }
+        }
+
+        // 2. Snapshots list UI
+        const snaps = loadSafetySnapshots();
+        const cntBadge = document.getElementById("snap-count-badge");
+        if (cntBadge) cntBadge.textContent = snaps.length + " snapshot(s)";
+        const listEl = document.getElementById("safety-snapshots-list");
+        if (listEl) {
+          if (!snaps.length) {
+            listEl.innerHTML = '<div style="font-size:0.78rem;color:#64748b;padding:8px;background:#f8fafc;border-radius:8px;text-align:center;">Nenhum ponto salvo ainda. Clique em <strong>Criar Ponto Agora</strong> ou faça qualquer edição no Studio.</div>';
+          } else {
+            listEl.innerHTML = snaps.map(s => {
+              const dt = new Date(s.ts).toLocaleString("pt-BR");
+              const st = s.stats || {};
+              return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;">
+                <div style="min-width:0;">
+                  <div style="font-size:0.78rem;font-weight:700;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHTML(s.label)}</div>
+                  <div style="font-size:0.71rem;color:#64748b;">${dt} • ${st.courses || 0} cursos • ${st.employees || 0} alunos</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm btn-snap-restore" data-id="${escapeHTML(s.id)}" style="white-space:nowrap;padding:3px 8px;font-size:0.73rem;">↩️ Restaurar</button>
+              </div>`;
+            }).join("");
+            listEl.querySelectorAll(".btn-snap-restore").forEach(b => {
+              b.addEventListener("click", () => restoreSafetySnapshot(b.getAttribute("data-id")));
+            });
+          }
+        }
+      }
+
+      // Hook safety cards into renderCloudPage & Studio live-warning banner
+      const _origRenderCloudPageV31 = typeof renderCloudPage === "function" ? renderCloudPage : null;
+      if (_origRenderCloudPageV31) {
+        renderCloudPage = function() {
+          _origRenderCloudPageV31();
+          renderSafetyOpsCards();
+        };
+      }
+
+      const _origUpdateStudioHeaderV31 = typeof updateStudioHeaderAndReadiness === "function" ? updateStudioHeaderAndReadiness : null;
+      if (_origUpdateStudioHeaderV31) {
+        updateStudioHeaderAndReadiness = function(prod) {
+          _origUpdateStudioHeaderV31(prod);
+          const warn = document.getElementById("st-live-warning");
+          if (warn && prod) {
+            warn.classList.toggle("hidden", prod.active === false);
+          }
+        };
+      }
+
+      const _origSaveStudioCourseV31 = typeof saveStudioCourse === "function" ? saveStudioCourse : null;
+      if (_origSaveStudioCourseV31) {
+        saveStudioCourse = function(silent) {
+          const prod = typeof getStudioCourse === "function" ? getStudioCourse() : null;
+          if (!silent && prod) {
+            createSafetySnapshot("Antes de salvar curso: " + (prod.title || prod.nrTag || "EAD"));
+          }
+          _origSaveStudioCourseV31(silent);
+        };
+      }
+
+      (function wireSafetyOpsV31() {
+        // Maintenance toggle & save
+        const btnMaintToggle = document.getElementById("btn-maint-toggle");
+        if (btnMaintToggle) btnMaintToggle.addEventListener("click", () => {
+          const cfg = ensurePlatformSettings();
+          const next = !cfg.maintenanceMode;
+          const msg = next
+            ? "Ativar o MODO MANUTENÇÃO agora?\nOs alunos verão a tela profissional de manutenção na Vitrine e no Portal até você reativar."
+            : "Desativar o Modo Manutenção e colocar a Vitrine & Portal do Aluno ONLINE novamente?";
+          if (!confirm(msg)) return;
+          cfg.maintenanceMsg = (document.getElementById("maint-msg") || {}).value || cfg.maintenanceMsg;
+          cfg.maintenanceEta = (document.getElementById("maint-eta") || {}).value || cfg.maintenanceEta;
+          cfg.maintenanceContact = (document.getElementById("maint-contact") || {}).value || cfg.maintenanceContact;
+          cfg.maintenanceMode = next;
+          saveDB();
+          renderSafetyOpsCards();
+          showToast(next ? "🚧 Modo Manutenção ATIVADO na Vitrine/Portal!" : "🟢 Plataforma ONLINE novamente!", next ? "warning" : "success");
+        });
+
+        const btnMaintSave = document.getElementById("btn-maint-save-text");
+        if (btnMaintSave) btnMaintSave.addEventListener("click", () => {
+          const cfg = ensurePlatformSettings();
+          cfg.maintenanceMsg = (document.getElementById("maint-msg") || {}).value || cfg.maintenanceMsg;
+          cfg.maintenanceEta = (document.getElementById("maint-eta") || {}).value || cfg.maintenanceEta;
+          cfg.maintenanceContact = (document.getElementById("maint-contact") || {}).value || cfg.maintenanceContact;
+          saveDB();
+          showToast("Mensagem de manutenção salva na nuvem!", "success");
+        });
+
+        // Manual Snapshot, Download JSON, Upload JSON
+        const btnSnapCreate = document.getElementById("btn-snap-create");
+        if (btnSnapCreate) btnSnapCreate.addEventListener("click", () => {
+          const note = prompt("Nome deste Ponto de Restauração (opcional):", "Backup manual antes de manutenção");
+          if (note === null) return;
+          createSafetySnapshot(note.trim() || "Backup manual");
+          showToast("🛡️ Ponto de restauração salvo com sucesso!", "success");
+        });
+
+        const btnSnapDl = document.getElementById("btn-snap-download");
+        if (btnSnapDl) btnSnapDl.addEventListener("click", () => {
+          const dt = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+          const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `Digitech_SST_Backup_${dt}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("⬇️ Backup completo .JSON baixado!", "success");
+        });
+
+        const inpSnapUp = document.getElementById("inp-snap-upload");
+        if (inpSnapUp) inpSnapUp.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (!parsed || typeof parsed !== "object" || (!Array.isArray(parsed.employees) && !Array.isArray(parsed.trainings) && !Array.isArray(parsed.eadProducts))) {
+                showToast("Arquivo inválido: não é um backup válido da Plataforma Digitech SST.", "danger");
+                return;
+              }
+              if (!confirm(`Restaurar backup do arquivo "${file.name}"?\n\nUm snapshot automático do estado atual será criado antes da restauração.`)) return;
+              createSafetySnapshot("Auto-backup antes de importar " + file.name);
+              db = parsed;
+              saveDB();
+              renderSafetyOpsCards();
+              if (typeof updateCloudCapacityGauge === "function") updateCloudCapacityGauge();
+              showToast("✅ Backup .JSON restaurado e sincronizado com a nuvem!", "success");
+            } catch (err) {
+              showToast("Erro ao ler arquivo JSON de backup.", "danger");
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        });
+
+        // Studio: Duplicate Course as Draft
+        const btnDupDraft = document.getElementById("btn-st-dup-draft");
+        if (btnDupDraft) btnDupDraft.addEventListener("click", () => {
+          const prod = typeof getStudioCourse === "function" ? getStudioCourse() : null;
+          if (!prod) return;
+          const clone = JSON.parse(JSON.stringify(prod));
+          clone.id = "prod_" + Date.now();
+          clone.title = (prod.title || "Curso") + " (Cópia Rascunho)";
+          clone.active = false;
+          db.eadProducts.unshift(clone);
+          studioCurrentCourseId = clone.id;
+          saveDB();
+          renderCourseStudioPage();
+          showToast("📋 Cópia criada em modo RASCUNHO! Edite com segurança sem impactar os alunos.", "success");
+        });
+
+        // Financial Module: Inline Course Price Update with Safety Barrier + Auto Snapshot
+        const pTbody = document.getElementById("ead-products-tbody");
+        if (pTbody) pTbody.addEventListener("click", (e) => {
+          const btn = e.target.closest(".btn-fin-save-price");
+          if (!btn) return;
+          const pid = btn.getAttribute("data-id");
+          const row = btn.closest("tr");
+          const inp = row ? row.querySelector(".fin-inline-price") : null;
+          const prod = (db.eadProducts || []).find(p => p.id === pid);
+          if (!prod || !inp) return;
+          const newPrice = Math.max(0, Number(inp.value) || 0);
+          const oldPrice = Number(prod.price || 0);
+          if (newPrice === oldPrice) {
+            showToast("O valor já está salvo como R$ " + newPrice.toFixed(2).replace(".", ","), "info");
+            return;
+          }
+          if (!confirm(`Confirmar alteração de preço no Financeiro?\n\nCurso: ${prod.title}\nDe: R$ ${oldPrice.toFixed(2).replace(".", ",")}\nPara: R$ ${newPrice.toFixed(2).replace(".", ",")}\n\n(Um backup automático será salvo antes da alteração.)`)) {
+            inp.value = oldPrice.toFixed(2);
+            return;
+          }
+          createSafetySnapshot(`Antes de alterar preço (${prod.nrTag || prod.title})`);
+          prod.price = newPrice;
+          saveDB();
+          renderComercialEadPage();
+          showToast(`💲 Preço de "${prod.title}" atualizado para R$ ${newPrice.toFixed(2).replace(".", ",")} na Vitrine e no Studio!`, "success");
+        });
+
+        setTimeout(renderSafetyOpsCards, 350);
       })();
 
       window.navigateTo = navigateTo;
