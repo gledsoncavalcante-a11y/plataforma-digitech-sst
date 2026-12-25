@@ -2393,6 +2393,22 @@
       }
     }
 
+  
+    @media print {
+      #mobile-bottom-nav,
+      .mobile-bottom-nav,
+      .mobile-sidebar-backdrop,
+      .toast-container,
+      #toast-container {
+        display: none !important;
+        visibility: hidden !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -4157,6 +4173,7 @@
             <div class="tabs-bar" style="margin-bottom:14px;">
               <button type="button" class="tab-btn active" data-eadtab="et-orders">🧾 Contas a Receber &amp; Pedidos (<span id="cnt-ead-orders">0</span>)</button>
               <button type="button" class="tab-btn" data-eadtab="et-products">📚 Produtos, Preços &amp; Vídeos (<span id="cnt-ead-products">0</span>)</button>
+              <button type="button" class="tab-btn" data-eadtab="et-content">🎬 Módulos &amp; Vídeos (Cronograma)</button>
               <button type="button" class="tab-btn" data-eadtab="et-coupons">🏷️ Cupons de Desconto (<span id="cnt-ead-coupons">0</span>)</button>
             </div>
 
@@ -4218,6 +4235,29 @@
                   <tbody id="ead-products-tbody"></tbody>
                 </table>
               </div>
+            </div>
+
+            <div id="et-content" class="eadtab-content hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;">
+                <div style="flex:1;min-width:240px;">
+                  <label class="form-label" for="cm-course-select" style="margin-bottom:4px;">1. Selecione o Curso para organizar os Vídeos e Materiais por Módulo:</label>
+                  <select id="cm-course-select" class="form-control"></select>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;">
+                  <button type="button" id="btn-cm-load-syllabus" class="btn btn-secondary btn-sm" title="Preencher automaticamente os módulos oficiais do cronograma da NR">⚡ Carregar Cronograma Oficial</button>
+                  <button type="button" id="btn-cm-add-module" class="btn btn-primary btn-sm">➕ Adicionar Módulo</button>
+                  <button type="button" id="btn-cm-save-all" class="btn btn-success btn-sm">💾 Salvar Grade &amp; Publicar no EAD</button>
+                </div>
+              </div>
+
+              <div id="cm-progress-bar-wrap" style="margin-bottom:14px;"></div>
+
+              <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 14px;font-size:0.8rem;color:#1e3a8a;margin-bottom:14px;line-height:1.5;">
+                <strong>📁 Como subir os vídeos na segunda-feira (sem travar a plataforma):</strong>
+                Faça upload dos arquivos <code>.mp4</code> na sua pasta do <strong>Google Drive</strong> (marque <em>"Qualquer pessoa com o link → Leitor"</em>) ou no <strong>YouTube (Não Listado) / Vimeo</strong> e cole o link no módulo correspondente abaixo. O sistema converte automaticamente links do Google Drive, YouTube e Vimeo para tocar direto na Sala de Aula do aluno!
+              </div>
+
+              <div id="cm-modules-list" style="display:flex;flex-direction:column;gap:12px;"></div>
             </div>
 
             <div id="et-coupons" class="eadtab-content hidden">
@@ -5266,7 +5306,7 @@
         <div style="border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;background:#f8fafc;">
           <strong>📞 Suporte Digitech Ocupacional</strong>
           <p style="margin:4px 0 0;font-size:0.82rem;">Atendimento: Segunda a Sexta, 07:30 às 17:30 • Manaus/AM<br>
-          E-mail: <strong>contato@digitechocupacional.com</strong></p>
+          E-mail: <strong>financeiro@digitechocupacional.com</strong></p>
         </div>
       </div>
       <div class="modal-footer">
@@ -6655,8 +6695,9 @@
 
       function formatDateBR(iso) {
         if (!iso) return "—";
-        const parts = iso.split("-");
-        if (parts.length !== 3) return iso;
+        const clean = String(iso).slice(0, 10);
+        const parts = clean.split("-");
+        if (parts.length !== 3) return String(iso);
         return parts[2] + "/" + parts[1] + "/" + parts[0];
       }
 
@@ -12657,76 +12698,85 @@
           const qty = Number(it.qty || 1);
           const sub = it.price != null ? (Number(it.price) * qty) : Number(ord.total || 0);
           return `<tr>
-            <td style="padding:8px;border:1px solid #cbd5e1;text-align:center;">${idx + 1}</td>
-            <td style="padding:8px;border:1px solid #cbd5e1;"><strong>${escapeHTML(it.title || "Serviço / Treinamento SST")}</strong>${it.className ? `<div style="font-size:11px;color:#475569;">Turma: ${escapeHTML(it.className)}</div>` : ""}</td>
-            <td style="padding:8px;border:1px solid #cbd5e1;text-align:center;">${qty}</td>
-            <td style="padding:8px;border:1px solid #cbd5e1;text-align:right;"><strong>${fmtBRL(sub)}</strong></td>
+            <td style="padding:10px 8px;border:1px solid #cbd5e1;text-align:center;">${idx + 1}</td>
+            <td style="padding:10px 8px;border:1px solid #cbd5e1;"><strong>${escapeHTML(it.title || "Serviço / Treinamento SST")}</strong>${it.className ? `<div style="font-size:11px;color:#475569;margin-top:2px;">Turma: ${escapeHTML(it.className)}</div>` : ""}</td>
+            <td style="padding:10px 8px;border:1px solid #cbd5e1;text-align:center;">${qty}</td>
+            <td style="padding:10px 8px;border:1px solid #cbd5e1;text-align:right;"><strong>${fmtBRL(sub)}</strong></td>
           </tr>`;
-        }).join("") || `<tr><td colspan="4" style="padding:8px;border:1px solid #cbd5e1;">Treinamentos &amp; Serviços de SST</td></tr>`;
+        }).join("") || `<tr><td colspan="4" style="padding:10px 8px;border:1px solid #cbd5e1;">Treinamentos &amp; Serviços de SST</td></tr>`;
 
         const dtRef = formatDateBR(ord.paidAt || ord.createdAt || new Date().toISOString());
         const logoSrc = typeof HORIZ_LOGO_DATA !== "undefined" ? HORIZ_LOGO_DATA : "";
         return `
-          <div style="font-family:Inter,Segoe UI,Arial,sans-serif;max-width:780px;margin:0 auto;padding:28px 32px;background:#fff;border:2px solid #073B6E;border-radius:12px;color:#0f172a;">
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0b68b8;padding-bottom:14px;margin-bottom:18px;gap:16px;">
-              <div>
-                ${logoSrc ? `<img src="${logoSrc}" style="height:46px;width:auto;display:block;margin-bottom:6px;" />` : `<div style="font-size:18px;font-weight:800;color:#073B6E;">DIGITECH OCUPACIONAL LTDA.</div>`}
-                <div style="font-size:11.5px;color:#475569;line-height:1.45;">
-                  <strong>DIGITECH OCUPACIONAL LTDA.</strong> • CNPJ: 46.697.718/0001-80<br>
-                  Saúde, Segurança do Trabalho &amp; Treinamentos NRs • Manaus/AM<br>
-                  E-mail: contato@digitechocupacional.com
+          <div style="font-family:Inter,Segoe UI,Arial,sans-serif;width:100%;max-width:190mm;min-height:262mm;margin:0 auto;padding:16mm 14mm;background:#fff;border:1.5px solid #073B6E;border-radius:10px;color:#0f172a;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #073B6E;padding-bottom:14px;margin-bottom:20px;gap:16px;">
+                <div>
+                  ${logoSrc ? `<img src="${logoSrc}" style="height:48px;width:auto;display:block;margin-bottom:8px;" />` : `<div style="font-size:19px;font-weight:800;color:#073B6E;">DIGITECH OCUPACIONAL LTDA.</div>`}
+                  <div style="font-size:11.5px;color:#334155;line-height:1.5;">
+                    <strong>DIGITECH OCUPACIONAL LTDA.</strong> • CNPJ: <strong>46.697.718/0001-80</strong><br>
+                    Rua Comendador Clementino, 227 — Centro, Manaus/AM — CEP 69025-000<br>
+                    E-mail Financeiro: <strong>financeiro@digitechocupacional.com</strong>
+                  </div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <div style="font-size:18px;font-weight:800;color:#073B6E;letter-spacing:0.02em;">${docTitle}</div>
+                  <div style="font-size:14px;font-weight:700;color:#0b68b8;margin-top:3px;">Nº #${escapeHTML(code)}</div>
+                  <div style="display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;background:${statusBg};color:${statusColor};font-size:11px;font-weight:800;">${statusText}</div>
                 </div>
               </div>
-              <div style="text-align:right;">
-                <div style="font-size:17px;font-weight:800;color:#073B6E;letter-spacing:0.02em;">${docTitle}</div>
-                <div style="font-size:13px;font-weight:700;color:#0b68b8;margin-top:2px;">Nº #${escapeHTML(code)}</div>
-                <div style="display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:${statusBg};color:${statusColor};font-size:11px;font-weight:800;">${statusText}</div>
+
+              <div style="font-size:11px;font-weight:700;color:#073B6E;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Dados do Pagador / Contratante</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:14px 16px;margin-bottom:22px;font-size:12.5px;line-height:1.5;">
+                <div><strong>Cliente / Trabalhador:</strong><br>${escapeHTML(ord.buyerName || "—")}</div>
+                <div><strong>Empresa / Unidade:</strong><br>${escapeHTML(ord.company || "Pessoa Física / Venda Direta")}</div>
+                <div><strong>CPF / CNPJ:</strong> ${escapeHTML(ord.buyerDoc || "—")}</div>
+                <div><strong>E-mail / Telefone:</strong> ${escapeHTML([ord.buyerEmail, ord.phone].filter(Boolean).join(" • ") || "—")}</div>
+                <div><strong>Forma de Pagamento:</strong> ${escapeHTML(ord.paymentMethod || "PIX")}</div>
+                <div><strong>Data de Emissão / Referência:</strong> ${escapeHTML(dtRef)}</div>
+              </div>
+
+              <div style="font-size:11px;font-weight:700;color:#073B6E;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Discriminação dos Serviços / Treinamentos SST</div>
+              <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:18px;">
+                <thead>
+                  <tr style="background:#073B6E;color:#fff;">
+                    <th style="padding:9px 8px;border:1px solid #073B6E;width:44px;text-align:center;">Item</th>
+                    <th style="padding:9px 8px;border:1px solid #073B6E;text-align:left;">Descrição do Treinamento / Serviço</th>
+                    <th style="padding:9px 8px;border:1px solid #073B6E;width:64px;text-align:center;">Qtd</th>
+                    <th style="padding:9px 8px;border:1px solid #073B6E;width:130px;text-align:right;">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody>${itemsRows}</tbody>
+                <tfoot>
+                  <tr style="background:#eff6ff;">
+                    <td colspan="3" style="padding:11px 10px;border:1px solid #cbd5e1;text-align:right;font-weight:800;color:#073B6E;font-size:13px;">VALOR TOTAL:</td>
+                    <td style="padding:11px 10px;border:1px solid #cbd5e1;text-align:right;font-size:16px;font-weight:800;color:#073B6E;">${fmtBRL(ord.total)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+
+              ${ord.notes ? `<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:12px;color:#78350f;margin-bottom:18px;"><strong>Observações / Referência:</strong> ${escapeHTML(ord.notes)}</div>` : ""}
+
+              <div style="background:#f1f5f9;border-left:4px solid #073B6E;border-radius:6px;padding:12px 14px;font-size:12.5px;color:#1e293b;line-height:1.6;">
+                ${isPaid
+                  ? `Declaramos para os devidos fins que recebemos a importância de <strong>${fmtBRL(ord.total)}</strong> referente aos serviços e treinamentos de Saúde e Segurança do Trabalho (SST) discriminados neste documento, dando plena e geral quitação.`
+                  : `Demonstrativo financeiro emitido pela Digitech Ocupacional Ltda. no valor de <strong>${fmtBRL(ord.total)}</strong>. Após a confirmação do pagamento junto ao nosso setor financeiro (<strong>financeiro@digitechocupacional.com</strong>), o recibo de quitação e a liberação dos certificados/acesso EAD são disponibilizados automaticamente.`}
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:12.5px;">
-              <div><strong>Cliente / Pagador:</strong><br>${escapeHTML(ord.buyerName || "—")}</div>
-              <div><strong>Empresa / Unidade:</strong><br>${escapeHTML(ord.company || "Pessoa Física / Venda Direta")}</div>
-              <div><strong>CPF / CNPJ:</strong> ${escapeHTML(ord.buyerDoc || "—")}</div>
-              <div><strong>E-mail / Telefone:</strong> ${escapeHTML([ord.buyerEmail, ord.phone].filter(Boolean).join(" • ") || "—")}</div>
-              <div><strong>Forma de Pagamento:</strong> ${escapeHTML(ord.paymentMethod || "PIX")}</div>
-              <div><strong>Data de Referência:</strong> ${escapeHTML(dtRef)}</div>
-            </div>
-
-            <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:16px;">
-              <thead>
-                <tr style="background:#073B6E;color:#fff;">
-                  <th style="padding:8px;border:1px solid #073B6E;width:44px;">#</th>
-                  <th style="padding:8px;border:1px solid #073B6E;text-align:left;">Descrição do Treinamento / Serviço</th>
-                  <th style="padding:8px;border:1px solid #073B6E;width:64px;">Qtd</th>
-                  <th style="padding:8px;border:1px solid #073B6E;width:120px;text-align:right;">Subtotal</th>
-                </tr>
-              </thead>
-              <tbody>${itemsRows}</tbody>
-              <tfoot>
-                <tr style="background:#eff6ff;">
-                  <td colspan="3" style="padding:10px 8px;border:1px solid #cbd5e1;text-align:right;font-weight:800;color:#073B6E;">VALOR TOTAL:</td>
-                  <td style="padding:10px 8px;border:1px solid #cbd5e1;text-align:right;font-size:15px;font-weight:800;color:#073B6E;">${fmtBRL(ord.total)}</td>
-                </tr>
-              </tfoot>
-            </table>
-
-            ${ord.notes ? `<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 12px;font-size:12px;color:#78350f;margin-bottom:16px;"><strong>Observações:</strong> ${escapeHTML(ord.notes)}</div>` : ""}
-
-            <p style="font-size:12px;color:#334155;line-height:1.55;margin:0 0 22px;">
-              ${isPaid
-                ? `Declaramos para os devidos fins que recebemos a importância de <strong>${fmtBRL(ord.total)}</strong> referente aos serviços/treinamentos de SST acima discriminados, dando plena e geral quitação.`
-                : `Demonstrativo financeiro emitido pela Digitech Ocupacional Ltda. no valor de <strong>${fmtBRL(ord.total)}</strong>. Após a confirmação do pagamento, o recibo de quitação e a liberação de certificados/acesso EAD são disponibilizados automaticamente.`}
-            </p>
-
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px dashed #cbd5e1;padding-top:16px;font-size:11.5px;color:#475569;">
-              <div>
-                Manaus/AM, ${escapeHTML(dtRef)}<br>
-                <span style="font-size:10.5px;color:#64748b;">Documento emitido eletronicamente pela Plataforma Digitech SST</span>
+            <div style="margin-top:32px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;">
+                <div style="font-size:12px;color:#334155;">
+                  Manaus/AM, <strong>${escapeHTML(dtRef)}</strong>
+                </div>
+                <div style="text-align:center;min-width:250px;">
+                  <div style="border-top:1.5px solid #073B6E;padding-top:6px;font-weight:800;color:#073B6E;font-size:12.5px;">DIGITECH OCUPACIONAL LTDA.</div>
+                  <div style="font-size:11px;color:#475569;">Departamento Financeiro &amp; Comercial • CNPJ 46.697.718/0001-80</div>
+                </div>
               </div>
-              <div style="text-align:center;min-width:220px;">
-                <div style="border-top:1px solid #0f172a;padding-top:5px;font-weight:700;color:#073B6E;">DIGITECH OCUPACIONAL LTDA.</div>
-                <div style="font-size:10.5px;">Departamento Financeiro &amp; Comercial</div>
+              <div style="border-top:1px solid #cbd5e1;padding-top:10px;display:flex;justify-content:space-between;font-size:10px;color:#64748b;">
+                <span>Rua Comendador Clementino, 227 — Centro, Manaus/AM — CEP 69025-000</span>
+                <span>financeiro@digitechocupacional.com • Plataforma Digitech SST</span>
               </div>
             </div>
           </div>`;
@@ -12836,6 +12886,7 @@
           <td><strong>${fmtBRL(p.price)}</strong></td>
           <td><span class="badge ${p.active !== false ? "badge-success" : "badge-neutral"}">${p.active !== false ? "Ativo" : "Oculto"}</span></td>
           <td><div class="actions-cell">
+            <button type="button" class="btn btn-primary btn-sm btn-ead-open-modules" data-id="${p.id}" title="Organizar vídeos e arquivos por módulo">🎬 Módulos</button>
             <button type="button" class="btn btn-secondary btn-sm btn-ead-edit-prod" data-id="${p.id}">Editar</button>
             <button type="button" class="btn btn-danger btn-sm btn-ead-del-prod" data-id="${p.id}">Excluir</button>
           </div></td>
@@ -12970,6 +13021,11 @@
           if (app) {
             const ord = (db.eadOrders || []).find(o => o.id === app.getAttribute("data-id"));
             if (!ord) return;
+            if (!Number(ord.total || 0)) {
+              showToast("⚠️ Defina o valor do lançamento clicando no lápis (✏️) antes de confirmar o pagamento.", "warning");
+              return;
+            }
+            if (!confirm(`Confirmar o recebimento de ${fmtBRL(ord.total)} referente ao lançamento #${String(ord.id).slice(-6).toUpperCase()} (${ord.buyerName})?`)) return;
             ord.status = "PAGO";
             ord.paidAt = new Date().toISOString();
             // Auto-register buyer company & employee if not yet in base catalogs
@@ -12984,7 +13040,7 @@
               (cleanBuyerDoc && String(e.cpf || "").replace(/\D/g, "") === cleanBuyerDoc)
             );
             const tempPass = "DIG" + String(Math.floor(100000 + Math.random() * 900000));
-            const tempPassHash = await sha256(tempPass);
+            const tempPassHash = await sha256Hex(tempPass);
             let buyerEmp = db.employees.find(e =>
               (ord.buyerEmail && e.email && e.email.toLowerCase() === ord.buyerEmail.toLowerCase()) ||
               (cleanBuyerDoc && String(e.cpf || "").replace(/\D/g, "") === cleanBuyerDoc)
@@ -13058,8 +13114,12 @@
             if (waBtn) waBtn.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(welcomeText)}`;
 
             const statusEl = document.getElementById("stu-creds-email-status");
-            statusEl.textContent = "⏳ Enviando e-mail com login e senha para " + ord.buyerEmail + "...";
-            document.getElementById("modal-student-creds").classList.remove("hidden");
+            if (ord.buyerEmail) {
+              statusEl.textContent = "⏳ Enviando e-mail com login e senha para " + ord.buyerEmail + "...";
+              document.getElementById("modal-student-creds").classList.remove("hidden");
+            } else {
+              showToast("✅ Pagamento confirmado! Dica: cadastre o e-mail no lápis (✏️) para enviar recibo e credenciais.", "success");
+            }
 
             const mailEndpoint = (cloudCfg && cloudCfg.url) || DEFAULT_CLOUD_URL;
             if (mailEndpoint && ord.buyerEmail) {
@@ -13351,29 +13411,32 @@
               const bodyTxt = buildFinancialMessageText(ord);
               const toEmail = ord.buyerEmail || prompt("Informe o e-mail de destino para enviar o Recibo/Cobrança:", "") || "";
               if (!toEmail.trim()) return;
-              // Try automatic Apps Script dispatch; fallback smoothly to mailto
+              // Real Apps Script dispatch using send_notification_email + verify j.ok === true
               let sentCloud = false;
-              const cloudUrl = (typeof getCloudUrl === "function" ? getCloudUrl() : "") || (typeof DEFAULT_CLOUD_URL !== "undefined" ? DEFAULT_CLOUD_URL : "");
+              const cloudUrl = (typeof cloudCfg !== "undefined" && cloudCfg && cloudCfg.url) || (typeof DEFAULT_CLOUD_URL !== "undefined" ? DEFAULT_CLOUD_URL : "");
               if (cloudUrl) {
                 try {
+                  showToast(`⏳ Enviando e-mail para ${toEmail.trim()}...`, "info");
                   const r = await fetch(cloudUrl, {
                     method: "POST",
                     headers: { "Content-Type": "text/plain;charset=utf-8" },
                     body: JSON.stringify({
-                      action: "send_recovery_email",
+                      action: "send_notification_email",
+                      token: (typeof cloudCfg !== "undefined" && cloudCfg && cloudCfg.token) || "",
                       to: toEmail.trim(),
                       subject: subj,
-                      body: bodyTxt
+                      body: bodyTxt + "\n\nDúvidas financeiras: financeiro@digitechocupacional.com"
                     })
                   });
-                  if (r && r.ok) sentCloud = true;
+                  const j = await r.json().catch(() => null);
+                  if (r && r.ok && j && j.ok) sentCloud = true;
                 } catch (_) {}
               }
               if (sentCloud) {
-                showToast(`📧 E-mail enviado automaticamente para ${toEmail.trim()}!`, "success");
+                showToast(`✅ E-mail enviado com sucesso para ${toEmail.trim()}!`, "success");
               } else {
                 window.location.href = `mailto:${encodeURIComponent(toEmail.trim())}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyTxt)}`;
-                showToast("Abrindo seu e-mail com o Recibo/Cobrança pronto!", "info");
+                showToast("Abrindo seu aplicativo de e-mail com o Recibo/Cobrança pronto!", "warning");
               }
               return;
             }
@@ -13392,6 +13455,314 @@
             }
           });
         }
+      })();
+
+
+      // =========================================================
+      // v26: GESTOR DE CONTEÚDO & VÍDEOS POR MÓDULO (CRONOGRAMA EAD)
+      // =========================================================
+      const OFFICIAL_NR_SYLLABI = {
+        "NR 20": [
+          { title: "Módulo 01 — Inflamáveis: Características, Propriedades e Perigos", duration: "2h", desc: "Definições da NR-20, classes de inflamáveis, ponto de fulgor e limites de explosividade.", videoUrl: "", materials: [] },
+          { title: "Módulo 02 — Controles Coletivo e Individual para Trabalhos com Inflamáveis", duration: "2h", desc: "Sistemas de ventilação, aterramento elétrico, EPCs e EPIs obrigatórios.", videoUrl: "", materials: [] },
+          { title: "Módulo 03 — Fontes de Ignição e seu Controle", duration: "2h", desc: "Eletricidade estática, faíscas, trabalhos a quente e classificação de áreas.", videoUrl: "", materials: [] },
+          { title: "Módulo 04 — Proteção Contra Incêndio com Inflamáveis", duration: "2h", desc: "Classes de incêndio, agentes extintores, hidrantes e procedimentos de combate inicial.", videoUrl: "", materials: [] },
+          { title: "Módulo 05 — Procedimentos em Situações de Emergência com Inflamáveis", duration: "2h", desc: "Plano de Resposta a Emergências (PRE), evacuação e contenção de vazamentos.", videoUrl: "", materials: [] },
+          { title: "Módulo 06 — Estudo da Norma NR-20 e Metodologias de Análise de Riscos", duration: "2h", desc: "APR, PT (Permissão de Trabalho), prontuário da instalação e responsabilidades.", videoUrl: "", materials: [] },
+          { title: "Módulo 07 — Segurança na Operação, Manutenção e Inspeção", duration: "2h", desc: "Boas práticas em pista de abastecimento, descarregamento de caminhão-tanque e bloqueios.", videoUrl: "", materials: [] },
+          { title: "Módulo 08 — Noções de Segurança de Processo e Revisão para Avaliação", duration: "2h", desc: "Lições aprendidas, prevenção de acidentes ampliados e orientações da prova final.", videoUrl: "", materials: [] }
+        ],
+        "NR 35": [
+          { title: "Módulo 01 — Normas e Regulamentos Aplicáveis ao Trabalho em Altura", duration: "1h30", desc: "NR-35, responsabilidades do empregador e do trabalhador, direito de recusa.", videoUrl: "", materials: [] },
+          { title: "Módulo 02 — Análise de Risco (AR) e Condições Impeditivas", duration: "1h30", desc: "Identificação de perigos, condições climáticas, Permissão de Trabalho (PT).", videoUrl: "", materials: [] },
+          { title: "Módulo 03 — Riscos Potenciais e Medidas de Prevenção e Controle", duration: "1h", desc: "Hierarquia de controle de quedas, isolamento de área e queda de materiais.", videoUrl: "", materials: [] },
+          { title: "Módulo 04 — Sistemas, Equipamentos e Procedimentos de Proteção Coletiva e Individual", duration: "1h30", desc: "Cinturão tipo paraquedista, talabarte duplo, trava-quedas, linhas de vida e inspeção.", videoUrl: "", materials: [] },
+          { title: "Módulo 05 — Acidentes Típicos e Fator de Queda / Zona Livre de Queda (ZLQ)", duration: "1h", desc: "Cálculo de ZLQ, síndrome da suspensão inerte e prevenção de impactos.", videoUrl: "", materials: [] },
+          { title: "Módulo 06 — Condutas em Situações de Emergência e Noções de Resgate", duration: "1h30", desc: "Acionamento de resgate, primeiros socorros básicos e revisão para avaliação final.", videoUrl: "", materials: [] }
+        ],
+        "NR 05": [
+          { title: "Módulo 01 — Estudo do Ambiente, Condições de Trabalho e Riscos (Mapa de Riscos)", duration: "3h", desc: "Riscos físicos, químicos, biológicos, ergonômicos e de acidentes.", videoUrl: "", materials: [] },
+          { title: "Módulo 02 — Metodologia de Investigação e Análise de Acidentes e Doenças", duration: "3h", desc: "Árvore de causas, CAT e medidas preventivas corretivas.", videoUrl: "", materials: [] },
+          { title: "Módulo 03 — Noções sobre Legislação Trabalhista, Previdenciária e eSocial SST", duration: "3h", desc: "Atribuições da CIPA, estabilidade, reuniões ordinárias e SIPAT.", videoUrl: "", materials: [] },
+          { title: "Módulo 04 — Princípios Gerais de Higiene do Trabalho e Medidas de Prevenção", duration: "3h", desc: "PGR, PCMSO, EPCs e EPIs.", videoUrl: "", materials: [] },
+          { title: "Módulo 05 — Prevenção e Combate ao Assédio Sexual e Outras Violências no Trabalho", duration: "4h", desc: "Nova NR-05 (Lei 14.457/2022), canal de denúncias e cultura de respeito.", videoUrl: "", materials: [] },
+          { title: "Módulo 06 — Organização da CIPA, Plano de Trabalho e Revisão Final", duration: "4h", desc: "Calendário anual, atas, plano de ação 5W2H e prova final.", videoUrl: "", materials: [] }
+        ]
+      };
+
+      function ensureDefaultEadProductsForBuilder() {
+        ensureEadArrays();
+        if (!db.eadProducts.length) {
+          db.eadProducts = [
+            { id: "prod_nr20_inter", title: "NR 20 — Segurança com Líquidos e Inflamáveis (Intermediário — Classe I)", courseName: "NR 20 — Segurança com Líquidos e Inflamáveis — Intermediário — Classe I", nrTag: "NR 20", price: 119, hours: 16, validityMonths: 24, modality: "Online (EAD)", active: true, featured: true, summary: "Curso oficial NR-20 para postos de combustíveis e instalações Classe I.", modules: JSON.parse(JSON.stringify(OFFICIAL_NR_SYLLABI["NR 20"])) },
+            { id: "prod_nr35_altura", title: "NR 35 — Trabalho em Altura", courseName: "NR 35 — Trabalho em Altura", nrTag: "NR 35", price: 149, hours: 8, validityMonths: 24, modality: "Online (EAD)", active: true, featured: true, summary: "Capacitação completa NR-35 com foco em Análise de Risco, EPIs e Resgate.", modules: JSON.parse(JSON.stringify(OFFICIAL_NR_SYLLABI["NR 35"])) },
+            { id: "prod_nr05_cipa", title: "NR 05 — CIPA (Comissão Interna de Prevenção de Acidentes e de Assédio)", courseName: "NR 05 — CIPA", nrTag: "NR 05", price: 199, hours: 20, validityMonths: 12, modality: "Online (EAD)", active: true, featured: true, summary: "Formação completa para cipeiros e designados conforme Nova NR-05.", modules: JSON.parse(JSON.stringify(OFFICIAL_NR_SYLLABI["NR 05"])) }
+          ];
+        }
+      }
+
+      function toEmbeddableVideoInfo(rawUrl) {
+        const u = String(rawUrl || "").trim();
+        if (!u) return null;
+        // Google Drive: https://drive.google.com/file/d/FILE_ID/view...
+        const gd = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+        if (gd) return { kind: "iframe", src: `https://drive.google.com/file/d/${gd[1]}/preview` };
+        // YouTube
+        const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/i);
+        if (yt) return { kind: "iframe", src: `https://www.youtube.com/embed/${yt[1]}` };
+        // Vimeo
+        const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+        if (vm) return { kind: "iframe", src: `https://player.vimeo.com/video/${vm[1]}` };
+        // Direct MP4 / WebM
+        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u)) return { kind: "video", src: u };
+        return { kind: "iframe", src: u };
+      }
+
+      let activeCmProdId = null;
+
+      function renderCourseContentManager(forceProdId) {
+        ensureDefaultEadProductsForBuilder();
+        const sel = document.getElementById("cm-course-select");
+        const listEl = document.getElementById("cm-modules-list");
+        const progEl = document.getElementById("cm-progress-bar-wrap");
+        if (!sel || !listEl) return;
+
+        const prevId = forceProdId || activeCmProdId || sel.value || (db.eadProducts[0] && db.eadProducts[0].id) || "";
+        sel.innerHTML = db.eadProducts.map(p =>
+          `<option value="${escapeHTML(p.id)}">${escapeHTML(p.nrTag || "SST")} — ${escapeHTML(p.title)} (${(p.modules || []).length} módulos)</option>`
+        ).join("");
+        if (db.eadProducts.some(p => p.id === prevId)) sel.value = prevId;
+        activeCmProdId = sel.value;
+
+        const prod = db.eadProducts.find(p => p.id === activeCmProdId);
+        if (!prod) {
+          listEl.innerHTML = '<div class="empty-state">Crie ou selecione um produto/curso acima para organizar seus módulos.</div>';
+          return;
+        }
+        if (!Array.isArray(prod.modules)) prod.modules = [];
+
+        const totalM = prod.modules.length;
+        const readyM = prod.modules.filter(m => String(m.videoUrl || "").trim().length > 5).length;
+        const pct = totalM ? Math.round((readyM / totalM) * 100) : 0;
+        if (progEl) {
+          progEl.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;margin-bottom:5px;">
+              <strong>📊 Progresso dos Vídeos — ${escapeHTML(prod.title)}</strong>
+              <span class="badge ${pct === 100 ? "badge-success" : "badge-warning"}">${readyM} de ${totalM} módulos com vídeo (${pct}%)</span>
+            </div>
+            <div class="bar-track" style="height:10px;"><div class="bar-fill" style="width:${pct}%;background:${pct === 100 ? "#16a34a" : "#0b68b8"};"></div></div>`;
+        }
+
+        if (!prod.modules.length) {
+          listEl.innerHTML = '<div class="empty-state" style="padding:24px;">Este curso ainda não tem módulos. Clique em <strong>⚡ Carregar Cronograma Oficial</strong> ou <strong>➕ Adicionar Módulo</strong> acima!</div>';
+          return;
+        }
+
+        listEl.innerHTML = prod.modules.map((m, idx) => {
+          const hasVid = String(m.videoUrl || "").trim().length > 5;
+          const mats = Array.isArray(m.materials) ? m.materials : [];
+          return `
+            <div class="card" data-cm-idx="${idx}" style="border:1px solid ${hasVid ? "#bbf7d0" : "#e2e8f0"};padding:14px;background:#fff;">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="badge badge-primary">Módulo ${String(idx + 1).padStart(2, "0")}</span>
+                  <span class="badge ${hasVid ? "badge-success" : "badge-warning"}">${hasVid ? "✅ Vídeo vinculado" : "⏳ Aguardando vídeo"}</span>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-sm btn-cm-up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""} title="Subir módulo">▲</button>
+                  <button type="button" class="btn btn-secondary btn-sm btn-cm-down" data-idx="${idx}" ${idx === prod.modules.length - 1 ? "disabled" : ""} title="Descer módulo">▼</button>
+                  <button type="button" class="btn btn-danger btn-sm btn-cm-del" data-idx="${idx}" title="Remover módulo">🗑️</button>
+                </div>
+              </div>
+
+              <div class="form-row" style="grid-template-columns:3fr 1fr;gap:10px;margin-bottom:8px;">
+                <div>
+                  <label class="form-label" style="font-size:0.75rem;">Título do Módulo (Cronograma)</label>
+                  <input type="text" class="form-control cm-inp-title" data-idx="${idx}" value="${escapeHTML(m.title || "")}" placeholder="Ex: Módulo 01 — Introdução à Norma" />
+                </div>
+                <div>
+                  <label class="form-label" style="font-size:0.75rem;">Duração / CH</label>
+                  <input type="text" class="form-control cm-inp-dur" data-idx="${idx}" value="${escapeHTML(m.duration || "")}" placeholder="Ex: 45 min ou 2h" />
+                </div>
+              </div>
+
+              <div style="margin-bottom:8px;">
+                <label class="form-label" style="font-size:0.75rem;">Conteúdo Programático / Resumo da Aula</label>
+                <input type="text" class="form-control cm-inp-desc" data-idx="${idx}" value="${escapeHTML(m.desc || "")}" placeholder="Breve resumo exibido para o aluno abaixo do vídeo" />
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:8px;">
+                <div style="flex:1;min-width:240px;">
+                  <label class="form-label" style="font-size:0.75rem;">🎥 Link do Vídeo (Google Drive, YouTube, Vimeo ou MP4)</label>
+                  <input type="url" class="form-control cm-inp-video" data-idx="${idx}" value="${escapeHTML(m.videoUrl || "")}" placeholder="Cole o link do Google Drive, YouTube ou Vimeo..." />
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm btn-cm-preview" data-idx="${idx}">▶️ Testar Vídeo</button>
+              </div>
+              <div class="cm-preview-box hidden" id="cm-preview-${idx}" style="margin-bottom:10px;"></div>
+
+              <div style="background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-size:0.76rem;font-weight:700;color:#334155;">📎 Materiais de Apoio do Módulo (Apostila PDF, Slides, Checklist) — ${mats.length} arquivo(s)</span>
+                  <button type="button" class="btn btn-secondary btn-sm btn-cm-add-mat" data-idx="${idx}" style="font-size:0.74rem;padding:4px 8px;">+ Anexar Link / PDF</button>
+                </div>
+                ${mats.length ? mats.map((mt, mi) => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.78rem;padding:4px 0;border-top:1px solid #e2e8f0;">
+                    <span>📄 <strong>${escapeHTML(mt.title || "Material")}</strong> — <a href="${escapeHTML(mt.url || "#")}" target="_blank" rel="noopener" style="color:var(--primary);">Abrir link ↗</a></span>
+                    <button type="button" class="btn btn-ghost btn-sm btn-cm-del-mat" data-idx="${idx}" data-mi="${mi}" style="color:#dc2626;padding:2px 6px;">✕</button>
+                  </div>`).join("") : '<div style="font-size:0.74rem;color:#64748b;">Nenhum material complementar anexado a este módulo ainda.</div>'}
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      function syncCmInputsToProduct() {
+        const prod = (db.eadProducts || []).find(p => p.id === activeCmProdId);
+        if (!prod || !Array.isArray(prod.modules)) return null;
+        document.querySelectorAll("#cm-modules-list [data-cm-idx]").forEach(card => {
+          const idx = Number(card.getAttribute("data-cm-idx"));
+          if (!prod.modules[idx]) return;
+          prod.modules[idx].title = (card.querySelector(".cm-inp-title") || {}).value || "";
+          prod.modules[idx].duration = (card.querySelector(".cm-inp-dur") || {}).value || "";
+          prod.modules[idx].desc = (card.querySelector(".cm-inp-desc") || {}).value || "";
+          prod.modules[idx].videoUrl = ((card.querySelector(".cm-inp-video") || {}).value || "").trim();
+        });
+        return prod;
+      }
+
+      (function initV26CourseContentManager() {
+        const sel = document.getElementById("cm-course-select");
+        if (sel) sel.addEventListener("change", () => {
+          syncCmInputsToProduct();
+          activeCmProdId = sel.value;
+          renderCourseContentManager(activeCmProdId);
+        });
+
+        // Open Módulos tab when clicking tab button
+        document.querySelectorAll('[data-eadtab="et-content"]').forEach(btn => {
+          btn.addEventListener("click", () => renderCourseContentManager());
+        });
+
+        // Shortcut from Products table
+        const pBody = document.getElementById("ead-products-tbody");
+        if (pBody) pBody.addEventListener("click", (e) => {
+          const btn = e.target.closest(".btn-ead-open-modules");
+          if (!btn) return;
+          activeCmProdId = btn.getAttribute("data-id");
+          const tabBtn = document.querySelector('[data-eadtab="et-content"]');
+          if (tabBtn) tabBtn.click();
+          renderCourseContentManager(activeCmProdId);
+        });
+
+        // Load official NR syllabus
+        const loadSylBtn = document.getElementById("btn-cm-load-syllabus");
+        if (loadSylBtn) loadSylBtn.addEventListener("click", () => {
+          const prod = (db.eadProducts || []).find(p => p.id === activeCmProdId);
+          if (!prod) return;
+          const tag = String(prod.nrTag || prod.title || "").toUpperCase();
+          let key = "NR 20";
+          if (/35/.test(tag)) key = "NR 35";
+          else if (/0?5|CIPA/.test(tag)) key = "NR 05";
+          if ((prod.modules || []).length && !confirm(`Substituir/carregar o cronograma oficial da ${key} (${OFFICIAL_NR_SYLLABI[key].length} módulos)?`)) return;
+          prod.modules = JSON.parse(JSON.stringify(OFFICIAL_NR_SYLLABI[key]));
+          saveDB();
+          renderCourseContentManager(prod.id);
+          renderComercialEadPage();
+          showToast(`⚡ Cronograma oficial da ${key} carregado (${prod.modules.length} módulos)!`, "success");
+        });
+
+        // Add new module
+        const addModBtn = document.getElementById("btn-cm-add-module");
+        if (addModBtn) addModBtn.addEventListener("click", () => {
+          const prod = syncCmInputsToProduct();
+          if (!prod) return;
+          const n = prod.modules.length + 1;
+          prod.modules.push({ title: `Módulo ${String(n).padStart(2, "0")} — Novo Tema`, duration: "1h", desc: "", videoUrl: "", materials: [] });
+          saveDB();
+          renderCourseContentManager(prod.id);
+        });
+
+        // Save all modules & sync to Cloud/EAD
+        const saveAllBtn = document.getElementById("btn-cm-save-all");
+        if (saveAllBtn) saveAllBtn.addEventListener("click", () => {
+          const prod = syncCmInputsToProduct();
+          if (!prod) return;
+          saveDB();
+          renderCourseContentManager(prod.id);
+          renderComercialEadPage();
+          if (typeof logAction === "function") logAction("EDITAR", "Conteúdo EAD", `Salvou ${prod.modules.length} módulo(s) do curso ${prod.title}.`);
+          showToast(`✅ Grade do curso "${prod.title}" salva e publicada na Sala de Aula EAD!`, "success");
+        });
+
+        // Delegated actions inside #cm-modules-list
+        const listEl = document.getElementById("cm-modules-list");
+        if (listEl) listEl.addEventListener("click", (e) => {
+          const up = e.target.closest(".btn-cm-up");
+          if (up) {
+            const prod = syncCmInputsToProduct();
+            const i = Number(up.getAttribute("data-idx"));
+            if (prod && i > 0) { [prod.modules[i - 1], prod.modules[i]] = [prod.modules[i], prod.modules[i - 1]]; saveDB(); renderCourseContentManager(prod.id); }
+            return;
+          }
+          const dn = e.target.closest(".btn-cm-down");
+          if (dn) {
+            const prod = syncCmInputsToProduct();
+            const i = Number(dn.getAttribute("data-idx"));
+            if (prod && i < prod.modules.length - 1) { [prod.modules[i + 1], prod.modules[i]] = [prod.modules[i], prod.modules[i + 1]]; saveDB(); renderCourseContentManager(prod.id); }
+            return;
+          }
+          const del = e.target.closest(".btn-cm-del");
+          if (del) {
+            const prod = syncCmInputsToProduct();
+            const i = Number(del.getAttribute("data-idx"));
+            if (prod && confirm("Remover este módulo do cronograma?")) { prod.modules.splice(i, 1); saveDB(); renderCourseContentManager(prod.id); }
+            return;
+          }
+          const prev = e.target.closest(".btn-cm-preview");
+          if (prev) {
+            const prod = syncCmInputsToProduct();
+            const i = Number(prev.getAttribute("data-idx"));
+            const box = document.getElementById("cm-preview-" + i);
+            if (!prod || !box) return;
+            const url = (prod.modules[i] && prod.modules[i].videoUrl) || "";
+            if (!url) { showToast("Cole primeiro o link do vídeo (Google Drive, YouTube ou Vimeo).", "warning"); return; }
+            const info = toEmbeddableVideoInfo(url);
+            box.classList.toggle("hidden");
+            if (!box.classList.contains("hidden") && info) {
+              box.innerHTML = info.kind === "video"
+                ? `<video src="${escapeHTML(info.src)}" controls style="width:100%;max-height:300px;border-radius:8px;background:#000;"></video>`
+                : `<iframe src="${escapeHTML(info.src)}" style="width:100%;height:300px;border:none;border-radius:8px;background:#000;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            } else {
+              box.innerHTML = "";
+            }
+            return;
+          }
+          const addMat = e.target.closest(".btn-cm-add-mat");
+          if (addMat) {
+            const prod = syncCmInputsToProduct();
+            const i = Number(addMat.getAttribute("data-idx"));
+            if (!prod || !prod.modules[i]) return;
+            const title = prompt("Nome do material (ex: Apostila NR-20 PDF, Slides Módulo 01):", "");
+            if (!title) return;
+            const url = prompt("Cole o link do arquivo (Google Drive / PDF):", "");
+            if (!url) return;
+            if (!Array.isArray(prod.modules[i].materials)) prod.modules[i].materials = [];
+            prod.modules[i].materials.push({ title: title.trim(), url: url.trim() });
+            saveDB();
+            renderCourseContentManager(prod.id);
+            return;
+          }
+          const delMat = e.target.closest(".btn-cm-del-mat");
+          if (delMat) {
+            const prod = syncCmInputsToProduct();
+            const i = Number(delMat.getAttribute("data-idx"));
+            const mi = Number(delMat.getAttribute("data-mi"));
+            if (prod && prod.modules[i] && Array.isArray(prod.modules[i].materials)) {
+              prod.modules[i].materials.splice(mi, 1);
+              saveDB();
+              renderCourseContentManager(prod.id);
+            }
+          }
+        });
       })();
 
       window.navigateTo = navigateTo;

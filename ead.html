@@ -557,7 +557,7 @@
       </div>
       <div>
         <strong style="color:#fff;">Atendimento Comercial</strong>
-        <p style="margin:6px 0 0;">Segunda a Sexta • 07:30 às 17:30<br>contato@digitechocupacional.com</p>
+        <p style="margin:6px 0 0;">Segunda a Sexta • 07:30 às 17:30<br>financeiro@digitechocupacional.com</p>
       </div>
     </div>
   </footer>
@@ -1299,12 +1299,15 @@
       }
 
       function toEmbedUrl(url) {
-        if (!url) return "";
-        const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+        const u = String(url || "").trim();
+        if (!u) return "";
+        const gd = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+        if (gd) return "https://drive.google.com/file/d/" + gd[1] + "/preview";
+        const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/i);
         if (yt) return "https://www.youtube.com/embed/" + yt[1];
-        const vm = url.match(/vimeo\.com\/(\d+)/);
+        const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
         if (vm) return "https://player.vimeo.com/video/" + vm[1];
-        return url;
+        return u;
       }
 
       window.openClassroom = function(trId) {
@@ -1341,14 +1344,28 @@
         let mainStageHtml = "";
         if (!isExamStep && curMod) {
           const emb = toEmbedUrl(curMod.videoUrl);
+          const isDirectVid = /\.(mp4|webm|ogg)(\?.*)?$/i.test(emb);
+          const mats = Array.isArray(curMod.materials) ? curMod.materials : [];
+          const matsHtml = mats.length ? `
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin:12px 0;">
+              <div style="font-size:0.8rem;font-weight:700;color:#073B6E;margin-bottom:6px;">📎 Materiais de Apoio deste Módulo</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${mats.map(mt => `<a href="${esc(mt.url || "#")}" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.8rem;padding:6px 12px;text-decoration:none;">📄 ${esc(mt.title || "Baixar Material")} ↗</a>`).join("")}
+              </div>
+            </div>` : "";
           mainStageHtml = `
             <div class="card">
-              <div style="font-size:0.78rem;color:var(--primary);font-weight:700;margin-bottom:4px;">Módulo ${activeLessonIdx + 1} de ${mods.length}</div>
+              <div style="font-size:0.78rem;color:var(--primary);font-weight:700;margin-bottom:4px;">Módulo ${activeLessonIdx + 1} de ${mods.length}${curMod.duration ? " • " + esc(curMod.duration) : ""}</div>
               <h2 style="margin-bottom:12px;">${esc(curMod.title)}</h2>
               <div class="video-box">
-                ${emb ? `<iframe src="${esc(emb)}" allowfullscreen></iframe>` : `<div style="padding:24px;"><div style="font-size:2.4rem;margin-bottom:8px;">🎬</div><strong>Aula Interativa — ${esc(curMod.title)}</strong><p style="font-size:0.84rem;opacity:0.8;max-width:440px;margin:8px auto 0;">Cole o link do vídeo (YouTube Não Listado / Vimeo) no painel <strong>Comercial EAD</strong> do portal administrativo para exibir o vídeo aqui.</p></div>`}
+                ${emb
+                  ? (isDirectVid
+                      ? `<video src="${esc(emb)}" controls style="width:100%;height:100%;background:#000;"></video>`
+                      : `<iframe src="${esc(emb)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`)
+                  : `<div style="padding:24px;"><div style="font-size:2.4rem;margin-bottom:8px;">🎬</div><strong>Aula Interativa — ${esc(curMod.title)}</strong><p style="font-size:0.84rem;opacity:0.8;max-width:440px;margin:8px auto 0;">Vincule o vídeo deste módulo (Google Drive, YouTube ou Vimeo) em <strong>Financeiro &amp; Comercial → Módulos &amp; Vídeos</strong> para exibi-lo aqui.</p></div>`}
               </div>
               <p style="margin:14px 0;color:#334155;font-size:0.9rem;">${esc(curMod.desc || "")}</p>
+              ${matsHtml}
               <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
                 <button type="button" class="btn btn-success" onclick="completeCurrentLesson()">✅ Concluir Módulo e Avançar →</button>
               </div>
