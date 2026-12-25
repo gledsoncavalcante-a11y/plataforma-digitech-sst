@@ -2579,6 +2579,9 @@
             <span>💰</span> <span>Financeiro &amp; Comercial</span> <span class="nav-pillar-chevron">▸</span>
           </button>
           <div class="nav-pillar-children">
+            <button class="nav-btn nav-subbtn" data-page="course-studio" data-perm="acessos.gerenciar" data-label="Studio Criação Cursos EAD Subir Vídeos Drive Módulos Aulas Capa Preço Rascunho Publicar">
+              <span>🎬</span> Studio de Criação de Cursos
+            </button>
             <button class="nav-btn nav-subbtn" data-page="comercial-ead" data-perm="acessos.gerenciar" data-label="Financeiro Comercial Cobranças Recibos Vendas Loja EAD Produtos Preços Cupons Pedidos Faturamento">
               <span>🧾</span> Painel Financeiro &amp; Vendas
             </button>
@@ -4305,6 +4308,238 @@
           </div>
         </section>
 
+        <!-- PAGE: STUDIO DE CRIAÇÃO DE CURSOS EAD (v30) -->
+        <section id="page-course-studio" class="page-section hidden">
+          <!-- TOP HEADER BAR -->
+          <div class="card" style="margin-bottom:14px;background:linear-gradient(135deg,#072E56 0%,#0B5AA2 100%);color:#fff;border:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <h2 style="margin:0;color:#fff;font-size:1.3rem;">🎬 Studio de Criação de Cursos EAD</h2>
+                  <span id="st-status-pill" style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(255,255,255,0.18);color:#fff;">📝 RASCUNHO</span>
+                </div>
+                <p style="margin:4px 0 0;font-size:0.84rem;color:rgba(255,255,255,0.88);">
+                  Prepare o curso com calma em modo rascunho (capa, aulas, vídeos do Google Drive, apostilas e prova) e publique na Vitrine &amp; Portal do Aluno quando estiver 100% pronto.
+                </p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-sm" id="btn-st-new-course" style="background:#fff;color:#073B6E;font-weight:700;border:none;">➕ Novo Curso (Rascunho)</button>
+                <button type="button" class="btn btn-sm" id="btn-st-preview" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.35);">👁️ Pré-visualizar como Aluno</button>
+                <button type="button" class="btn btn-sm" id="btn-st-save-top" style="background:#10b981;color:#fff;font-weight:700;border:none;">💾 Salvar Curso</button>
+              </div>
+            </div>
+
+            <!-- COURSE SELECTOR & READINESS BAR -->
+            <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.18);display:grid;grid-template-columns:minmax(260px,1.4fr) minmax(240px,1fr);gap:14px;align-items:center;">
+              <div>
+                <label for="st-course-select" style="display:block;font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:rgba(255,255,255,0.82);margin-bottom:5px;">Curso em edição no Studio</label>
+                <select id="st-course-select" style="width:100%;padding:9px 12px;border-radius:10px;border:none;font-weight:600;color:#0f172a;background:#fff;"></select>
+              </div>
+              <div id="st-readiness-box" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:10px 12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;font-weight:700;margin-bottom:6px;">
+                  <span>Checklist de Publicação</span>
+                  <span id="st-readiness-pct">0% pronto</span>
+                </div>
+                <div style="height:7px;background:rgba(255,255,255,0.22);border-radius:999px;overflow:hidden;margin-bottom:7px;">
+                  <div id="st-readiness-fill" style="height:100%;width:0%;background:#34d399;border-radius:999px;transition:width 0.25s ease;"></div>
+                </div>
+                <div id="st-readiness-chips" style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.72rem;color:rgba(255,255,255,0.92);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDIO STEP TABS -->
+          <div class="card" style="margin-bottom:14px;padding:10px 14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm st-tab-btn" data-sttab="st-tab-info">📋 1. Identidade, Capa &amp; Preço</button>
+                <button type="button" class="btn btn-outline btn-sm st-tab-btn" data-sttab="st-tab-lessons">🎬 2. Aulas, Vídeos &amp; Materiais</button>
+                <button type="button" class="btn btn-outline btn-sm st-tab-btn" data-sttab="st-tab-exam">📝 3. Prova Final &amp; Certificado</button>
+                <button type="button" class="btn btn-outline btn-sm st-tab-btn" data-sttab="st-tab-publish">🚀 4. Revisão &amp; Publicação</button>
+              </div>
+              <a href="https://drive.google.com/drive/folders/1byNWrMnXFCSETLSOJLvZXwkOGik4ERpW" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="border-color:#0B68B8;color:#0B68B8;font-weight:700;text-decoration:none;">
+                📁 Pasta de Vídeos no Drive ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- TAB 1: IDENTIDADE, CAPA & PREÇO -->
+          <div id="st-tab-info" class="st-tab-pane">
+            <div class="card">
+              <h3 style="margin:0 0 14px;font-size:1.05rem;">📋 Dados Comerciais, Identidade &amp; Capa do Curso</h3>
+              <div style="display:grid;grid-template-columns:minmax(280px,1.6fr) minmax(240px,1fr);gap:18px;align-items:start;">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label>Título Oficial do Curso *</label>
+                    <input type="text" id="st-title" placeholder="Ex.: NR 20 — Segurança com Líquidos e Inflamáveis (Intermediário)" />
+                  </div>
+                  <div class="form-group">
+                    <label>Norma / Sigla (NR Tag) *</label>
+                    <input type="text" id="st-nrtag" placeholder="Ex.: NR 20, NR 35, NR 05, NR 10..." />
+                  </div>
+                  <div class="form-group">
+                    <label>Modalidade *</label>
+                    <select id="st-modality">
+                      <option value="Online (EAD)">Online (EAD)</option>
+                      <option value="Semipresencial">Semipresencial</option>
+                      <option value="Presencial">Presencial</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Carga Horária (horas) *</label>
+                    <input type="number" id="st-hours" min="1" step="1" placeholder="16" />
+                  </div>
+                  <div class="form-group">
+                    <label>Validade do Certificado (meses) *</label>
+                    <input type="number" id="st-validity" min="1" step="1" placeholder="24" />
+                  </div>
+                  <div class="form-group">
+                    <label>Preço de Venda (R$) *</label>
+                    <input type="number" id="st-price" min="0" step="0.01" placeholder="189.90" />
+                  </div>
+                  <div class="form-group">
+                    <label>Destaque na Vitrine</label>
+                    <select id="st-featured">
+                      <option value="true">⭐ Sim — Exibir em destaque na Home</option>
+                      <option value="false">Não — Exibir apenas no catálogo</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label>Link de Checkout Externo (Opcional — Pix/Cartão/Asaas/Mercado Pago)</label>
+                    <input type="url" id="st-paylink" placeholder="https://... (deixe em branco para usar o checkout Pix da própria Vitrine)" />
+                  </div>
+                  <div class="form-group full">
+                    <label>Descrição Comercial / Sobre o Curso (exibida para o aluno na Vitrine)</label>
+                    <textarea id="st-desc" rows="4" placeholder="Descreva o objetivo do curso, público-alvo, base legal da NR e benefícios do certificado digital..."></textarea>
+                  </div>
+                </div>
+
+                <!-- COVER UPLOADER & LIVE CARD PREVIEW -->
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
+                  <div style="font-weight:700;font-size:0.88rem;color:#0f172a;margin-bottom:8px;">🖼️ Capa do Curso (Prévia na Vitrine)</div>
+                  <div id="st-cover-preview" style="height:150px;border-radius:12px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff;background:linear-gradient(135deg,#073B6E,#0B68B8);margin-bottom:10px;background-size:cover;background-position:center;">
+                    <span id="st-cover-tag" style="align-self:flex-start;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;">Online (EAD) • 8h</span>
+                    <div id="st-cover-nr" style="font-size:1.35rem;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,0.45);">NR 20</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <label class="btn btn-outline btn-sm" style="text-align:center;cursor:pointer;margin:0;">
+                      📤 Enviar Imagem de Capa (JPG/PNG)
+                      <input type="file" id="st-cover-file" accept="image/*" style="display:none;" />
+                    </label>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-st-cover-clear" style="color:#dc2626;border-color:#fecaca;">🗑️ Remover Imagem (Usar Gradiente)</button>
+                    <div style="font-size:0.74rem;color:#64748b;line-height:1.4;">
+                      A imagem é otimizada automaticamente (~40 KB) para manter o banco em nuvem leve e rápido.
+                    </div>
+                  </div>
+                  <div style="margin-top:12px;">
+                    <label style="display:block;font-size:0.76rem;font-weight:700;color:#475569;margin-bottom:6px;">Cor de Fundo Padrão (quando sem imagem)</label>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;" id="st-color-swatches">
+                      <button type="button" class="st-color-dot" data-color="linear-gradient(135deg,#073B6E,#0B68B8)" style="width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;background:linear-gradient(135deg,#073B6E,#0B68B8);" title="Azul Digitech"></button>
+                      <button type="button" class="st-color-dot" data-color="linear-gradient(135deg,#0f766e,#14b8a6)" style="width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;background:linear-gradient(135deg,#0f766e,#14b8a6);" title="Verde SST"></button>
+                      <button type="button" class="st-color-dot" data-color="linear-gradient(135deg,#b45309,#f59e0b)" style="width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;background:linear-gradient(135deg,#b45309,#f59e0b);" title="Âmbar Segurança"></button>
+                      <button type="button" class="st-color-dot" data-color="linear-gradient(135deg,#991b1b,#ef4444)" style="width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;background:linear-gradient(135deg,#991b1b,#ef4444);" title="Vermelho NR-20/Combate"></button>
+                      <button type="button" class="st-color-dot" data-color="linear-gradient(135deg,#4338ca,#6366f1)" style="width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;background:linear-gradient(135deg,#4338ca,#6366f1);" title="Índigo Corporativo"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-st-next-lessons">Salvar e ir para Aulas &amp; Vídeos →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: AULAS, VÍDEOS & MATERIAIS -->
+          <div id="st-tab-lessons" class="st-tab-pane hidden">
+            <!-- GOOGLE DRIVE WORKFLOW BANNER -->
+            <div class="card" style="margin-bottom:14px;background:#eff6ff;border:1px solid #bfdbfe;">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                <div>
+                  <div style="font-weight:800;color:#073B6E;font-size:0.95rem;">☁️ Fluxo de Upload de Vídeos &amp; Apostilas (Google Drive)</div>
+                  <div style="font-size:0.82rem;color:#1e3a5f;margin-top:3px;line-height:1.45;">
+                    <strong>1.</strong> Clique em <em>Abrir Pasta no Drive</em> e suba os vídeos MP4 ou apostilas PDF organizados por curso &nbsp;→&nbsp;
+                    <strong>2.</strong> Clique com o botão direito no arquivo → <em>Compartilhar → Qualquer pessoa com o link (Leitor)</em> &nbsp;→&nbsp;
+                    <strong>3.</strong> Cole o link no módulo abaixo e clique em <strong>▶️ Testar Vídeo</strong>.
+                  </div>
+                </div>
+                <a href="https://drive.google.com/drive/folders/1byNWrMnXFCSETLSOJLvZXwkOGik4ERpW" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="text-decoration:none;white-space:nowrap;">
+                  📁 Abrir Pasta "Videos_e_Materiais_EAD" ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <div>
+                  <h3 style="margin:0;font-size:1.05rem;">🎬 Grade Curricular — Módulos, Vídeos e Materiais</h3>
+                  <div id="st-lessons-summary" style="font-size:0.82rem;color:#64748b;margin-top:2px;">0 módulos cadastrados</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-st-load-syllabus">⚡ Carregar Cronograma Oficial da NR</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-st-add-module">➕ Adicionar Módulo / Aula</button>
+                </div>
+              </div>
+
+              <div id="st-modules-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+              <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.querySelector('[data-sttab=st-tab-info]').click()">← Voltar para Identidade</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-st-next-exam">Salvar e ir para Prova Final →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: PROVA FINAL & CERTIFICADO -->
+          <div id="st-tab-exam" class="st-tab-pane hidden">
+            <div class="card">
+              <h3 style="margin:0 0 12px;font-size:1.05rem;">📝 Regras de Avaliação, Prova Final &amp; Certificação NR-01</h3>
+              <div class="form-grid" style="margin-bottom:16px;">
+                <div class="form-group">
+                  <label>Nota Mínima para Aprovação (%)</label>
+                  <input type="number" id="st-min-grade" min="50" max="100" step="1" value="70" />
+                </div>
+                <div class="form-group">
+                  <label>Conclusão Mínima das Aulas (%)</label>
+                  <input type="number" id="st-min-attendance" min="50" max="100" step="1" value="96" />
+                </div>
+              </div>
+
+              <div id="st-exam-bank-status" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                <div>
+                  <div style="font-weight:700;font-size:0.95rem;color:#0f172a;">Banco de Questões Vinculado</div>
+                  <div id="st-exam-bank-detail" style="font-size:0.84rem;color:#475569;margin-top:4px;">Verificando questões cadastradas...</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-st-open-exam-bank">📝 Abrir Banco de Questões deste Curso →</button>
+              </div>
+
+              <div style="margin-top:14px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:14px;font-size:0.83rem;color:#065f46;">
+                <strong>📜 Emissão Automática de Certificado Digital:</strong> Assim que o aluno atingir a nota mínima na prova online do Portal EAD, o sistema libera automaticamente o Certificado NR-01 com QR Code de autenticidade e assina com o responsável técnico cadastrado.
+              </div>
+
+              <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.querySelector('[data-sttab=st-tab-lessons]').click()">← Voltar para Aulas</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-st-next-publish">Salvar e ir para Revisão &amp; Publicação →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: REVISÃO & PUBLICAÇÃO -->
+          <div id="st-tab-publish" class="st-tab-pane hidden">
+            <div class="card">
+              <h3 style="margin:0 0 12px;font-size:1.05rem;">🚀 Revisão Final &amp; Controle de Publicação</h3>
+              <div id="st-publish-summary" style="margin-bottom:16px;"></div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:14px;border-top:1px solid #e2e8f0;">
+                <button type="button" class="btn btn-primary" id="btn-st-toggle-publish" style="font-weight:700;padding:10px 20px;">🚀 Publicar Curso Agora</button>
+                <button type="button" class="btn btn-outline" id="btn-st-preview-2">👁️ Pré-visualizar como Aluno</button>
+                <a href="https://gledsoncavalcante-a11y.github.io/plataforma-digitech-sst/ead.html" target="_blank" rel="noopener" class="btn btn-outline" style="text-decoration:none;">🌐 Abrir Vitrine Pública ↗</a>
+                <button type="button" class="btn btn-outline" id="btn-st-delete-course" style="margin-left:auto;color:#dc2626;border-color:#fecaca;">🗑️ Excluir Curso</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
       </main>
     </div>
   </div>
@@ -5776,6 +6011,33 @@
     </div>
   </div>
 
+  <!-- MODAL: PRÉ-VISUALIZAÇÃO DO CURSO COMO ALUNO (STUDIO v30) -->
+  <div id="modal-studio-preview" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:960px;width:96vw;">
+      <div class="modal-header" style="background:#073B6E;color:#fff;border-radius:14px 14px 0 0;">
+        <div>
+          <h3 id="st-prev-title" style="margin:0;color:#fff;">👁️ Pré-visualização — Portal do Aluno</h3>
+          <div id="st-prev-subtitle" style="font-size:0.78rem;color:rgba(255,255,255,0.82);margin-top:2px;">Visualização exatamente como o aluno verá o curso após a publicação</div>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-st-prev-close" style="background:rgba(255,255,255,0.18);color:#fff;border:none;">✕ Fechar</button>
+      </div>
+      <div class="modal-body" style="padding:18px;max-height:78vh;overflow-y:auto;">
+        <div style="display:grid;grid-template-columns:minmax(300px,1.5fr) minmax(240px,1fr);gap:16px;align-items:start;">
+          <div>
+            <div id="st-prev-player" style="background:#0f172a;border-radius:12px;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center;color:#94a3b8;text-align:center;padding:16px;">
+              Selecione uma aula ao lado para testar o vídeo.
+            </div>
+            <div id="st-prev-lesson-meta" style="margin-top:12px;"></div>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;">
+            <div style="font-weight:700;font-size:0.86rem;color:#0f172a;margin-bottom:10px;">📚 Grade do Curso</div>
+            <div id="st-prev-playlist" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <script>
     (function () {
       "use strict";
@@ -7107,6 +7369,7 @@
           lixeira: "lixeira.restaurar",
           logs: "logs.ver",
           nuvem: "acessos.gerenciar",
+          "course-studio": "acessos.gerenciar",
           "comercial-ead": "acessos.gerenciar",
           modulos: "dashboard.ver"
         };
@@ -7134,6 +7397,7 @@
           lixeira: "Lixeira do Sistema (Retenção de 30 Dias)",
           logs: "Logs de Auditoria do Sistema",
           nuvem: "Banco de Dados em Nuvem (Google Sheets)",
+          "course-studio": "Studio de Criação de Cursos EAD",
           "comercial-ead": "Financeiro & Comercial — Cobranças, Recibos & Loja EAD",
           modulos: "Central de Módulos — Plataforma Digitech SST"
         };
@@ -7166,6 +7430,7 @@
         else if (currentPage === "lixeira") renderTrashPage();
         else if (currentPage === "logs") renderLogsPage();
         else if (currentPage === "nuvem") renderCloudPage();
+        else if (currentPage === "course-studio") { if (typeof renderCourseStudioPage === "function") renderCourseStudioPage(); }
         else if (currentPage === "comercial-ead") renderComercialEadPage();
         else if (currentPage === "modulos") renderModulesPage();
       }
@@ -11315,6 +11580,7 @@
       // === V19: ALL UPGRADE MODULES MERGED INSIDE MAIN CLOSURE ===
 // === V12_ERP_NAV_JS ===
       const V12_ALL_SCREENS = [
+        { key: "course-studio", page: "course-studio", icon: "🎬", title: "Studio de Criação de Cursos", desc: "Criar cursos EAD, vincular vídeos do Drive, apostilas, prova e publicar para alunos", perm: "acessos.gerenciar" },
         { key: "cadastros-base:bt-classes", page: "cadastros-base", subtab: "bt-classes", icon: "👥", title: "Turmas", desc: "Agenda, matrículas e listas de presença", perm: "cadastros_base.gerenciar" },
         { key: "treinamentos", page: "treinamentos", icon: "🎓", title: "Treinamentos", desc: "Controle de colaboradores e reciclagens", perm: "cadastros.ver" },
         { key: "provas", page: "provas", icon: "📝", title: "Provas Online", desc: "Avaliação com aprovação automática", perm: "cadastros.ver" },
@@ -14288,6 +14554,667 @@
         }
 
         setTimeout(() => { if (typeof updateCloudCapacityGauge === "function") updateCloudCapacityGauge(); }, 300);
+      })();
+
+
+      // =========================================================
+      // V30: STUDIO DE CRIAÇÃO DE CURSOS EAD (CURSO + VÍDEOS DRIVE + PUBLICAÇÃO)
+      // =========================================================
+      const STUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1byNWrMnXFCSETLSOJLvZXwkOGik4ERpW";
+      let studioCurrentCourseId = null;
+      let studioDraftCoverImage = null;
+      let studioDraftColor = "linear-gradient(135deg,#073B6E,#0B68B8)";
+      let studioActiveTab = "st-tab-info";
+
+      function getStudioCourse() {
+        ensureDefaultEadProductsForBuilder();
+        if (!db.eadProducts.length) return null;
+        let prod = db.eadProducts.find(p => p.id === studioCurrentCourseId);
+        if (!prod) {
+          prod = db.eadProducts[0];
+          studioCurrentCourseId = prod.id;
+        }
+        if (!Array.isArray(prod.modules)) prod.modules = [];
+        return prod;
+      }
+
+      function countExamQuestionsForCourse(prod) {
+        if (!prod || !db.exams) return { count: 0, matchedKey: null };
+        const keys = Object.keys(db.exams || {});
+        const titleNorm = String(prod.title || "").toLowerCase();
+        const nrNorm = String(prod.nrTag || "").toLowerCase().replace(/\s+/g, "");
+        for (const k of keys) {
+          const kNorm = k.toLowerCase();
+          const kCompact = kNorm.replace(/\s+/g, "");
+          if (kNorm === titleNorm || (nrNorm && kCompact.includes(nrNorm))) {
+            const qs = Array.isArray(db.exams[k]) ? db.exams[k] : (db.exams[k] && Array.isArray(db.exams[k].questions) ? db.exams[k].questions : []);
+            return { count: qs.length, matchedKey: k };
+          }
+        }
+        return { count: 0, matchedKey: null };
+      }
+
+      function computeStudioReadiness(prod) {
+        if (!prod) return { pct: 0, checks: [] };
+        const mods = Array.isArray(prod.modules) ? prod.modules : [];
+        const withVideo = mods.filter(m => String(m.videoUrl || "").trim().length > 5).length;
+        const examInfo = countExamQuestionsForCourse(prod);
+        const c1 = Boolean(String(prod.title || "").trim() && String(prod.nrTag || "").trim() && Number(prod.price) >= 0);
+        const c2 = mods.length > 0;
+        const c3 = mods.length > 0 && withVideo === mods.length;
+        const c4 = examInfo.count > 0;
+        const score = (c1 ? 25 : 0) + (c2 ? 25 : 0) + (mods.length ? Math.round((withVideo / mods.length) * 35) : 0) + (c4 ? 15 : 0);
+        return {
+          pct: Math.min(100, score),
+          withVideo,
+          totalMods: mods.length,
+          examCount: examInfo.count,
+          examKey: examInfo.matchedKey,
+          checks: [
+            { ok: c1, label: c1 ? "✅ Dados & Preço" : "⏳ Dados & Preço" },
+            { ok: c2, label: c2 ? `✅ ${mods.length} Módulos` : "⏳ Cronograma" },
+            { ok: c3, label: `${withVideo === mods.length && mods.length ? "✅" : "🎬"} Vídeos (${withVideo}/${mods.length})` },
+            { ok: c4, label: c4 ? `✅ Prova (${examInfo.count} q.)` : "⚠️ Prova (0 q.)" }
+          ]
+        };
+      }
+
+      function updateStudioHeaderAndReadiness(prod) {
+        if (!prod) return;
+        const pill = document.getElementById("st-status-pill");
+        if (pill) {
+          if (prod.active !== false) {
+            pill.textContent = "✅ PUBLICADO NA VITRINE";
+            pill.style.background = "#10b981";
+            pill.style.color = "#fff";
+          } else {
+            pill.textContent = "📝 RASCUNHO (Oculto p/ Alunos)";
+            pill.style.background = "#f59e0b";
+            pill.style.color = "#1e293b";
+          }
+        }
+        const r = computeStudioReadiness(prod);
+        const pctEl = document.getElementById("st-readiness-pct");
+        const fillEl = document.getElementById("st-readiness-fill");
+        const chipsEl = document.getElementById("st-readiness-chips");
+        if (pctEl) pctEl.textContent = r.pct + "% pronto";
+        if (fillEl) {
+          fillEl.style.width = r.pct + "%";
+          fillEl.style.background = r.pct >= 85 ? "#34d399" : (r.pct >= 50 ? "#fbbf24" : "#f87171");
+        }
+        if (chipsEl) {
+          chipsEl.innerHTML = r.checks.map(c => `<span style="background:rgba(255,255,255,0.16);padding:2px 8px;border-radius:999px;">${c.label}</span>`).join("");
+        }
+      }
+
+      function refreshStudioCoverPreview() {
+        const box = document.getElementById("st-cover-preview");
+        const tag = document.getElementById("st-cover-tag");
+        const nr = document.getElementById("st-cover-nr");
+        if (!box) return;
+        const mod = (document.getElementById("st-modality") || {}).value || "Online (EAD)";
+        const hrs = (document.getElementById("st-hours") || {}).value || "8";
+        const nrVal = (document.getElementById("st-nrtag") || {}).value || "SST";
+        if (tag) tag.textContent = `${mod} • ${hrs}h`;
+        if (nr) nr.textContent = nrVal;
+        if (studioDraftCoverImage) {
+          box.style.backgroundImage = `linear-gradient(180deg, rgba(7,30,56,0.28) 0%, rgba(7,30,56,0.72) 100%), url("${studioDraftCoverImage}")`;
+        } else {
+          box.style.backgroundImage = studioDraftColor || "linear-gradient(135deg,#073B6E,#0B68B8)";
+        }
+      }
+
+      function syncStudioFormToProduct(prod) {
+        if (!prod) return;
+        const g = id => document.getElementById(id);
+        if (g("st-title")) prod.title = g("st-title").value.trim() || prod.title;
+        if (g("st-nrtag")) prod.nrTag = g("st-nrtag").value.trim() || "SST";
+        if (g("st-modality")) prod.modality = g("st-modality").value || "Online (EAD)";
+        if (g("st-hours")) prod.hours = Math.max(1, Number(g("st-hours").value) || 8);
+        if (g("st-validity")) prod.validityMonths = Math.max(1, Number(g("st-validity").value) || 24);
+        if (g("st-price")) prod.price = Math.max(0, Number(g("st-price").value) || 0);
+        if (g("st-featured")) prod.featured = g("st-featured").value !== "false";
+        if (g("st-paylink")) prod.paymentLink = g("st-paylink").value.trim();
+        if (g("st-desc")) prod.description = g("st-desc").value.trim();
+        if (g("st-min-grade")) prod.minGrade = Math.min(100, Math.max(50, Number(g("st-min-grade").value) || 70));
+        if (g("st-min-attendance")) prod.minAttendance = Math.min(100, Math.max(50, Number(g("st-min-attendance").value) || 96));
+        prod.color = studioDraftColor || prod.color || "linear-gradient(135deg,#073B6E,#0B68B8)";
+        if (studioDraftCoverImage) prod.coverImage = studioDraftCoverImage;
+        else delete prod.coverImage;
+      }
+
+      function renderStudioModulesList(prod) {
+        const listEl = document.getElementById("st-modules-list");
+        const sumEl = document.getElementById("st-lessons-summary");
+        if (!listEl || !prod) return;
+        const mods = Array.isArray(prod.modules) ? prod.modules : [];
+        const withVid = mods.filter(m => String(m.videoUrl || "").trim().length > 5).length;
+        const totalMats = mods.reduce((acc, m) => acc + (Array.isArray(m.materials) ? m.materials.length : 0), 0);
+        if (sumEl) sumEl.textContent = `${mods.length} módulo(s) • ${withVid}/${mods.length} com vídeo vinculado • ${totalMats} material(is) de apoio`;
+
+        if (!mods.length) {
+          listEl.innerHTML = `<div style="padding:28px;text-align:center;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:12px;color:#64748b;">
+            <div style="font-size:1.6rem;margin-bottom:6px;">🎬</div>
+            <strong>Nenhum módulo cadastrado ainda.</strong><br/>
+            Clique em <strong>⚡ Carregar Cronograma Oficial da NR</strong> ou em <strong>➕ Adicionar Módulo / Aula</strong> acima.
+          </div>`;
+          return;
+        }
+
+        listEl.innerHTML = mods.map((m, idx) => {
+          const vInfo = toEmbeddableVideoInfo(m.videoUrl || "");
+          const vBadge = vInfo
+            ? `<span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">✅ ${esc(vInfo.provider)}</span>`
+            : `<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">⏳ Aguardando link do vídeo</span>`;
+          const mats = Array.isArray(m.materials) ? m.materials : [];
+          const matsHtml = mats.map((mt, mi) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;font-size:0.8rem;">
+              <a href="${esc(mt.url)}" target="_blank" rel="noopener" style="color:#0B68B8;font-weight:600;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📄 ${esc(mt.title || "Material PDF")} ↗</a>
+              <button type="button" class="btn btn-outline btn-sm st-del-mat" data-mi="${idx}" data-mati="${mi}" style="padding:2px 7px;color:#dc2626;border-color:#fecaca;">✕</button>
+            </div>`).join("");
+
+          return `
+            <div class="st-mod-card" data-idx="${idx}" style="border:1px solid #cbd5e1;border-radius:12px;padding:14px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="background:#073B6E;color:#fff;font-weight:800;font-size:0.75rem;padding:3px 10px;border-radius:999px;">Módulo ${String(idx + 1).padStart(2, "0")}</span>
+                  ${vBadge}
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="btn btn-outline btn-sm st-mod-up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""} title="Mover para cima">▲</button>
+                  <button type="button" class="btn btn-outline btn-sm st-mod-down" data-idx="${idx}" ${idx === mods.length - 1 ? "disabled" : ""} title="Mover para baixo">▼</button>
+                  <button type="button" class="btn btn-outline btn-sm st-mod-del" data-idx="${idx}" style="color:#dc2626;border-color:#fecaca;" title="Remover módulo">🗑️</button>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 120px;gap:10px;margin-bottom:8px;">
+                <div>
+                  <label style="display:block;font-size:0.74rem;font-weight:700;color:#475569;margin-bottom:3px;">Título do Módulo / Aula</label>
+                  <input type="text" class="st-mod-title" data-idx="${idx}" value="${esc(m.title || "")}" placeholder="Ex.: Módulo 01 — Conceitos Fundamentais" style="width:100%;" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:0.74rem;font-weight:700;color:#475569;margin-bottom:3px;">Duração</label>
+                  <input type="text" class="st-mod-dur" data-idx="${idx}" value="${esc(m.duration || "")}" placeholder="Ex.: 2h" style="width:100%;" />
+                </div>
+              </div>
+
+              <div style="margin-bottom:8px;">
+                <label style="display:block;font-size:0.74rem;font-weight:700;color:#475569;margin-bottom:3px;">Resumo / Ementa da Aula</label>
+                <input type="text" class="st-mod-desc" data-idx="${idx}" value="${esc(m.desc || "")}" placeholder="Breve descrição do que o aluno aprende neste módulo..." style="width:100%;" />
+              </div>
+
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;">
+                <label style="display:block;font-size:0.75rem;font-weight:700;color:#073B6E;margin-bottom:4px;">🎬 Link do Vídeo (Google Drive, YouTube, Vimeo ou MP4)</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="url" class="st-mod-video" data-idx="${idx}" value="${esc(m.videoUrl || "")}" placeholder="Cole o link do vídeo no Google Drive (https://drive.google.com/file/d/.../view)" style="flex:1;min-width:220px;" />
+                  <button type="button" class="btn btn-outline btn-sm st-mod-test-vid" data-idx="${idx}" style="white-space:nowrap;">▶️ Testar Vídeo</button>
+                </div>
+                <div class="st-mod-vid-preview hidden" id="st-vid-prev-${idx}" style="margin-top:10px;"></div>
+              </div>
+
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <span style="font-size:0.75rem;font-weight:700;color:#334155;">📎 Materiais de Apoio / Apostilas PDF (${mats.length})</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">${matsHtml}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input type="text" class="st-new-mat-title" data-idx="${idx}" placeholder="Nome (ex.: Apostila NR-20 PDF)" style="flex:1;min-width:150px;font-size:0.8rem;" />
+                  <input type="url" class="st-new-mat-url" data-idx="${idx}" placeholder="Link do PDF no Google Drive" style="flex:1.4;min-width:180px;font-size:0.8rem;" />
+                  <button type="button" class="btn btn-outline btn-sm st-add-mat" data-idx="${idx}" style="white-space:nowrap;">+ Anexar</button>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+
+        // Wire module field edits & actions
+        listEl.querySelectorAll(".st-mod-title").forEach(el => el.addEventListener("input", e => {
+          prod.modules[Number(e.target.dataset.idx)].title = e.target.value;
+        }));
+        listEl.querySelectorAll(".st-mod-dur").forEach(el => el.addEventListener("input", e => {
+          prod.modules[Number(e.target.dataset.idx)].duration = e.target.value;
+        }));
+        listEl.querySelectorAll(".st-mod-desc").forEach(el => el.addEventListener("input", e => {
+          prod.modules[Number(e.target.dataset.idx)].desc = e.target.value;
+        }));
+        listEl.querySelectorAll(".st-mod-video").forEach(el => el.addEventListener("change", e => {
+          prod.modules[Number(e.target.dataset.idx)].videoUrl = e.target.value.trim();
+          updateStudioHeaderAndReadiness(prod);
+          renderStudioModulesList(prod);
+        }));
+        listEl.querySelectorAll(".st-mod-up").forEach(btn => btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.idx);
+          if (i > 0) {
+            [prod.modules[i - 1], prod.modules[i]] = [prod.modules[i], prod.modules[i - 1]];
+            renderStudioModulesList(prod);
+          }
+        }));
+        listEl.querySelectorAll(".st-mod-down").forEach(btn => btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.idx);
+          if (i < prod.modules.length - 1) {
+            [prod.modules[i + 1], prod.modules[i]] = [prod.modules[i], prod.modules[i + 1]];
+            renderStudioModulesList(prod);
+          }
+        }));
+        listEl.querySelectorAll(".st-mod-del").forEach(btn => btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.idx);
+          if (!confirm(`Remover o Módulo ${i + 1}?`)) return;
+          prod.modules.splice(i, 1);
+          updateStudioHeaderAndReadiness(prod);
+          renderStudioModulesList(prod);
+        }));
+        listEl.querySelectorAll(".st-mod-test-vid").forEach(btn => btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.idx);
+          const box = document.getElementById("st-vid-prev-" + i);
+          if (!box) return;
+          if (!box.classList.contains("hidden")) {
+            box.classList.add("hidden");
+            box.innerHTML = "";
+            return;
+          }
+          const rawUrl = prod.modules[i] ? prod.modules[i].videoUrl : "";
+          const info = toEmbeddableVideoInfo(rawUrl);
+          if (!info) {
+            showToast("Cole um link válido do Google Drive, YouTube, Vimeo ou MP4 antes de testar.", "warning");
+            return;
+          }
+          box.classList.remove("hidden");
+          if (info.type === "video") {
+            box.innerHTML = `<video controls style="width:100%;max-height:300px;border-radius:10px;background:#000;" src="${esc(info.embedUrl)}"></video>`;
+          } else {
+            box.innerHTML = `<iframe src="${esc(info.embedUrl)}" style="width:100%;height:300px;border:none;border-radius:10px;background:#000;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+          }
+        }));
+        listEl.querySelectorAll(".st-add-mat").forEach(btn => btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.idx);
+          const card = btn.closest(".st-mod-card");
+          const tEl = card.querySelector(".st-new-mat-title");
+          const uEl = card.querySelector(".st-new-mat-url");
+          const title = (tEl.value || "").trim() || "Material de Apoio (PDF)";
+          const url = (uEl.value || "").trim();
+          if (!url) { showToast("Cole o link do material (Google Drive ou PDF).", "warning"); return; }
+          if (!Array.isArray(prod.modules[i].materials)) prod.modules[i].materials = [];
+          prod.modules[i].materials.push({ title, url });
+          renderStudioModulesList(prod);
+          showToast("Material anexado ao módulo!", "success");
+        }));
+        listEl.querySelectorAll(".st-del-mat").forEach(btn => btn.addEventListener("click", () => {
+          const mi = Number(btn.dataset.mi);
+          const mati = Number(btn.dataset.mati);
+          if (prod.modules[mi] && Array.isArray(prod.modules[mi].materials)) {
+            prod.modules[mi].materials.splice(mati, 1);
+            renderStudioModulesList(prod);
+          }
+        }));
+      }
+
+      function renderStudioExamAndPublish(prod) {
+        if (!prod) return;
+        const r = computeStudioReadiness(prod);
+        const detail = document.getElementById("st-exam-bank-detail");
+        if (detail) {
+          if (r.examCount > 0) {
+            detail.innerHTML = `<span style="color:#059669;font-weight:700;">✅ ${r.examCount} questão(ões) pronta(s)</span> vinculadas à prova <strong>${esc(r.examKey)}</strong>.`;
+          } else {
+            detail.innerHTML = `<span style="color:#d97706;font-weight:700;">⚠️ Nenhuma questão encontrada</span> para "${esc(prod.nrTag || prod.title)}". Clique ao lado para cadastrar no Banco de Questões.`;
+          }
+        }
+        const sumBox = document.getElementById("st-publish-summary");
+        if (sumBox) {
+          const isPub = prod.active !== false;
+          const totalMats = (prod.modules || []).reduce((a, m) => a + ((m.materials || []).length), 0);
+          sumBox.innerHTML = `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px;">
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+                <div style="font-size:0.74rem;color:#64748b;font-weight:700;">STATUS ATUAL</div>
+                <div style="font-size:1rem;font-weight:800;margin-top:4px;color:${isPub ? "#059669" : "#d97706"};">${isPub ? "✅ PUBLICADO" : "📝 RASCUNHO"}</div>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+                <div style="font-size:0.74rem;color:#64748b;font-weight:700;">PREÇO &amp; CARGA</div>
+                <div style="font-size:1rem;font-weight:800;margin-top:4px;color:#0f172a;">R$ ${Number(prod.price || 0).toFixed(2).replace(".", ",")} • ${prod.hours || 8}h</div>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+                <div style="font-size:0.74rem;color:#64748b;font-weight:700;">AULAS &amp; VÍDEOS</div>
+                <div style="font-size:1rem;font-weight:800;margin-top:4px;color:#0f172a;">${r.withVideo}/${r.totalMods} vídeos • ${totalMats} PDF(s)</div>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+                <div style="font-size:0.74rem;color:#64748b;font-weight:700;">PROVA FINAL</div>
+                <div style="font-size:1rem;font-weight:800;margin-top:4px;color:${r.examCount ? "#059669" : "#d97706"};">${r.examCount} questões • Mín. ${prod.minGrade || 70}%</div>
+              </div>
+            </div>
+            <div style="background:${isPub ? "#ecfdf5" : "#fffbeb"};border:1px solid ${isPub ? "#a7f3d0" : "#fde68a"};border-radius:10px;padding:12px;font-size:0.84rem;color:${isPub ? "#065f46" : "#92400e"};">
+              ${isPub
+                ? "🌐 <strong>Este curso está PUBLICADO!</strong> Ele já aparece na Vitrine Pública EAD e está liberado para os alunos matriculados."
+                : "🔒 <strong>Este curso está em RASCUNHO!</strong> Apenas administradores veem este curso no Studio. Quando terminar de subir os vídeos e revisar, clique em <strong>🚀 Publicar Curso Agora</strong>."}
+            </div>`;
+        }
+        const btnPub = document.getElementById("btn-st-toggle-publish");
+        if (btnPub) {
+          if (prod.active !== false) {
+            btnPub.textContent = "📝 Pausar / Voltar para Rascunho (Ocultar)";
+            btnPub.style.background = "#f59e0b";
+            btnPub.style.color = "#1e293b";
+            btnPub.style.borderColor = "#f59e0b";
+          } else {
+            btnPub.textContent = "🚀 Publicar Curso Agora (Disponibilizar p/ Alunos)";
+            btnPub.style.background = "#10b981";
+            btnPub.style.color = "#fff";
+            btnPub.style.borderColor = "#10b981";
+          }
+        }
+      }
+
+      function openStudioStudentPreview() {
+        const prod = getStudioCourse();
+        if (!prod) return;
+        syncStudioFormToProduct(prod);
+        const modal = document.getElementById("modal-studio-preview");
+        const titleEl = document.getElementById("st-prev-title");
+        const subEl = document.getElementById("st-prev-subtitle");
+        const playListEl = document.getElementById("st-prev-playlist");
+        if (titleEl) titleEl.textContent = "👁️ Prévia do Aluno — " + (prod.title || "Curso");
+        if (subEl) subEl.textContent = `${prod.nrTag || "SST"} • ${prod.hours || 8}h • R$ ${Number(prod.price || 0).toFixed(2).replace(".", ",")} • ${prod.active !== false ? "PUBLICADO" : "RASCUNHO"}`;
+        const mods = Array.isArray(prod.modules) ? prod.modules : [];
+
+        function selectPreviewMod(idx) {
+          const m = mods[idx];
+          const pBox = document.getElementById("st-prev-player");
+          const mBox = document.getElementById("st-prev-lesson-meta");
+          if (!m) {
+            pBox.innerHTML = "Nenhum módulo cadastrado neste curso.";
+            mBox.innerHTML = "";
+            return;
+          }
+          const info = toEmbeddableVideoInfo(m.videoUrl || "");
+          if (info && info.type === "video") {
+            pBox.innerHTML = `<video controls style="width:100%;max-height:360px;background:#000;" src="${esc(info.embedUrl)}"></video>`;
+          } else if (info) {
+            pBox.innerHTML = `<iframe src="${esc(info.embedUrl)}" style="width:100%;height:340px;border:none;background:#000;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+          } else {
+            pBox.innerHTML = `<div style="padding:28px;"><div style="font-size:2rem;margin-bottom:8px;">🎬</div><strong>Vídeo ainda não vinculado neste módulo</strong><div style="font-size:0.82rem;margin-top:4px;">Volte à aba 2 (Aulas &amp; Vídeos) e cole o link do Google Drive.</div></div>`;
+          }
+          const mats = Array.isArray(m.materials) ? m.materials : [];
+          mBox.innerHTML = `
+            <h4 style="margin:0 0 6px;color:#0f172a;">${esc(m.title || "Módulo " + (idx + 1))} <span style="font-size:0.78rem;color:#64748b;font-weight:500;">(${esc(m.duration || "")})</span></h4>
+            <p style="margin:0 0 10px;font-size:0.85rem;color:#475569;">${esc(m.desc || "Sem resumo cadastrado.")}</p>
+            ${mats.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">${mats.map(mt => `<a href="${esc(mt.url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="text-decoration:none;">📄 ${esc(mt.title)} ↗</a>`).join("")}</div>` : ""}`;
+          playListEl.querySelectorAll(".st-prev-item").forEach((el, i) => {
+            el.style.borderColor = i === idx ? "#0B68B8" : "#e2e8f0";
+            el.style.background = i === idx ? "#eff6ff" : "#fff";
+          });
+        }
+
+        playListEl.innerHTML = mods.length ? mods.map((m, i) => `
+          <button type="button" class="st-prev-item" data-idx="${i}" style="text-align:left;padding:9px 10px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;">
+            <div style="font-size:0.8rem;font-weight:700;color:#0f172a;">${String(i + 1).padStart(2, "0")}. ${esc(m.title || "Módulo")}</div>
+            <div style="font-size:0.72rem;color:#64748b;margin-top:2px;">${esc(m.duration || "")} • ${m.videoUrl ? "▶️ Vídeo pronto" : "⏳ Sem vídeo"}</div>
+          </button>`).join("") : `<div style="font-size:0.82rem;color:#64748b;">Sem módulos cadastrados.</div>`;
+
+        playListEl.querySelectorAll(".st-prev-item").forEach(btn => btn.addEventListener("click", () => selectPreviewMod(Number(btn.dataset.idx))));
+        if (mods.length) selectPreviewMod(0);
+        else selectPreviewMod(-1);
+        if (modal) modal.classList.remove("hidden");
+      }
+
+      function renderCourseStudioPage() {
+        ensureDefaultEadProductsForBuilder();
+        const sel = document.getElementById("st-course-select");
+        const prod = getStudioCourse();
+        if (sel) {
+          sel.innerHTML = db.eadProducts.map(p => {
+            const tag = p.active !== false ? "✅ PUBLICADO" : "📝 RASCUNHO";
+            const mCount = (p.modules || []).length;
+            const vCount = (p.modules || []).filter(m => String(m.videoUrl || "").trim().length > 5).length;
+            return `<option value="${esc(p.id)}" ${prod && p.id === prod.id ? "selected" : ""}>[${tag}] ${esc(p.title)} (${vCount}/${mCount} vídeos)</option>`;
+          }).join("");
+        }
+        if (!prod) return;
+
+        // Populate Tab 1 & Tab 3 fields
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        setVal("st-title", prod.title || "");
+        setVal("st-nrtag", prod.nrTag || "");
+        setVal("st-modality", prod.modality || "Online (EAD)");
+        setVal("st-hours", prod.hours || 8);
+        setVal("st-validity", prod.validityMonths || 24);
+        setVal("st-price", prod.price != null ? prod.price : 0);
+        setVal("st-featured", prod.featured === false ? "false" : "true");
+        setVal("st-paylink", prod.paymentLink || "");
+        setVal("st-desc", prod.description || "");
+        setVal("st-min-grade", prod.minGrade || 70);
+        setVal("st-min-attendance", prod.minAttendance || 96);
+
+        studioDraftCoverImage = prod.coverImage || null;
+        studioDraftColor = prod.color || "linear-gradient(135deg,#073B6E,#0B68B8)";
+        refreshStudioCoverPreview();
+        updateStudioHeaderAndReadiness(prod);
+        renderStudioModulesList(prod);
+        renderStudioExamAndPublish(prod);
+      }
+
+      function switchStudioTab(tabId) {
+        studioActiveTab = tabId;
+        const prod = getStudioCourse();
+        if (prod) {
+          syncStudioFormToProduct(prod);
+          updateStudioHeaderAndReadiness(prod);
+          renderStudioExamAndPublish(prod);
+        }
+        document.querySelectorAll(".st-tab-pane").forEach(p => p.classList.toggle("hidden", p.id !== tabId));
+        document.querySelectorAll(".st-tab-btn").forEach(b => {
+          const active = b.dataset.sttab === tabId;
+          b.classList.toggle("btn-primary", active);
+          b.classList.toggle("btn-outline", !active);
+        });
+      }
+
+      function saveStudioCourse(silent) {
+        const prod = getStudioCourse();
+        if (!prod) return;
+        syncStudioFormToProduct(prod);
+        saveDB();
+        renderCourseStudioPage();
+        if (!silent) showToast(`Curso "${prod.title}" salvo e sincronizado com a nuvem!`, "success");
+      }
+
+      (function wireCourseStudio() {
+        document.querySelectorAll(".st-tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => switchStudioTab(btn.dataset.sttab));
+        });
+
+        const sel = document.getElementById("st-course-select");
+        if (sel) sel.addEventListener("change", () => {
+          studioCurrentCourseId = sel.value;
+          renderCourseStudioPage();
+        });
+
+        ["st-title", "st-nrtag", "st-modality", "st-hours", "st-price"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("input", () => {
+            refreshStudioCoverPreview();
+            const prod = getStudioCourse();
+            if (prod) { syncStudioFormToProduct(prod); updateStudioHeaderAndReadiness(prod); }
+          });
+        });
+
+        document.querySelectorAll(".st-color-dot").forEach(dot => {
+          dot.addEventListener("click", () => {
+            studioDraftColor = dot.dataset.color;
+            studioDraftCoverImage = null;
+            refreshStudioCoverPreview();
+          });
+        });
+
+        const coverFile = document.getElementById("st-cover-file");
+        if (coverFile) coverFile.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxW = 640;
+              const scale = Math.min(1, maxW / img.width);
+              const w = Math.round(img.width * scale);
+              const h = Math.round(img.height * scale);
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              studioDraftCoverImage = canvas.toDataURL("image/jpeg", 0.72);
+              refreshStudioCoverPreview();
+              showToast("Capa otimizada e carregada! Clique em Salvar Curso.", "success");
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        const btnClearCover = document.getElementById("btn-st-cover-clear");
+        if (btnClearCover) btnClearCover.addEventListener("click", () => {
+          studioDraftCoverImage = null;
+          refreshStudioCoverPreview();
+        });
+
+        const btnNew = document.getElementById("btn-st-new-course");
+        if (btnNew) btnNew.addEventListener("click", () => {
+          ensureEadArrays();
+          const newId = "prod_" + Date.now();
+          const newCourse = {
+            id: newId,
+            title: "Novo Curso SST (Rascunho)",
+            nrTag: "NR 01",
+            hours: 8,
+            validityMonths: 24,
+            price: 149.90,
+            modality: "Online (EAD)",
+            featured: true,
+            active: false,
+            minGrade: 70,
+            minAttendance: 96,
+            color: "linear-gradient(135deg,#073B6E,#0B68B8)",
+            description: "Curso de capacitação em Segurança e Saúde no Trabalho com certificado digital NR-01.",
+            modules: [
+              { title: "Módulo 01 — Introdução e Base Legal", duration: "2h", desc: "Normas aplicáveis, responsabilidades e conceitos iniciais.", videoUrl: "", materials: [] }
+            ]
+          };
+          db.eadProducts.unshift(newCourse);
+          studioCurrentCourseId = newId;
+          saveDB();
+          renderCourseStudioPage();
+          switchStudioTab("st-tab-info");
+          showToast("Novo curso criado em modo RASCUNHO (oculto para alunos)!", "success");
+        });
+
+        const btnSaveTop = document.getElementById("btn-st-save-top");
+        if (btnSaveTop) btnSaveTop.addEventListener("click", () => saveStudioCourse(false));
+
+        const btnNextLessons = document.getElementById("btn-st-next-lessons");
+        if (btnNextLessons) btnNextLessons.addEventListener("click", () => { saveStudioCourse(true); switchStudioTab("st-tab-lessons"); });
+
+        const btnNextExam = document.getElementById("btn-st-next-exam");
+        if (btnNextExam) btnNextExam.addEventListener("click", () => { saveStudioCourse(true); switchStudioTab("st-tab-exam"); });
+
+        const btnNextPublish = document.getElementById("btn-st-next-publish");
+        if (btnNextPublish) btnNextPublish.addEventListener("click", () => { saveStudioCourse(true); switchStudioTab("st-tab-publish"); });
+
+        const btnAddMod = document.getElementById("btn-st-add-module");
+        if (btnAddMod) btnAddMod.addEventListener("click", () => {
+          const prod = getStudioCourse();
+          if (!prod) return;
+          const n = (prod.modules || []).length + 1;
+          prod.modules.push({
+            title: `Módulo ${String(n).padStart(2, "0")} — Nova Aula`,
+            duration: "2h",
+            desc: "",
+            videoUrl: "",
+            materials: []
+          });
+          updateStudioHeaderAndReadiness(prod);
+          renderStudioModulesList(prod);
+        });
+
+        const btnLoadSyl = document.getElementById("btn-st-load-syllabus");
+        if (btnLoadSyl) btnLoadSyl.addEventListener("click", () => {
+          const prod = getStudioCourse();
+          if (!prod) return;
+          syncStudioFormToProduct(prod);
+          const nrKey = Object.keys(OFFICIAL_NR_SYLLABI).find(k => String(prod.nrTag || "").toUpperCase().includes(k));
+          if (prod.modules.length && !confirm("Deseja substituir ou adicionar o cronograma padrão a este curso? Clique OK para carregar o cronograma padrão.")) return;
+          if (nrKey) {
+            prod.modules = JSON.parse(JSON.stringify(OFFICIAL_NR_SYLLABI[nrKey]));
+            showToast(`Cronograma oficial da ${nrKey} carregado (${prod.modules.length} módulos)!`, "success");
+          } else {
+            prod.modules = [
+              { title: `Módulo 01 — Introdução e Requisitos Legais (${prod.nrTag || "NR"})`, duration: "2h", desc: "Objetivo da norma, campo de aplicação e responsabilidades.", videoUrl: "", materials: [] },
+              { title: `Módulo 02 — Análise de Riscos e Medidas de Controle`, duration: "2h", desc: "Identificação de perigos, EPIs/EPCs e procedimentos seguros.", videoUrl: "", materials: [] },
+              { title: `Módulo 03 — Práticas Operacionais e Prevenção de Acidentes`, duration: "2h", desc: "Rotinas de campo, checklists e estudos de caso.", videoUrl: "", materials: [] },
+              { title: `Módulo 04 — Emergências, Resgate e Avaliação Final`, duration: "2h", desc: "Condutas em emergências e preparação para a prova final.", videoUrl: "", materials: [] }
+            ];
+            showToast("Estrutura base de 4 módulos carregada! Personalize os títulos e cole os links dos vídeos.", "success");
+          }
+          updateStudioHeaderAndReadiness(prod);
+          renderStudioModulesList(prod);
+        });
+
+        const btnOpenBank = document.getElementById("btn-st-open-exam-bank");
+        if (btnOpenBank) btnOpenBank.addEventListener("click", () => {
+          saveStudioCourse(true);
+          navigateTo("provas");
+          const bankTab = document.querySelector('[data-examtab="et-bank"]');
+          if (bankTab) bankTab.click();
+        });
+
+        const btnTogglePub = document.getElementById("btn-st-toggle-publish");
+        if (btnTogglePub) btnTogglePub.addEventListener("click", () => {
+          const prod = getStudioCourse();
+          if (!prod) return;
+          syncStudioFormToProduct(prod);
+          const goingLive = prod.active === false;
+          if (goingLive) {
+            const r = computeStudioReadiness(prod);
+            if (r.totalMods === 0) {
+              showToast("Adicione pelo menos 1 módulo antes de publicar o curso.", "warning");
+              return;
+            }
+            if (r.withVideo < r.totalMods) {
+              if (!confirm(`Atenção: apenas ${r.withVideo} de ${r.totalMods} módulos têm vídeo vinculado. Deseja publicar o curso mesmo assim?`)) return;
+            }
+            prod.active = true;
+            saveDB();
+            renderCourseStudioPage();
+            showToast(`🚀 Curso "${prod.title}" PUBLICADO! Já está disponível na Vitrine & Portal do Aluno.`, "success");
+          } else {
+            prod.active = false;
+            saveDB();
+            renderCourseStudioPage();
+            showToast(`📝 Curso "${prod.title}" movido para RASCUNHO (oculto na Vitrine).`, "info");
+          }
+        });
+
+        const btnDelCourse = document.getElementById("btn-st-delete-course");
+        if (btnDelCourse) btnDelCourse.addEventListener("click", () => {
+          const prod = getStudioCourse();
+          if (!prod) return;
+          if (!confirm(`Tem certeza que deseja excluir o curso "${prod.title}"?\n(Matrículas já realizadas e registros financeiros NÃO serão apagados.)`)) return;
+          db.eadProducts = db.eadProducts.filter(p => p.id !== prod.id);
+          studioCurrentCourseId = db.eadProducts.length ? db.eadProducts[0].id : null;
+          saveDB();
+          renderCourseStudioPage();
+          showToast("Curso removido do catálogo.", "info");
+        });
+
+        const btnPrev1 = document.getElementById("btn-st-preview");
+        const btnPrev2 = document.getElementById("btn-st-preview-2");
+        const btnPrevClose = document.getElementById("btn-st-prev-close");
+        if (btnPrev1) btnPrev1.addEventListener("click", openStudioStudentPreview);
+        if (btnPrev2) btnPrev2.addEventListener("click", openStudioStudentPreview);
+        if (btnPrevClose) btnPrevClose.addEventListener("click", () => {
+          const m = document.getElementById("modal-studio-preview");
+          if (m) m.classList.add("hidden");
+          const p = document.getElementById("st-prev-player");
+          if (p) p.innerHTML = "";
+        });
       })();
 
       window.navigateTo = navigateTo;
