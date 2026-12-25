@@ -2560,11 +2560,11 @@
         <!-- PILAR COMERCIAL: VENDAS & LOJA EAD -->
         <div class="nav-pillar" data-pillar="comercial-ead">
           <button type="button" class="nav-pillar-header">
-            <span>🛒</span> <span>Comercial EAD</span> <span class="nav-pillar-chevron">▸</span>
+            <span>💰</span> <span>Financeiro &amp; Comercial</span> <span class="nav-pillar-chevron">▸</span>
           </button>
           <div class="nav-pillar-children">
-            <button class="nav-btn nav-subbtn" data-page="comercial-ead" data-perm="acessos.gerenciar" data-label="Vendas Loja EAD Produtos Preços Cupons Pedidos Faturamento">
-              <span>💰</span> Painel de Vendas &amp; Produtos
+            <button class="nav-btn nav-subbtn" data-page="comercial-ead" data-perm="acessos.gerenciar" data-label="Financeiro Comercial Cobranças Recibos Vendas Loja EAD Produtos Preços Cupons Pedidos Faturamento">
+              <span>🧾</span> Painel Financeiro &amp; Vendas
             </button>
             <a href="./ead.html" target="_blank" rel="noopener" class="nav-subbtn" style="text-decoration:none;" data-perm="dashboard.ver">
               <span>🌐</span> Abrir Vitrine Pública (EAD) ↗
@@ -4140,12 +4140,14 @@
         <section id="page-comercial-ead" class="page-section hidden">
           <div class="card" style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
             <div>
-              <h2 style="margin:0;font-size:1.25rem;color:#073B6E;">🛒 Comercial EAD — Loja de Treinamentos Digitech</h2>
-              <p style="margin:3px 0 0;font-size:0.84rem;color:#64748b;">Gerencie preços, módulos com links de vídeo (YouTube/Vimeo), cupons de desconto e liberação de matrículas dos pedidos feitos na vitrine pública.</p>
+              <h2 style="margin:0;font-size:1.25rem;color:#073B6E;">💰 Financeiro &amp; Comercial — Cobranças, Recibos &amp; Loja EAD</h2>
+              <p style="margin:3px 0 0;font-size:0.84rem;color:#64748b;">Central completa de Contas a Receber: matrículas da Ficha do Trabalhador, turmas em lote, pedidos da vitrine EAD, recibos padronizados em PDF e envio por E-mail/WhatsApp.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="./ead.html" target="_blank" rel="noopener" class="btn btn-secondary">🌐 Abrir Vitrine Pública (ead.html) ↗</a>
-              <button type="button" id="btn-ead-new-prod" class="btn btn-primary">+ Novo Produto / Curso</button>
+              <button type="button" id="btn-fin-new-order" class="btn btn-primary">➕ Novo Lançamento / Cobrança</button>
+              <button type="button" id="btn-fin-export-csv" class="btn btn-secondary">📊 Exportar CSV</button>
+              <a href="./ead.html" target="_blank" rel="noopener" class="btn btn-secondary">🌐 Vitrine EAD ↗</a>
+              <button type="button" id="btn-ead-new-prod" class="btn btn-secondary">+ Novo Produto</button>
             </div>
           </div>
 
@@ -4153,23 +4155,46 @@
 
           <div class="card">
             <div class="tabs-bar" style="margin-bottom:14px;">
-              <button type="button" class="tab-btn active" data-eadtab="et-orders">📦 Pedidos &amp; Vendas (<span id="cnt-ead-orders">0</span>)</button>
+              <button type="button" class="tab-btn active" data-eadtab="et-orders">🧾 Contas a Receber &amp; Pedidos (<span id="cnt-ead-orders">0</span>)</button>
               <button type="button" class="tab-btn" data-eadtab="et-products">📚 Produtos, Preços &amp; Vídeos (<span id="cnt-ead-products">0</span>)</button>
               <button type="button" class="tab-btn" data-eadtab="et-coupons">🏷️ Cupons de Desconto (<span id="cnt-ead-coupons">0</span>)</button>
             </div>
 
             <div id="et-orders" class="eadtab-content">
+              <div class="toolbar" style="margin-bottom:12px;">
+                <input type="text" id="fin-filter-search" class="form-control search-input" placeholder="Buscar por nº pedido, cliente, empresa, CPF, e-mail ou curso..." />
+                <select id="fin-filter-origin" class="form-control">
+                  <option value="">Todas as origens</option>
+                  <option value="LOJA_EAD">🌐 Loja EAD</option>
+                  <option value="MATRICULA_ERP">🎓 Matrícula ERP</option>
+                  <option value="MANUAL">🧾 Lançamento Manual</option>
+                </select>
+                <select id="fin-filter-status" class="form-control">
+                  <option value="">Todos os status</option>
+                  <option value="PENDENTE">⏳ Aguardando / Pendente</option>
+                  <option value="PAGO">✅ Pago &amp; Liberado</option>
+                  <option value="CANCELADO">❌ Cancelado</option>
+                </select>
+                <select id="fin-filter-method" class="form-control">
+                  <option value="">Todas as formas</option>
+                  <option value="PIX">PIX</option>
+                  <option value="Boleto">Boleto</option>
+                  <option value="Cartão">Cartão</option>
+                  <option value="Faturado / NF">Faturado / NF</option>
+                  <option value="Transferência">Transferência</option>
+                </select>
+              </div>
               <div class="table-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th>Pedido / Data</th>
-                      <th>Comprador / Empresa</th>
-                      <th>Itens (Qtd)</th>
+                      <th>Nº / Origem / Data</th>
+                      <th>Cliente / Empresa</th>
+                      <th>Cursos / Turma</th>
                       <th>Pagamento</th>
-                      <th>Total</th>
+                      <th>Valor (R$)</th>
                       <th>Status</th>
-                      <th>Ações</th>
+                      <th>Ações (Recibo / Envio)</th>
                     </tr>
                   </thead>
                   <tbody id="ead-orders-tbody"></tbody>
@@ -5613,6 +5638,81 @@
       </div>
     </div>
   </div>
+  <!-- MODAL: LANÇAMENTO / EDIÇÃO FINANCEIRA (v25) -->
+  <div id="modal-fin-order" class="modal-backdrop hidden" style="z-index:1550;">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-header">
+        <h3 id="modal-fin-order-title" style="margin:0;">🧾 Novo Lançamento Financeiro</h3>
+        <button type="button" class="btn-icon" onclick="document.getElementById('modal-fin-order').classList.add('hidden')">✕</button>
+      </div>
+      <form id="form-fin-order">
+        <div class="modal-body">
+          <input type="hidden" id="fin-id" />
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fin-buyer-name">Cliente / Trabalhador *</label>
+              <input type="text" id="fin-buyer-name" class="form-control" required placeholder="Nome do aluno ou responsável" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fin-buyer-doc">CPF / CNPJ</label>
+              <input type="text" id="fin-buyer-doc" class="form-control" placeholder="000.000.000-00 ou CNPJ" />
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="fin-company">Empresa / Unidade</label>
+              <input type="text" id="fin-company" list="emp-company-datalist" class="form-control" placeholder="Nome da empresa" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fin-buyer-email">E-mail p/ Recibo / Cobrança</label>
+              <input type="email" id="fin-buyer-email" class="form-control" placeholder="financeiro@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fin-phone">Telefone / WhatsApp</label>
+              <input type="text" id="fin-phone" class="form-control" placeholder="(92) 99999-0000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fin-desc">Descrição do Curso / Serviço / Turma *</label>
+            <input type="text" id="fin-desc" class="form-control" required placeholder="Ex: 1x NR 20 — Segurança com Líquidos e Inflamáveis (Turma MUC-NR20-202607-AM)" />
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="fin-total">Valor Total (R$) *</label>
+              <input type="number" id="fin-total" class="form-control" min="0" step="0.01" required placeholder="119.00" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fin-method">Forma de Pagamento</label>
+              <select id="fin-method" class="form-control">
+                <option value="PIX">PIX</option>
+                <option value="Faturado / NF">Faturado / NF</option>
+                <option value="Boleto">Boleto</option>
+                <option value="Cartão">Cartão</option>
+                <option value="Transferência">Transferência</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fin-status">Status Financeiro</label>
+              <select id="fin-status" class="form-control">
+                <option value="PENDENTE">⏳ Aguardando / Pendente</option>
+                <option value="PAGO">✅ Pago &amp; Liberado</option>
+                <option value="CANCELADO">❌ Cancelado</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fin-notes">Observações / Nº NF / Comprovante</label>
+            <input type="text" id="fin-notes" class="form-control" placeholder="Ex: NFSe 2026/00412 — Vencimento 30 dias" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-fin-order').classList.add('hidden')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">💾 Salvar Lançamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
 <script>
     (function () {
       "use strict";
@@ -6894,7 +6994,7 @@
           lixeira: "Lixeira do Sistema (Retenção de 30 Dias)",
           logs: "Logs de Auditoria do Sistema",
           nuvem: "Banco de Dados em Nuvem (Google Sheets)",
-          "comercial-ead": "Comercial EAD — Vendas, Produtos & Cupons",
+          "comercial-ead": "Financeiro & Comercial — Cobranças, Recibos & Loja EAD",
           modulos: "Central de Módulos — Plataforma Digitech SST"
         };
         document.getElementById("page-title").textContent = titles[page] || "Sistema";
@@ -11055,7 +11155,8 @@
         });
         const gedDocs = Array.isArray(db.gedDocs) ? db.gedDocs : [];
         const pendingSig = gedDocs.filter(d => !(typeof isGedDocSigned === "function" ? isGedDocSigned(d) : (d.signedAt || d.status === "ASSINADO"))).length;
-        const totalAlerts = vencidos + aVencer + pendingSig;
+        const pendingFin = (Array.isArray(db.eadOrders) ? db.eadOrders : []).filter(o => o.status !== "PAGO" && o.status !== "CANCELADO").length;
+        const totalAlerts = vencidos + aVencer + pendingSig + pendingFin;
         badge.textContent = totalAlerts > 99 ? "99+" : String(totalAlerts);
         badge.classList.toggle("hidden", totalAlerts === 0);
 
@@ -11063,6 +11164,7 @@
         if (vencidos > 0) rows.push(`<button type="button" class="topbar-dd-item" onclick="closeAllTopbarDropdowns();navigateTo('dashboard')">🔴 <span><strong>${vencidos}</strong> treinamento(s) vencido(s)</span></button>`);
         if (aVencer > 0) rows.push(`<button type="button" class="topbar-dd-item" onclick="closeAllTopbarDropdowns();navigateTo('dashboard')">🟡 <span><strong>${aVencer}</strong> treinamento(s) a vencer (≤ 60d)</span></button>`);
         if (pendingSig > 0) rows.push(`<button type="button" class="topbar-dd-item" onclick="closeAllTopbarDropdowns();navigateTo('assinatura');const s=document.querySelector('[data-sigtab=sigtab-queue]');if(s)s.click();">✍️ <span><strong>${pendingSig}</strong> doc(s) pendentes de assinatura</span></button>`);
+        if (pendingFin > 0) rows.push(`<button type="button" class="topbar-dd-item" onclick="closeAllTopbarDropdowns();navigateTo('comercial-ead')">💰 <span><strong>${pendingFin}</strong> pendência(s) no Financeiro</span></button>`);
         if (!rows.length) rows.push('<div style="padding:12px;font-size:0.82rem;color:#16a34a;">✅ Tudo em dia! Nenhum alerta pendente no momento.</div>');
         list.innerHTML = rows.join("");
       }
@@ -12286,11 +12388,27 @@
               });
               added++;
             });
+            if (added > 0 && typeof registerFinancialPendingFromEnrollment === "function") {
+              registerFinancialPendingFromEnrollment({
+                origin: "MATRICULA_ERP",
+                buyerName: (cl.company || "Turma " + cl.code) + ` (${added} aluno${added > 1 ? "s" : ""})`,
+                buyerDoc: "",
+                buyerEmail: "",
+                phone: "",
+                company: cl.company || "Turma Aberta",
+                course: cl.course || "Treinamento SST",
+                className: cl.code || "",
+                qty: added,
+                notes: `Matrícula em lote de ${added} colaborador(es) na Turma ${cl.code}`
+              });
+            }
             saveDB();
-            if (typeof logAction === "function") logAction("CRIAR", "Turmas", `Matriculou ${added} funcionário(s) na turma ${cl.code} (${statusType}).`);
+            if (typeof logAction === "function") logAction("CRIAR", "Turmas", `Matriculou ${added} funcionário(s) na turma ${cl.code} (${statusType}) e gerou pendência no Financeiro.`);
             document.getElementById("modal-enroll-employees").classList.add("hidden");
             renderBaseCatalogsPage();
-            showToast(`${added} funcionário(s) matriculado(s) na turma ${cl.code}! (Nenhum arquivo gerado no GED automaticamente)`, "success");
+            if (typeof renderComercialEadPage === "function") renderComercialEadPage();
+            if (typeof updateTopbarBell === "function") updateTopbarBell();
+            showToast(`${added} funcionário(s) matriculado(s) na turma ${cl.code} e pendência criada no Financeiro!`, "success");
           });
         }
       })();
@@ -12487,6 +12605,165 @@
         return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
       }
 
+      function estimateCourseUnitPrice(courseName) {
+        ensureEadArrays();
+        const nm = String(courseName || "").toLowerCase();
+        const match = (db.eadProducts || []).find(p =>
+          (p.title && nm.includes(String(p.title).toLowerCase().slice(0, 12))) ||
+          (p.nrTag && nm.includes(String(p.nrTag).toLowerCase().replace("-", " ")))
+        );
+        if (match && Number(match.price) > 0) return Number(match.price);
+        if (/nr[-\s]?20/i.test(nm)) return 119;
+        if (/nr[-\s]?35/i.test(nm)) return 149;
+        if (/nr[-\s]?0?5|cipa/i.test(nm)) return 199;
+        if (/nr[-\s]?10/i.test(nm)) return 189;
+        if (/nr[-\s]?33/i.test(nm)) return 169;
+        return 119;
+      }
+
+      function registerFinancialPendingFromEnrollment(opts) {
+        ensureEadArrays();
+        const qty = Math.max(1, Number(opts.qty || 1));
+        const unitPrice = Number(opts.unitPrice != null ? opts.unitPrice : estimateCourseUnitPrice(opts.course));
+        const total = Math.round(unitPrice * qty * 100) / 100;
+        const ord = {
+          id: uid("fin"),
+          origin: opts.origin || "MATRICULA_ERP",
+          buyerName: opts.buyerName || "Colaborador",
+          buyerDoc: opts.buyerDoc || "",
+          buyerEmail: opts.buyerEmail || "",
+          phone: opts.phone || "",
+          company: opts.company || "",
+          paymentMethod: opts.paymentMethod || "Faturado / NF",
+          status: "PENDENTE",
+          total,
+          items: [{ title: opts.course || "Treinamento SST", className: opts.className || "", qty, price: unitPrice }],
+          notes: opts.notes || (opts.className ? ("Matrícula vinculada à Turma " + opts.className) : "Matrícula registrada no ERP"),
+          createdAt: new Date().toISOString()
+        };
+        db.eadOrders.unshift(ord);
+        return ord;
+      }
+
+      function buildFinancialReceiptHTML(ord) {
+        const code = String(ord.id || "000000").slice(-6).toUpperCase();
+        const isPaid = ord.status === "PAGO";
+        const isCanc = ord.status === "CANCELADO";
+        const docTitle = isPaid ? "RECIBO DE PAGAMENTO" : (isCanc ? "DEMONSTRATIVO (CANCELADO)" : "DEMONSTRATIVO DE COBRANÇA");
+        const statusColor = isPaid ? "#15803d" : (isCanc ? "#dc2626" : "#b45309");
+        const statusBg = isPaid ? "#dcfce7" : (isCanc ? "#fee2e2" : "#fef3c7");
+        const statusText = isPaid ? "PAGO & QUITADO" : (isCanc ? "CANCELADO" : "AGUARDANDO PAGAMENTO");
+        const itemsRows = (ord.items || []).map((it, idx) => {
+          const qty = Number(it.qty || 1);
+          const sub = it.price != null ? (Number(it.price) * qty) : Number(ord.total || 0);
+          return `<tr>
+            <td style="padding:8px;border:1px solid #cbd5e1;text-align:center;">${idx + 1}</td>
+            <td style="padding:8px;border:1px solid #cbd5e1;"><strong>${escapeHTML(it.title || "Serviço / Treinamento SST")}</strong>${it.className ? `<div style="font-size:11px;color:#475569;">Turma: ${escapeHTML(it.className)}</div>` : ""}</td>
+            <td style="padding:8px;border:1px solid #cbd5e1;text-align:center;">${qty}</td>
+            <td style="padding:8px;border:1px solid #cbd5e1;text-align:right;"><strong>${fmtBRL(sub)}</strong></td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="4" style="padding:8px;border:1px solid #cbd5e1;">Treinamentos &amp; Serviços de SST</td></tr>`;
+
+        const dtRef = formatDateBR(ord.paidAt || ord.createdAt || new Date().toISOString());
+        const logoSrc = typeof HORIZ_LOGO_DATA !== "undefined" ? HORIZ_LOGO_DATA : "";
+        return `
+          <div style="font-family:Inter,Segoe UI,Arial,sans-serif;max-width:780px;margin:0 auto;padding:28px 32px;background:#fff;border:2px solid #073B6E;border-radius:12px;color:#0f172a;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0b68b8;padding-bottom:14px;margin-bottom:18px;gap:16px;">
+              <div>
+                ${logoSrc ? `<img src="${logoSrc}" style="height:46px;width:auto;display:block;margin-bottom:6px;" />` : `<div style="font-size:18px;font-weight:800;color:#073B6E;">DIGITECH OCUPACIONAL LTDA.</div>`}
+                <div style="font-size:11.5px;color:#475569;line-height:1.45;">
+                  <strong>DIGITECH OCUPACIONAL LTDA.</strong> • CNPJ: 46.697.718/0001-80<br>
+                  Saúde, Segurança do Trabalho &amp; Treinamentos NRs • Manaus/AM<br>
+                  E-mail: contato@digitechocupacional.com
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:17px;font-weight:800;color:#073B6E;letter-spacing:0.02em;">${docTitle}</div>
+                <div style="font-size:13px;font-weight:700;color:#0b68b8;margin-top:2px;">Nº #${escapeHTML(code)}</div>
+                <div style="display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:${statusBg};color:${statusColor};font-size:11px;font-weight:800;">${statusText}</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:12.5px;">
+              <div><strong>Cliente / Pagador:</strong><br>${escapeHTML(ord.buyerName || "—")}</div>
+              <div><strong>Empresa / Unidade:</strong><br>${escapeHTML(ord.company || "Pessoa Física / Venda Direta")}</div>
+              <div><strong>CPF / CNPJ:</strong> ${escapeHTML(ord.buyerDoc || "—")}</div>
+              <div><strong>E-mail / Telefone:</strong> ${escapeHTML([ord.buyerEmail, ord.phone].filter(Boolean).join(" • ") || "—")}</div>
+              <div><strong>Forma de Pagamento:</strong> ${escapeHTML(ord.paymentMethod || "PIX")}</div>
+              <div><strong>Data de Referência:</strong> ${escapeHTML(dtRef)}</div>
+            </div>
+
+            <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:16px;">
+              <thead>
+                <tr style="background:#073B6E;color:#fff;">
+                  <th style="padding:8px;border:1px solid #073B6E;width:44px;">#</th>
+                  <th style="padding:8px;border:1px solid #073B6E;text-align:left;">Descrição do Treinamento / Serviço</th>
+                  <th style="padding:8px;border:1px solid #073B6E;width:64px;">Qtd</th>
+                  <th style="padding:8px;border:1px solid #073B6E;width:120px;text-align:right;">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>${itemsRows}</tbody>
+              <tfoot>
+                <tr style="background:#eff6ff;">
+                  <td colspan="3" style="padding:10px 8px;border:1px solid #cbd5e1;text-align:right;font-weight:800;color:#073B6E;">VALOR TOTAL:</td>
+                  <td style="padding:10px 8px;border:1px solid #cbd5e1;text-align:right;font-size:15px;font-weight:800;color:#073B6E;">${fmtBRL(ord.total)}</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            ${ord.notes ? `<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 12px;font-size:12px;color:#78350f;margin-bottom:16px;"><strong>Observações:</strong> ${escapeHTML(ord.notes)}</div>` : ""}
+
+            <p style="font-size:12px;color:#334155;line-height:1.55;margin:0 0 22px;">
+              ${isPaid
+                ? `Declaramos para os devidos fins que recebemos a importância de <strong>${fmtBRL(ord.total)}</strong> referente aos serviços/treinamentos de SST acima discriminados, dando plena e geral quitação.`
+                : `Demonstrativo financeiro emitido pela Digitech Ocupacional Ltda. no valor de <strong>${fmtBRL(ord.total)}</strong>. Após a confirmação do pagamento, o recibo de quitação e a liberação de certificados/acesso EAD são disponibilizados automaticamente.`}
+            </p>
+
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px dashed #cbd5e1;padding-top:16px;font-size:11.5px;color:#475569;">
+              <div>
+                Manaus/AM, ${escapeHTML(dtRef)}<br>
+                <span style="font-size:10.5px;color:#64748b;">Documento emitido eletronicamente pela Plataforma Digitech SST</span>
+              </div>
+              <div style="text-align:center;min-width:220px;">
+                <div style="border-top:1px solid #0f172a;padding-top:5px;font-weight:700;color:#073B6E;">DIGITECH OCUPACIONAL LTDA.</div>
+                <div style="font-size:10.5px;">Departamento Financeiro &amp; Comercial</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function buildFinancialMessageText(ord) {
+        const code = String(ord.id || "000000").slice(-6).toUpperCase();
+        const isPaid = ord.status === "PAGO";
+        const itemsTxt = (ord.items || []).map(i => `• ${i.qty || 1}x ${i.title}${i.className ? " (Turma " + i.className + ")" : ""}`).join("\n");
+        const eadUrl = window.location.href.replace(/index\.html.*$/i, "").replace(/\/?$/, "/") + "ead.html";
+        if (isPaid) {
+          return `Olá, ${ord.buyerName}!\n\nSegue a confirmação e o Recibo #${code} da Digitech Ocupacional Ltda.:\n\n${itemsTxt}\n\n💰 Valor Pago: ${fmtBRL(ord.total)}\n💳 Forma: ${ord.paymentMethod || "PIX"}\n✅ Status: Pago & Liberado\n\n🌐 Portal do Aluno EAD: ${eadUrl}\n\nAgradecemos a parceria!\nDigitech Ocupacional Ltda • CNPJ 46.697.718/0001-80`;
+        }
+        return `Olá, ${ord.buyerName}!\n\nIdentificamos uma pendência/cobrança em aberto (#${code}) na Digitech Ocupacional Ltda.:\n\n${itemsTxt}\n\n💰 Valor: ${fmtBRL(ord.total)}\n💳 Forma prevista: ${ord.paymentMethod || "PIX / Faturado"}\n⏳ Status: Aguardando confirmação financeira\n\nPor favor, responda com o comprovante ou confirme com nosso setor financeiro para liberação imediata.\n\nDigitech Ocupacional Ltda • CNPJ 46.697.718/0001-80`;
+      }
+
+      function getFilteredFinancialOrders() {
+        ensureEadArrays();
+        const q = ((document.getElementById("fin-filter-search") || {}).value || "").trim().toLowerCase();
+        const orig = (document.getElementById("fin-filter-origin") || {}).value || "";
+        const st = (document.getElementById("fin-filter-status") || {}).value || "";
+        const meth = (document.getElementById("fin-filter-method") || {}).value || "";
+        return (db.eadOrders || []).filter(o => {
+          const oOrigin = o.origin || "LOJA_EAD";
+          const oStatus = o.status === "PAGO" ? "PAGO" : (o.status === "CANCELADO" ? "CANCELADO" : "PENDENTE");
+          if (orig && oOrigin !== orig) return false;
+          if (st && oStatus !== st) return false;
+          if (meth && !String(o.paymentMethod || "").toLowerCase().includes(meth.toLowerCase())) return false;
+          if (q) {
+            const itemsStr = (o.items || []).map(i => (i.title || "") + " " + (i.className || "")).join(" ");
+            const hay = [o.id, o.buyerName, o.buyerEmail, o.buyerDoc, o.company, o.paymentMethod, o.notes, itemsStr].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
       function renderComercialEadPage() {
         ensureEadArrays();
         const orders = db.eadOrders;
@@ -12498,34 +12775,57 @@
         document.getElementById("cnt-ead-coupons").textContent = String(coupons.length);
 
         const paidOrders = orders.filter(o => o.status === "PAGO");
+        const pendOrders = orders.filter(o => o.status !== "PAGO" && o.status !== "CANCELADO");
         const grossRev = paidOrders.reduce((s, o) => s + Number(o.total || 0), 0);
-        const pendingOrders = orders.filter(o => o.status !== "PAGO").length;
+        const pendRev = pendOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+        const erpCount = orders.filter(o => o.origin === "MATRICULA_ERP").length;
+        const eadCount = orders.filter(o => !o.origin || o.origin === "LOJA_EAD").length;
 
         document.getElementById("ead-comm-kpis").innerHTML = `
-          <div class="kpi-card kpi-success"><div class="kpi-label">Receita Confirmada</div><div class="kpi-value">${fmtBRL(grossRev)}</div><div class="kpi-sub">${paidOrders.length} venda(s) paga(s)</div></div>
-          <div class="kpi-card kpi-warning"><div class="kpi-label">Pedidos Aguardando</div><div class="kpi-value">${pendingOrders}</div><div class="kpi-sub">Prontos p/ confirmar</div></div>
-          <div class="kpi-card kpi-info"><div class="kpi-label">Produtos na Vitrine</div><div class="kpi-value">${prods.length || "6 (Padrão)"}</div><div class="kpi-sub">Cursos comercializáveis</div></div>
-          <div class="kpi-card"><div class="kpi-label">Cupons Ativos</div><div class="kpi-value">${coupons.filter(c => c.active !== false).length}</div><div class="kpi-sub">Campanhas comerciais</div></div>
+          <div class="kpi-card kpi-success"><div class="kpi-label">Receita Confirmada (Pago)</div><div class="kpi-value">${fmtBRL(grossRev)}</div><div class="kpi-sub">${paidOrders.length} recebimento(s) quitado(s)</div></div>
+          <div class="kpi-card kpi-warning"><div class="kpi-label">Pendências / A Receber</div><div class="kpi-value">${fmtBRL(pendRev)}</div><div class="kpi-sub">${pendOrders.length} pendência(s) p/ conferir</div></div>
+          <div class="kpi-card kpi-info"><div class="kpi-label">Total Movimentado</div><div class="kpi-value">${fmtBRL(grossRev + pendRev)}</div><div class="kpi-sub">${eadCount} Loja EAD • ${erpCount} Matrículas ERP</div></div>
+          <div class="kpi-card"><div class="kpi-label">Produtos &amp; Cupons</div><div class="kpi-value">${prods.length || 6} / ${coupons.filter(c => c.active !== false).length}</div><div class="kpi-sub">Cursos ativos / cupons</div></div>
         `;
 
-        // Orders Table
+        // Orders Table (filtered)
+        const filtered = getFilteredFinancialOrders();
         const oBody = document.getElementById("ead-orders-tbody");
-        oBody.innerHTML = orders.length ? orders.map(o => {
+        const originBadge = (o) => {
+          if (o.origin === "MATRICULA_ERP") return '<span class="badge badge-primary" style="font-size:0.68rem;">🎓 Matrícula ERP</span>';
+          if (o.origin === "MANUAL") return '<span class="badge badge-neutral" style="font-size:0.68rem;">🧾 Manual</span>';
+          return '<span class="badge badge-info" style="font-size:0.68rem;">🌐 Loja EAD</span>';
+        };
+        oBody.innerHTML = filtered.length ? filtered.map(o => {
           const isPaid = o.status === "PAGO";
-          const itemsDesc = (o.items || []).map(i => `${i.qty || 1}x ${i.title}`).join(", ");
+          const isCanc = o.status === "CANCELADO";
+          const itemsDesc = (o.items || []).map(i => `${i.qty || 1}x ${i.title}${i.className ? " [" + i.className + "]" : ""}`).join(", ");
+          const stBadge = isPaid
+            ? '<span class="badge badge-success">✅ Pago &amp; Liberado</span>'
+            : (isCanc ? '<span class="badge badge-danger">❌ Cancelado</span>' : '<span class="badge badge-warning">⏳ Aguardando</span>');
           return `<tr>
-            <td><strong>#${escapeHTML(String(o.id).slice(-6).toUpperCase())}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${formatDateTimeBR(o.createdAt)}</div></td>
-            <td><strong>${escapeHTML(o.buyerName)}</strong><div style="font-size:0.73rem;color:var(--text-muted);">${escapeHTML(o.buyerEmail)} • ${escapeHTML(o.company || o.buyerDoc || "")}</div></td>
-            <td style="font-size:0.8rem;">${escapeHTML(itemsDesc)}</td>
+            <td>
+              <strong>#${escapeHTML(String(o.id).slice(-6).toUpperCase())}</strong> ${originBadge(o)}
+              <div style="font-size:0.72rem;color:var(--text-muted);">${formatDateTimeBR(o.createdAt)}</div>
+            </td>
+            <td>
+              <strong>${escapeHTML(o.buyerName)}</strong>
+              <div style="font-size:0.73rem;color:var(--text-muted);">${escapeHTML([o.company, o.buyerEmail || o.buyerDoc].filter(Boolean).join(" • "))}</div>
+            </td>
+            <td style="font-size:0.8rem;">${escapeHTML(itemsDesc)}${o.notes ? `<div style="font-size:0.71rem;color:var(--text-muted);">${escapeHTML(o.notes)}</div>` : ""}</td>
             <td><span class="badge badge-info">${escapeHTML(o.paymentMethod || "PIX")}</span></td>
             <td><strong>${fmtBRL(o.total)}</strong></td>
-            <td><span class="badge ${isPaid ? "badge-success" : "badge-warning"}">${isPaid ? "✅ Pago & Liberado" : "⏳ Aguardando"}</span></td>
-            <td><div class="actions-cell">
-              ${!isPaid ? `<button type="button" class="btn btn-success btn-sm btn-ead-approve-order" data-id="${o.id}">✅ Confirmar &amp; Matricular</button>` : ""}
-              <button type="button" class="btn btn-danger btn-sm btn-ead-del-order" data-id="${o.id}">🗑️</button>
+            <td>${stBadge}</td>
+            <td><div class="actions-cell" style="flex-wrap:wrap;">
+              ${!isPaid && !isCanc ? `<button type="button" class="btn btn-success btn-sm btn-ead-approve-order" data-id="${o.id}" title="Confirmar pagamento e liberar">✅ Confirmar</button>` : ""}
+              <button type="button" class="btn btn-primary btn-sm btn-fin-receipt" data-id="${o.id}" title="Gerar Recibo / Demonstrativo PDF padronizado">🧾 Recibo PDF</button>
+              <button type="button" class="btn btn-secondary btn-sm btn-fin-edit" data-id="${o.id}" title="Editar valor, pagamento ou status">✏️</button>
+              <button type="button" class="btn btn-secondary btn-sm btn-fin-email" data-id="${o.id}" title="Enviar recibo ou cobrança por E-mail">📧</button>
+              <button type="button" class="btn btn-secondary btn-sm btn-fin-wa" data-id="${o.id}" title="Enviar recibo ou cobrança via WhatsApp">💬</button>
+              <button type="button" class="btn btn-danger btn-sm btn-ead-del-order" data-id="${o.id}" title="Excluir lançamento">🗑️</button>
             </div></td>
           </tr>`;
-        }).join("") : '<tr><td colspan="7" class="empty-state">Nenhum pedido recebido na vitrine ainda. Compartilhe o link <strong>ead.html</strong> com seus clientes!</td></tr>';
+        }).join("") : '<tr><td colspan="7" class="empty-state">Nenhum lançamento financeiro encontrado. Vincule um trabalhador a uma turma, receba um pedido na vitrine EAD ou clique em <strong>➕ Novo Lançamento</strong>!</td></tr>';
 
         // Products Table
         const pBody = document.getElementById("ead-products-tbody");
@@ -12714,9 +13014,9 @@
               if (!buyerEmp.email && ord.buyerEmail) buyerEmp.email = ord.buyerEmail;
               if (!buyerEmp.phone && ord.phone) buyerEmp.phone = ord.phone;
             }
-            // Auto-enroll buyer into trainings for each item
+            // Auto-enroll buyer into trainings ONLY for Loja EAD orders (ERP enrollments already exist)
             let enrolled = 0;
-            (ord.items || []).forEach(it => {
+            if (!ord.origin || ord.origin === "LOJA_EAD") (ord.items || []).forEach(it => {
               db.trainings.unshift({
                 id: uid("tr"),
                 name: ord.buyerName,
@@ -12740,6 +13040,7 @@
             saveDB();
             if (typeof logAction === "function") logAction("CRIAR", "Comercial EAD", `Confirmou pedido #${String(ord.id).slice(-6).toUpperCase()} e liberou ${enrolled} matrícula(s).`);
             renderComercialEadPage();
+            if (typeof updateTopbarBell === "function") updateTopbarBell();
             showToast(`Pagamento confirmado e ${enrolled} matrícula(s) liberada(s)!`, "success");
 
             // Send Welcome Access E-mail via Google Apps Script + show credentials modal
@@ -12878,12 +13179,217 @@
               notes: "Matriculado pela Ficha do Trabalhador"
             };
             db.trainings.unshift(newTr);
+            if (typeof registerFinancialPendingFromEnrollment === "function") {
+              registerFinancialPendingFromEnrollment({
+                origin: "MATRICULA_ERP",
+                buyerName: emp.name,
+                buyerDoc: emp.cpf || emp.matricula || "",
+                buyerEmail: emp.email || "",
+                phone: emp.phone || "",
+                company: emp.company || cl.company || "",
+                course: cl.course || "",
+                className: cl.code || "",
+                qty: 1
+              });
+            }
             saveDB();
-            if (typeof logAction === "function") logAction("CRIAR", "Funcionários", `Vinculou ${emp.name} à turma ${cl.code} (${cl.course}).`);
+            if (typeof logAction === "function") logAction("CRIAR", "Funcionários", `Vinculou ${emp.name} à turma ${cl.code} (${cl.course}) e gerou pendência no Financeiro.`);
             renderEmployeeProfileTrainings(emp);
             renderEmployeesTab();
             renderBaseCatalogsPage();
-            showToast(`✅ ${emp.name} vinculado à turma ${cl.code}!`, "success");
+            if (typeof renderComercialEadPage === "function") renderComercialEadPage();
+            if (typeof updateTopbarBell === "function") updateTopbarBell();
+            showToast(`✅ ${emp.name} vinculado à turma ${cl.code} e pendência criada no Financeiro!`, "success");
+          });
+        }
+      })();
+
+
+      // =========================================================
+      // v25: FINANCEIRO & COMERCIAL — FILTROS, RECIBO PDF, E-MAIL, WHATSAPP & CSV
+      // =========================================================
+      function openFinOrderModal(orderId) {
+        ensureEadArrays();
+        if (typeof populateEmployeeDatalists === "function") populateEmployeeDatalists();
+        const o = orderId ? (db.eadOrders || []).find(x => x.id === orderId) : null;
+        document.getElementById("modal-fin-order-title").textContent = o
+          ? ("✏️ Editar Lançamento #" + String(o.id).slice(-6).toUpperCase())
+          : "🧾 Novo Lançamento / Cobrança";
+        document.getElementById("fin-id").value = o ? o.id : "";
+        document.getElementById("fin-buyer-name").value = o ? (o.buyerName || "") : "";
+        document.getElementById("fin-buyer-doc").value = o ? (o.buyerDoc || "") : "";
+        document.getElementById("fin-company").value = o ? (o.company || "") : "";
+        document.getElementById("fin-buyer-email").value = o ? (o.buyerEmail || "") : "";
+        document.getElementById("fin-phone").value = o ? (o.phone || "") : "";
+        const desc = o ? (o.items || []).map(i => `${i.qty || 1}x ${i.title}${i.className ? " (" + i.className + ")" : ""}`).join(", ") : "";
+        document.getElementById("fin-desc").value = desc;
+        document.getElementById("fin-total").value = o ? Number(o.total || 0) : "";
+        document.getElementById("fin-method").value = o ? (o.paymentMethod || "PIX") : "PIX";
+        document.getElementById("fin-status").value = o ? (o.status === "PAGO" ? "PAGO" : (o.status === "CANCELADO" ? "CANCELADO" : "PENDENTE")) : "PENDENTE";
+        document.getElementById("fin-notes").value = o ? (o.notes || "") : "";
+        document.getElementById("modal-fin-order").classList.remove("hidden");
+      }
+
+      (function initV25Financeiro() {
+        [["fin-filter-search", "input"], ["fin-filter-origin", "change"], ["fin-filter-status", "change"], ["fin-filter-method", "change"]].forEach(([id, ev]) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener(ev, () => renderComercialEadPage());
+        });
+
+        const newFinBtn = document.getElementById("btn-fin-new-order");
+        if (newFinBtn) newFinBtn.addEventListener("click", () => openFinOrderModal(null));
+
+        const finForm = document.getElementById("form-fin-order");
+        if (finForm) {
+          finForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            ensureEadArrays();
+            const id = document.getElementById("fin-id").value;
+            const total = Number(document.getElementById("fin-total").value || 0);
+            const desc = document.getElementById("fin-desc").value.trim();
+            const st = document.getElementById("fin-status").value || "PENDENTE";
+            if (id) {
+              const o = db.eadOrders.find(x => x.id === id);
+              if (o) {
+                o.buyerName = document.getElementById("fin-buyer-name").value.trim();
+                o.buyerDoc = document.getElementById("fin-buyer-doc").value.trim();
+                o.company = document.getElementById("fin-company").value.trim();
+                o.buyerEmail = document.getElementById("fin-buyer-email").value.trim();
+                o.phone = document.getElementById("fin-phone").value.trim();
+                o.total = total;
+                o.paymentMethod = document.getElementById("fin-method").value || "PIX";
+                o.status = st;
+                if (st === "PAGO" && !o.paidAt) o.paidAt = new Date().toISOString();
+                o.notes = document.getElementById("fin-notes").value.trim();
+                if (desc) o.items = [{ title: desc, qty: 1, price: total }];
+              }
+            } else {
+              db.eadOrders.unshift({
+                id: uid("fin"),
+                origin: "MANUAL",
+                buyerName: document.getElementById("fin-buyer-name").value.trim(),
+                buyerDoc: document.getElementById("fin-buyer-doc").value.trim(),
+                company: document.getElementById("fin-company").value.trim(),
+                buyerEmail: document.getElementById("fin-buyer-email").value.trim(),
+                phone: document.getElementById("fin-phone").value.trim(),
+                total,
+                paymentMethod: document.getElementById("fin-method").value || "PIX",
+                status: st,
+                paidAt: st === "PAGO" ? new Date().toISOString() : "",
+                notes: document.getElementById("fin-notes").value.trim(),
+                items: [{ title: desc || "Serviço / Treinamento SST", qty: 1, price: total }],
+                createdAt: new Date().toISOString()
+              });
+            }
+            saveDB();
+            document.getElementById("modal-fin-order").classList.add("hidden");
+            renderComercialEadPage();
+            if (typeof updateTopbarBell === "function") updateTopbarBell();
+            showToast("Lançamento financeiro salvo com sucesso!", "success");
+          });
+        }
+
+        // Export Financial CSV
+        const csvBtn = document.getElementById("btn-fin-export-csv");
+        if (csvBtn) {
+          csvBtn.addEventListener("click", () => {
+            const rows = getFilteredFinancialOrders();
+            if (!rows.length) { showToast("Nenhum lançamento para exportar.", "warning"); return; }
+            const hdr = ["Codigo", "Data", "Origem", "Cliente", "CPF_CNPJ", "Empresa", "Email", "Telefone", "Itens", "Forma_Pagamento", "Valor_BRL", "Status", "Observacoes"];
+            const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+            const lines = [hdr.join(";")].concat(rows.map(o => [
+              "#" + String(o.id).slice(-6).toUpperCase(),
+              formatDateBR(o.createdAt),
+              o.origin || "LOJA_EAD",
+              o.buyerName || "",
+              o.buyerDoc || "",
+              o.company || "",
+              o.buyerEmail || "",
+              o.phone || "",
+              (o.items || []).map(i => `${i.qty || 1}x ${i.title}`).join(" | "),
+              o.paymentMethod || "",
+              Number(o.total || 0).toFixed(2).replace(".", ","),
+              o.status || "PENDENTE",
+              o.notes || ""
+            ].map(esc).join(";")));
+            const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Financeiro_Digitech_" + new Date().toISOString().slice(0, 10) + ".csv";
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 600);
+            showToast("Planilha CSV Financeira exportada!", "success");
+          });
+        }
+
+        // Table delegated actions: Recibo PDF, Editar, E-mail, WhatsApp
+        const oTbody = document.getElementById("ead-orders-tbody");
+        if (oTbody) {
+          oTbody.addEventListener("click", async (e) => {
+            const recBtn = e.target.closest(".btn-fin-receipt");
+            if (recBtn) {
+              const ord = (db.eadOrders || []).find(o => o.id === recBtn.getAttribute("data-id"));
+              if (!ord) return;
+              const code = String(ord.id).slice(-6).toUpperCase();
+              const pdfName = buildSmartPdfTitle("RECIBO_" + code, ord.buyerName || ord.company || "CLIENTE", ord.paidAt || ord.createdAt, "RECIBO");
+              triggerStagePrint(buildFinancialReceiptHTML(ord), "Financeiro", `Recibo PDF #${code} (${ord.buyerName})`, pdfName);
+              return;
+            }
+            const edBtn = e.target.closest(".btn-fin-edit");
+            if (edBtn) {
+              openFinOrderModal(edBtn.getAttribute("data-id"));
+              return;
+            }
+            const emBtn = e.target.closest(".btn-fin-email");
+            if (emBtn) {
+              const ord = (db.eadOrders || []).find(o => o.id === emBtn.getAttribute("data-id"));
+              if (!ord) return;
+              const code = String(ord.id).slice(-6).toUpperCase();
+              const subj = (ord.status === "PAGO" ? "Recibo de Pagamento" : "Demonstrativo de Cobrança") + ` #${code} — Digitech Ocupacional`;
+              const bodyTxt = buildFinancialMessageText(ord);
+              const toEmail = ord.buyerEmail || prompt("Informe o e-mail de destino para enviar o Recibo/Cobrança:", "") || "";
+              if (!toEmail.trim()) return;
+              // Try automatic Apps Script dispatch; fallback smoothly to mailto
+              let sentCloud = false;
+              const cloudUrl = (typeof getCloudUrl === "function" ? getCloudUrl() : "") || (typeof DEFAULT_CLOUD_URL !== "undefined" ? DEFAULT_CLOUD_URL : "");
+              if (cloudUrl) {
+                try {
+                  const r = await fetch(cloudUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                      action: "send_recovery_email",
+                      to: toEmail.trim(),
+                      subject: subj,
+                      body: bodyTxt
+                    })
+                  });
+                  if (r && r.ok) sentCloud = true;
+                } catch (_) {}
+              }
+              if (sentCloud) {
+                showToast(`📧 E-mail enviado automaticamente para ${toEmail.trim()}!`, "success");
+              } else {
+                window.location.href = `mailto:${encodeURIComponent(toEmail.trim())}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyTxt)}`;
+                showToast("Abrindo seu e-mail com o Recibo/Cobrança pronto!", "info");
+              }
+              return;
+            }
+            const waBtn = e.target.closest(".btn-fin-wa");
+            if (waBtn) {
+              const ord = (db.eadOrders || []).find(o => o.id === waBtn.getAttribute("data-id"));
+              if (!ord) return;
+              const msg = buildFinancialMessageText(ord);
+              const cleanPhone = String(ord.phone || "").replace(/\D/g, "");
+              const waPhone = cleanPhone.length >= 10 ? (cleanPhone.startsWith("55") ? cleanPhone : "55" + cleanPhone) : "";
+              const waUrl = waPhone
+                ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+                : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+              window.open(waUrl, "_blank", "noopener");
+              return;
+            }
           });
         }
       })();
