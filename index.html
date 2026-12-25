@@ -1829,6 +1829,41 @@
       font-weight: 600;
     }
 
+  
+    /* === V15_GED_CONTROL_CSS === */
+    .ged-viewer-modal {
+      max-width: 1080px !important;
+      width: 96vw !important;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .ged-viewer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ged-viewer-stage {
+      flex: 1;
+      overflow: auto;
+      padding: 18px;
+      background: #e2e8f0;
+    }
+    .ged-edit-drawer {
+      background: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 14px 18px;
+    }
+    .ged-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -1937,6 +1972,9 @@
             </button>
             <button class="nav-btn nav-subbtn" data-page="cadastros-base" data-subtab="bt-jobroles" data-perm="cadastros_base.gerenciar" data-label="Cargos CBO GHE Funções">
               <span>🪪</span> Cargos / CBO / GHE
+            </button>
+            <button class="nav-btn nav-subbtn" data-page="cadastros-base" data-subtab="bt-employees" data-perm="cadastros_base.gerenciar" data-label="Funcionários Colaboradores Vidas CPF Matrícula Admissão">
+              <span>👷</span> Funcionários
             </button>
             <div class="nav-subgroup-label">Catálogo Técnico SST</div>
             <button class="nav-btn nav-subbtn" data-page="cadastros-base" data-subtab="bt-courses" data-perm="cadastros_base.gerenciar" data-label="Cursos NRs Tabela 28 eSocial Conteúdo Programático">
@@ -2705,10 +2743,10 @@
             <div class="card-header">
               <div>
                 <div class="card-title">📁 Digitech GED — Repositório Digital de Documentos</div>
-                <div class="card-subtitle">Todos os Certificados, Listas de Presença e Atas CIPA emitidos ficam arquivados com filtros completos e download em lote</div>
+                <div class="card-subtitle">Você decide quais Turmas e documentos gerar — visualize no app, baixe em PDF ou Word (.doc), edite ou exclua arquivos sem poluir o banco.</div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button id="btn-ged-sync-approved" class="btn btn-secondary btn-sm" title="Indexar todos os treinamentos aprovados no GED">⚡ Indexar Certificados Aprovados</button>
+                <button type="button" id="btn-ged-open-gen-modal" class="btn btn-primary btn-sm" title="Escolher qual Turma ou Ata gerar no GED">➕ Gerar Documentos por Turma</button>
               </div>
             </div>
 
@@ -2733,6 +2771,7 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button id="btn-ged-bulk-pdf" class="btn btn-primary btn-sm">🖨️ Baixar / Imprimir PDF Consolidado</button>
                 <button id="btn-ged-bulk-zip" class="btn btn-success btn-sm">📦 Baixar Pacote ZIP (Individuais)</button>
+                <button type="button" id="btn-ged-bulk-delete" class="btn btn-secondary btn-sm" style="color:#dc2626;border-color:#fecaca;">🗑️ Excluir Selecionados</button>
                 <button id="btn-ged-bulk-clear" class="btn btn-secondary btn-sm">Desmarcar</button>
               </div>
             </div>
@@ -2764,6 +2803,7 @@
               <button class="tab-btn active" data-basetab="bt-companies">🏢 Empresas (<span id="cnt-companies">0</span>)</button>
               <button class="tab-btn" data-basetab="bt-sectors">🏭 Setores (<span id="cnt-sectors">0</span>)</button>
               <button class="tab-btn" data-basetab="bt-jobroles">🪪 Cargos (<span id="cnt-jobroles">0</span>)</button>
+              <button class="tab-btn" data-basetab="bt-employees">👷 Funcionários (<span id="cnt-employees">0</span>)</button>
               <button class="tab-btn" data-basetab="bt-courses">📚 Cursos / NRs (<span id="cnt-courses">0</span>)</button>
               <button class="tab-btn" data-basetab="bt-classes">👥 Turmas (<span id="cnt-classes">0</span>)</button>
               <button class="tab-btn" data-basetab="bt-instructors">👨‍🏫 Instrutores (<span id="cnt-instructors">0</span>)</button>
@@ -2828,6 +2868,39 @@
             </div>
 
             <!-- CURSOS -->
+            
+            <!-- ABA: FUNCIONÁRIOS -->
+            <div id="bt-employees" class="basetab-panel hidden">
+              <div class="toolbar" style="margin-bottom:12px;">
+                <input type="text" id="emp-filter-search" class="form-control search-input" placeholder="Buscar funcionário por nome, CPF, matrícula ou e-mail..." />
+                <select id="emp-filter-company" class="form-control"><option value="">Todas as empresas</option></select>
+                <select id="emp-filter-status" class="form-control">
+                  <option value="">Todas as situações</option>
+                  <option value="Ativo">Ativo</option>
+                  <option value="Afastado">Afastado</option>
+                  <option value="Desligado">Desligado</option>
+                </select>
+                <button type="button" id="btn-new-employee" class="btn btn-primary btn-sm">+ Novo Funcionário</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nome / E-mail</th>
+                      <th>CPF / Matrícula</th>
+                      <th>Empresa / Unidade</th>
+                      <th>Setor / Cargo</th>
+                      <th>Admissão</th>
+                      <th>Situação</th>
+                      <th>Treinamentos</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="employees-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
             <div id="bt-courses" class="basetab-content hidden">
               <div class="card-header">
                 <div>
@@ -2928,6 +3001,7 @@
               <div class="form-group" style="margin-bottom:0;">
                 <label class="form-label" for="imp-entity">1. O que você deseja importar?</label>
                 <select id="imp-entity" class="form-control">
+                  <option value="employees">👷 Funcionários / Colaboradores (sobe a folha primeiro; cria Empresas/Setores/Cargos automaticamente)</option>
                   <option value="trainings">Treinamentos de Colaboradores (cria Empresas/Setores/Cargos/Cursos automaticamente)</option>
                   <option value="companies">Empresas / Clientes</option>
                   <option value="sectors">Setores</option>
@@ -3485,6 +3559,10 @@
       <form id="form-training">
         <div class="modal-body">
           <input type="hidden" id="tr-id" />
+          <div class="form-group" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;margin-bottom:12px;">
+            <label class="form-label" for="tr-emp-picker" style="color:#073B6E;margin-bottom:4px;">👷 Selecionar Funcionário já cadastrado (preenche CPF, Empresa, Setor e Cargo automaticamente)</label>
+            <select id="tr-emp-picker" class="form-control"><option value="">— Digitar manualmente ou escolher da base de funcionários —</option></select>
+          </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="tr-name">Nome do Colaborador *</label>
@@ -4767,6 +4845,10 @@
         }
         if (!Array.isArray(parsed.gedDocs)) {
           parsed.gedDocs = [];
+          changed = true;
+        }
+        if (!Array.isArray(parsed.employees)) {
+          parsed.employees = [];
           changed = true;
         }
         if (!Array.isArray(parsed.signedDocs)) {
@@ -6093,6 +6175,7 @@
         document.getElementById("cnt-companies").textContent = db.companies.length;
         document.getElementById("cnt-sectors").textContent = db.sectors.length;
         document.getElementById("cnt-jobroles").textContent = db.jobRoles.length;
+        if (typeof renderEmployeesTab === "function") renderEmployeesTab();
         document.getElementById("cnt-courses").textContent = db.courses.length;
         document.getElementById("cnt-classes").textContent = db.classes.length;
         document.getElementById("cnt-instructors").textContent = (db.instructors || []).length;
@@ -6183,6 +6266,7 @@
                   <td><strong>${enrolled}</strong> / ${cl.capacity || "—"}</td>
                   <td><span class="badge ${stCls}">${escapeHTML(cl.status || "Planejada")}</span></td>
                   <td><div class="actions-cell">
+                    <button class="btn btn-primary btn-sm btn-enroll-cls" data-id="${cl.id}" title="Matricular funcionários cadastrados nesta turma">👷 Matricular</button>
                     <button class="btn btn-secondary btn-sm btn-att-cls" data-id="${cl.id}" title="Gerar Lista de Presença PDF">📋 Presença</button>
                     <button class="btn btn-secondary btn-sm btn-edit-cls" data-id="${cl.id}">Editar</button>
                     <button class="btn btn-danger btn-sm btn-del-cls" data-id="${cl.id}">Excluir</button>
@@ -6210,6 +6294,15 @@
 
       // BULK IMPORT ENGINE
       const IMPORT_SCHEMAS = {
+        employees: {
+          filename: "modelo-importacao-funcionarios.csv",
+          columns: ["Nome", "CPF", "Matricula", "Empresa", "Setor", "Cargo", "Email", "Telefone", "Admissao", "Situacao"],
+          sample: [
+            ["Eliezia Marinho Firmino", "976.728.232-72", "00105", "MUCURIPE COMERCIO DE COMBUSTIVEIS LTDA", "Pista", "Frentista", "eliezia@empresa.com", "(92) 99111-2233", "01/03/2025", "Ativo"],
+            ["Carlos Eduardo Lima", "222.333.444-55", "00106", "MUCURIPE COMERCIO DE COMBUSTIVEIS LTDA", "Administrativo", "Gerente de Posto", "carlos@empresa.com", "(92) 99222-3344", "15/06/2024", "Ativo"]
+          ],
+          hint: "Colunas obrigatórias: Nome e Empresa (CPF recomendado para evitar duplicidades). Empresas, Setores e Cargos novos são criados automaticamente — sem gerar treinamentos nem sujeira no GED."
+        },
         trainings: {
           filename: "modelo-importacao-treinamentos.csv",
           columns: ["Colaborador", "CPF_Matricula", "Empresa", "Setor", "Cargo", "Curso", "Turma", "Modalidade", "Status", "Data", "Validade_Meses", "Carga_Horaria", "Instrutor", "Observacoes"],
@@ -6366,6 +6459,20 @@
             const modality = getCol(row, ["modalidade"]) || "Presencial";
             if (!name) errors.push("Nome do curso obrigatório");
             obj = { code, name, hours, validityMonths, modality };
+          } else if (entity === "employees") {
+            const name = getCol(row, ["nome", "funcionario", "colaborador", "trabalhador", "nome_completo"]);
+            const cpf = getCol(row, ["cpf", "cpf_matricula", "documento"]);
+            const matricula = getCol(row, ["matricula", "esocial", "codigo"]);
+            const company = getCol(row, ["empresa", "cliente", "unidade"]);
+            const sector = getCol(row, ["setor", "departamento", "lotacao"]);
+            const role = getCol(row, ["cargo", "funcao", "cbo"]);
+            const email = getCol(row, ["email", "e_mail"]);
+            const phone = getCol(row, ["telefone", "celular", "whatsapp"]);
+            const admissionDate = parseFlexibleDate(getCol(row, ["admissao", "data_admissao"]));
+            const status = getCol(row, ["situacao", "status"]) || "Ativo";
+            if (!name) errors.push("Nome obrigatório");
+            if (!company) errors.push("Empresa obrigatória");
+            obj = { name, cpf, matricula, company, sector, role, email, phone, admissionDate, status };
           } else if (entity === "classes") {
             const code = getCol(row, ["codigo_turma", "turma", "codigo"]);
             const course = getCol(row, ["curso", "treinamento"]);
@@ -6462,6 +6569,23 @@
             if (!db.jobRoles.some(j => j.name.toLowerCase() === obj.name.toLowerCase())) { db.jobRoles.push({ id: uid("jr"), ...obj }); imported++; }
           } else if (entity === "courses") {
             if (!db.courses.some(c => c.name.toLowerCase() === obj.name.toLowerCase())) { db.courses.push({ id: uid("crs"), ...obj }); imported++; }
+          } else if (entity === "employees") {
+            if (!Array.isArray(db.employees)) db.employees = [];
+            if (obj.company && !db.companies.some(c => c.name.toLowerCase() === obj.company.toLowerCase())) {
+              db.companies.push({ id: uid("comp"), name: obj.company, cnpj: "", city: "", group: "" });
+            }
+            if (obj.sector && !db.sectors.some(s => s.name.toLowerCase() === obj.sector.toLowerCase())) {
+              db.sectors.push({ id: uid("sec"), name: obj.sector });
+            }
+            if (obj.role && !db.jobRoles.some(r => r.name.toLowerCase() === obj.role.toLowerCase())) {
+              db.jobRoles.push({ id: uid("rol"), name: obj.role, cbo: "", ghe: "" });
+            }
+            const cleanCpf = String(obj.cpf || "").replace(/\D/g, "");
+            const exists = db.employees.some(e =>
+              (cleanCpf && String(e.cpf || "").replace(/\D/g, "") === cleanCpf) ||
+              (e.name.toLowerCase() === obj.name.toLowerCase() && (e.company || "").toLowerCase() === (obj.company || "").toLowerCase())
+            );
+            if (!exists) { db.employees.push({ id: uid("emp"), ...obj }); imported++; }
           } else if (entity === "classes") {
             if (!db.classes.some(cl => cl.code.toLowerCase() === obj.code.toLowerCase())) { db.classes.push({ id: uid("cls"), ...obj }); imported++; }
           }
@@ -7258,6 +7382,220 @@
     </div>
   </div>
 
+
+  <!-- MODAL: VISUALIZADOR, EDITOR E DOWNLOAD (PDF / WORD) DO DIGITECH GED -->
+  <div id="modal-ged-viewer" class="modal-backdrop hidden">
+    <div class="modal ged-viewer-modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="ged-viewer-title" style="margin:0;">👁️ Visualizar Documento — Digitech GED</h3>
+          <small id="ged-viewer-meta" style="color:#64748b;font-size:0.78rem;"></small>
+        </div>
+        <button type="button" class="btn-icon" onclick="document.getElementById('modal-ged-viewer').classList.add('hidden')">✕</button>
+      </div>
+      <div class="ged-viewer-toolbar">
+        <button type="button" id="btn-gedv-pdf" class="btn btn-primary btn-sm">🖨️ Baixar / Imprimir PDF</button>
+        <button type="button" id="btn-gedv-word" class="btn btn-secondary btn-sm">📝 Baixar Word (.doc)</button>
+        <button type="button" id="btn-gedv-toggle-edit" class="btn btn-secondary btn-sm">✏️ Alterar Arquivo</button>
+        <button type="button" id="btn-gedv-sign" class="btn btn-success btn-sm">✍️ Assinar com A1</button>
+        <button type="button" id="btn-gedv-delete" class="btn btn-secondary btn-sm" style="margin-left:auto;color:#dc2626;border-color:#fecaca;">🗑️ Excluir Arquivo</button>
+      </div>
+      <div id="ged-viewer-edit-drawer" class="ged-edit-drawer hidden">
+        <div style="font-size:0.84rem;font-weight:700;color:#073B6E;margin-bottom:8px;">✏️ Alterar Dados do Documento no GED</div>
+        <div class="ged-edit-grid">
+          <label style="font-size:0.76rem;font-weight:600;">Nome do Arquivo:
+            <input type="text" id="gedv-edit-filename" class="form-control" />
+          </label>
+          <label style="font-size:0.76rem;font-weight:600;">Colaborador / Título:
+            <input type="text" id="gedv-edit-person" class="form-control" />
+          </label>
+          <label style="font-size:0.76rem;font-weight:600;">CPF / Documento:
+            <input type="text" id="gedv-edit-doc" class="form-control" />
+          </label>
+          <label style="font-size:0.76rem;font-weight:600;">Empresa:
+            <input type="text" id="gedv-edit-company" class="form-control" />
+          </label>
+          <label style="font-size:0.76rem;font-weight:600;">Curso / Assunto:
+            <input type="text" id="gedv-edit-course" class="form-control" />
+          </label>
+          <label style="font-size:0.76rem;font-weight:600;">Instrutor:
+            <input type="text" id="gedv-edit-instructor" class="form-control" />
+          </label>
+          <label style="font-size:0.76rem;font-weight:600;">Data do Documento:
+            <input type="date" id="gedv-edit-date" class="form-control" />
+          </label>
+          <label style="font-size:0.76rem;font-weight:600;">Observação adicional (exibida no documento):
+            <input type="text" id="gedv-edit-notes" class="form-control" placeholder="Opcional: nota de rodapé ou retificação" />
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="button" id="btn-gedv-save-edit" class="btn btn-primary btn-sm">💾 Salvar Alterações</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('ged-viewer-edit-drawer').classList.add('hidden')">Cancelar</button>
+        </div>
+      </div>
+      <div id="ged-viewer-stage" class="ged-viewer-stage"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: GERAR DOCUMENTOS NO GED SOB DEMANDA (POR TURMA / ITEM) -->
+  <div id="modal-ged-generate" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-header">
+        <h3>➕ Gerar Documentos no Digitech GED</h3>
+        <button type="button" class="btn-icon" onclick="document.getElementById('modal-ged-generate').classList.add('hidden')">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:0.82rem;color:#1e3a8a;">
+          <strong>Controle total:</strong> Nenhum arquivo é criado automaticamente na carga de planilhas. Escolha abaixo exatamente qual <strong>Turma</strong> ou <strong>Ata</strong> deseja gerar agora.
+        </div>
+        <div>
+          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">1. Tipo de documento a gerar:</label>
+          <select id="ged-gen-type" class="form-control">
+            <option value="CERT_TURMA">📜 Certificados de uma Turma específica</option>
+            <option value="PRES_TURMA">📋 Lista de Presença de uma Turma específica</option>
+            <option value="ATA_CIPA">🏛️ Ata de Reunião / Atividade CIPA (NR-05)</option>
+          </select>
+        </div>
+        <div id="ged-gen-class-wrap">
+          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">2. Selecione a Turma:</label>
+          <select id="ged-gen-class-select" class="form-control"></select>
+          <small id="ged-gen-class-info" style="font-size:0.76rem;color:#475569;display:block;margin-top:4px;"></small>
+        </div>
+        <div id="ged-gen-cipa-wrap" class="hidden">
+          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">2. Selecione a Atividade / Ata CIPA:</label>
+          <select id="ged-gen-cipa-select" class="form-control"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-ged-generate').classList.add('hidden')">Cancelar</button>
+        <button type="button" id="btn-ged-confirm-generate" class="btn btn-primary">✅ Gerar no GED</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: CADASTRO / EDIÇÃO DE FUNCIONÁRIO -->
+  <div id="modal-employee" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:660px;">
+      <div class="modal-header">
+        <h3 id="modal-employee-title">👷 Novo Funcionário</h3>
+        <button type="button" class="btn-icon" onclick="document.getElementById('modal-employee').classList.add('hidden')">✕</button>
+      </div>
+      <form id="form-employee">
+        <div class="modal-body">
+          <input type="hidden" id="emp-id" />
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="emp-name">Nome Completo *</label>
+              <input type="text" id="emp-name" class="form-control" required placeholder="Nome completo do trabalhador" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-cpf">CPF *</label>
+              <input type="text" id="emp-cpf" class="form-control" required placeholder="000.000.000-00" />
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="emp-matricula">Matrícula / eSocial</label>
+              <input type="text" id="emp-matricula" class="form-control" placeholder="Ex: 00142" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-email">E-mail</label>
+              <input type="email" id="emp-email" class="form-control" placeholder="nome@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-phone">Telefone / WhatsApp</label>
+              <input type="text" id="emp-phone" class="form-control" placeholder="(92) 99999-0000" />
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="emp-company">Empresa / Unidade *</label>
+              <input type="text" id="emp-company" list="emp-company-datalist" class="form-control" required placeholder="Selecione ou digite" />
+              <datalist id="emp-company-datalist"></datalist>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-sector">Setor</label>
+              <input type="text" id="emp-sector" list="emp-sector-datalist" class="form-control" placeholder="Ex: Operacional" />
+              <datalist id="emp-sector-datalist"></datalist>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-role">Cargo / Função</label>
+              <input type="text" id="emp-role" list="emp-role-datalist" class="form-control" placeholder="Ex: Frentista" />
+              <datalist id="emp-role-datalist"></datalist>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="emp-admission">Data de Admissão</label>
+              <input type="date" id="emp-admission" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-status">Situação</label>
+              <select id="emp-status" class="form-control">
+                <option value="Ativo">Ativo</option>
+                <option value="Afastado">Afastado</option>
+                <option value="Desligado">Desligado</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-employee').classList.add('hidden')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">💾 Salvar Funcionário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MATRICULAR FUNCIONÁRIOS EM LOTE NA TURMA -->
+  <div id="modal-enroll-employees" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:760px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="enroll-cls-title" style="margin:0;">👷 Matricular Funcionários na Turma</h3>
+          <small id="enroll-cls-sub" style="color:#64748b;font-size:0.78rem;"></small>
+        </div>
+        <button type="button" class="btn-icon" onclick="document.getElementById('modal-enroll-employees').classList.add('hidden')">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="enroll-emp-search" class="form-control" style="flex:1;min-width:200px;" placeholder="Filtrar funcionário por nome, CPF ou cargo..." />
+          <select id="enroll-emp-company" class="form-control" style="max-width:230px;"><option value="">Todas as empresas</option></select>
+          <select id="enroll-emp-status" class="form-control" style="max-width:160px;" title="Status inicial dos treinamentos criados">
+            <option value="AGENDADO">Status: AGENDADO</option>
+            <option value="REALIZADO">Status: REALIZADO</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:#475569;">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
+            <input type="checkbox" id="enroll-select-all" style="accent-color:#0B68B8;" /> Selecionar todos os visíveis (não matriculados)
+          </label>
+          <span id="enroll-selected-count" style="font-weight:700;color:#0B68B8;">0 selecionado(s)</span>
+        </div>
+        <div style="max-height:330px;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;"></th>
+                <th>Funcionário</th>
+                <th>CPF</th>
+                <th>Empresa</th>
+                <th>Cargo / Setor</th>
+                <th>Situação na Turma</th>
+              </tr>
+            </thead>
+            <tbody id="enroll-emp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-enroll-employees').classList.add('hidden')">Fechar</button>
+        <button type="button" id="btn-confirm-enroll-emps" class="btn btn-primary">✅ Matricular Selecionados na Turma</button>
+      </div>
+    </div>
+  </div>
+
 </body></html>`;
       }
 
@@ -7395,7 +7733,7 @@
         const typeLabels = { CERTIFICADO: ["Certificado", "badge-success"], LISTA_PRESENCA: ["Lista Presença", "badge-info"], ATA_CIPA: ["Ata CIPA", "badge-warning"] };
         const tbody = document.getElementById("ged-table-body");
         if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Nenhum documento no GED para esses filtros. Emita um documento ou clique em <strong>⚡ Indexar Certificados Aprovados</strong> acima!</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Nenhum arquivo no GED ainda. Use <strong>➕ Gerar Documentos por Turma</strong> acima ou emita um certificado quando desejar arquivá-lo aqui.</td></tr>';
           return;
         }
 
@@ -7415,7 +7753,9 @@
               <td>${escapeHTML(d.course || "—")}${d.instructor ? `<div style="font-size:0.72rem;color:var(--text-muted);">👨‍🏫 ${escapeHTML(d.instructor)}</div>` : ""}</td>
               <td style="white-space:nowrap;">${formatDateBR(d.docDate)}</td>
               <td><div class="actions-cell">
-                <button class="btn btn-primary btn-sm btn-ged-open" data-id="${d.id}">🖨️ Abrir / PDF</button>
+                <button class="btn btn-primary btn-sm btn-ged-open" data-id="${d.id}" title="Visualizar no app, baixar PDF/Word, editar ou excluir">👁️ Visualizar</button>
+                <button class="btn btn-secondary btn-sm btn-ged-word" data-id="${d.id}" title="Baixar em Word (.doc)">📝 Word</button>
+                <button class="btn btn-secondary btn-sm btn-ged-del" data-id="${d.id}" style="color:#dc2626;border-color:#fecaca;" title="Excluir arquivo do GED">🗑️</button>
               </div></td>
             </tr>`;
         }).join("");
@@ -8992,7 +9332,7 @@
           document.getElementById(id).addEventListener("input", renderGedPage);
           document.getElementById(id).addEventListener("change", renderGedPage);
         });
-        document.getElementById("btn-ged-sync-approved").addEventListener("click", () => {
+        if (document.getElementById("btn-ged-sync-approved")) document.getElementById("btn-ged-sync-approved").addEventListener("click", () => {
           const rules = (db.settings && db.settings.trainingRules) || { minParticipationPct: 96, autoIssueCertificate: true };
           const eligible = db.trainings.filter(t => t.type === "REALIZADO" || (rules.autoIssueCertificate !== false && t.progress !== undefined && Number(t.progress) >= Number(rules.minParticipationPct || 96)));
           eligible.forEach(tr => archiveCertificateToGed(tr));
@@ -9020,7 +9360,7 @@
           const btn = e.target.closest(".btn-ged-open");
           if (!btn) return;
           const doc = (db.gedDocs || []).find(d => d.id === btn.getAttribute("data-id"));
-          if (doc) triggerStagePrint(renderGedDocumentHTML(doc), "Sistema", `Download/Impressão GED: ${doc.code} (${doc.personName}).`);
+          if (doc) openGedViewerModal(doc.id);
         });
         document.getElementById("btn-ged-bulk-clear").addEventListener("click", () => {
           selectedGedIds.clear();
@@ -9831,7 +10171,7 @@
         if (mapEl) {
           const pillars = [
             { title: "📊 Indicadores", chips: [{ lbl: "Treinamentos", page: "dashboard", perm: "dashboard.ver" }, { lbl: "CIPA (NR-05)", page: "indicadores-cipa", perm: "cipa.gerenciar" }] },
-            { title: "🗂️ Cadastros", chips: [{ lbl: "Empresas", page: "cadastros-base", subtab: "bt-companies", perm: "cadastros_base.gerenciar" }, { lbl: "Setores", page: "cadastros-base", subtab: "bt-sectors", perm: "cadastros_base.gerenciar" }, { lbl: "Cargos", page: "cadastros-base", subtab: "bt-jobroles", perm: "cadastros_base.gerenciar" }, { lbl: "Cursos/NRs", page: "cadastros-base", subtab: "bt-courses", perm: "cadastros_base.gerenciar" }, { lbl: "Instrutores", page: "cadastros-base", subtab: "bt-instructors", perm: "cadastros_base.gerenciar" }, { lbl: "Matriz", page: "cadastros-base", subtab: "bt-matrix", perm: "cadastros_base.gerenciar" }] },
+            { title: "🗂️ Cadastros", chips: [{ lbl: "Empresas", page: "cadastros-base", subtab: "bt-companies", perm: "cadastros_base.gerenciar" }, { lbl: "Setores", page: "cadastros-base", subtab: "bt-sectors", perm: "cadastros_base.gerenciar" }, { lbl: "Cargos", page: "cadastros-base", subtab: "bt-jobroles", perm: "cadastros_base.gerenciar" }, { lbl: "Funcionários", page: "cadastros-base", subtab: "bt-employees", perm: "cadastros_base.gerenciar" }, { lbl: "Cursos/NRs", page: "cadastros-base", subtab: "bt-courses", perm: "cadastros_base.gerenciar" }, { lbl: "Instrutores", page: "cadastros-base", subtab: "bt-instructors", perm: "cadastros_base.gerenciar" }, { lbl: "Matriz", page: "cadastros-base", subtab: "bt-matrix", perm: "cadastros_base.gerenciar" }] },
             { title: "⚡ Operações", chips: [{ lbl: "Turmas", page: "cadastros-base", subtab: "bt-classes", perm: "cadastros_base.gerenciar" }, { lbl: "Treinamentos", page: "treinamentos", perm: "cadastros.ver" }, { lbl: "Provas Online", page: "provas", perm: "cadastros.ver" }, { lbl: "Certificados", page: "certificados", perm: "cadastros.ver" }, { lbl: "CIPA (NR-05)", page: "cipa", perm: "cipa.gerenciar" }] },
             { title: "📁 Digitech GED", chips: [{ lbl: "Repositório GED", page: "ged", perm: "cadastros.ver" }, { lbl: "Assinar em Lote (50)", page: "assinatura", sigtab: "sigtab-queue", perm: "dashboard.ver" }, { lbl: "Certificado A1", page: "assinatura", sigtab: "sigtab-profile", perm: "dashboard.ver" }] },
             { title: "📑 Relatórios", chips: [{ lbl: "Relatórios CSV/PDF", page: "relatorios", perm: "relatorios.ver" }, { lbl: "Dossiê GED", page: "ged", perm: "cadastros.ver" }] },
@@ -10256,6 +10596,636 @@
             loadCertBgScopeIntoForm(scopeKey);
             renderCertBgSavedList();
             showToast("Fundo personalizado removido. Voltando ao padrão Digitech.", "info");
+          });
+        }
+      })();
+
+    
+      // === V15_GED_CONTROL_JS ===
+      let activeGedViewerId = null;
+
+      function downloadHtmlAsWordDoc(innerHtml, baseFileName) {
+        const cleanName = String(baseFileName || "documento_digitech").replace(/\.(html|pdf|docx?)$/i, "") + ".doc";
+        const wordDoc = "\ufeff" + `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8" />
+<title>${escapeHTML(cleanName)}</title>
+<!--[if gte mso 9]><xml>
+ <w:WordDocument><w:View>Print</w:View><w:Zoom>90</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument>
+</xml><![endif]-->
+<style>
+  @page Section1 { size: 297mm 210mm; mso-page-orientation: landscape; margin: 10mm 12mm; }
+  div.Section1 { page: Section1; }
+  body { font-family: Arial, Calibri, sans-serif; color: #0f172a; margin: 0; padding: 0; }
+  .cert-sheet { border: 3px solid #0B68B8; padding: 14px 20px; background: #ffffff; }
+  .cert-wave-svg, .cert-top-accent { display: none; }
+  .cert-inner { padding: 8px 12px; }
+  .cert-title-v13 { font-size: 24pt; font-weight: bold; color: #073B6E; text-align: center; margin: 0; }
+  .cert-sub-badge { font-size: 9pt; color: #0B68B8; text-align: center; margin-bottom: 10px; }
+  .cert-worker-name { font-size: 18pt; font-weight: bold; color: #0B68B8; text-align: center; border-bottom: 2px solid #0B68B8; padding-bottom: 4px; margin: 8px 0; }
+  .cert-meta-grid { background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; margin: 10px 0; font-size: 10pt; }
+  .cert-prog-box { border: 1px solid #cbd5e1; padding: 8px 10px; margin: 10px 0; font-size: 9pt; }
+  .cert-resp-banner { font-size: 10pt; font-weight: bold; color: #073B6E; text-align: center; border-bottom: 1px solid #cbd5e1; margin-top: 10px; }
+  .cert-signer-card { border: 1px solid #e2e8f0; padding: 6px; margin-bottom: 6px; font-size: 9pt; }
+  .cert-bottom-bar { border-top: 1px solid #cbd5e1; padding-top: 8px; margin-top: 10px; font-size: 8.5pt; color: #475569; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
+</style>
+</head>
+<body><div class="Section1">${innerHtml}</div></body></html>`;
+        const blob = new Blob([wordDoc], { type: "application/msword;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = cleanName;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 600);
+        showToast("Arquivo Word (.doc) gerado: " + cleanName, "success");
+      }
+
+      function renderGedDocumentHTMLWithOverrides(doc) {
+        if (!doc) return "<p>Documento não encontrado.</p>";
+        let htmlOut = "";
+        if (doc.docType === "CERTIFICADO") {
+          const orig = (db.trainings || []).find(t => t.id === doc.refId);
+          const merged = orig ? { ...orig } : { id: doc.refId, name: doc.personName, doc: doc.personDoc, company: doc.company, course: doc.course, instructor: doc.instructor, date: doc.docDate, hours: 8, modality: "Presencial" };
+          if (doc.personName) merged.name = doc.personName;
+          if (doc.personDoc !== undefined) merged.doc = doc.personDoc;
+          if (doc.company) merged.company = doc.company;
+          if (doc.course) merged.course = doc.course;
+          if (doc.instructor) merged.instructor = doc.instructor;
+          if (doc.docDate) merged.date = doc.docDate;
+          htmlOut = buildCertificateHTML(merged);
+        } else {
+          htmlOut = typeof renderGedDocumentHTML === "function" ? renderGedDocumentHTML(doc) : `<div class="card"><h3>${escapeHTML(doc.fileName)}</h3></div>`;
+        }
+        if (doc.customNotes) {
+          htmlOut += `<div style="margin-top:8px;padding:8px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:0.78rem;color:#78350f;"><strong>Observação GED:</strong> ${escapeHTML(doc.customNotes)}</div>`;
+        }
+        return htmlOut;
+      }
+
+      function openGedViewerModal(docId) {
+        const doc = (db.gedDocs || []).find(d => d.id === docId);
+        if (!doc) { showToast("Arquivo não encontrado no GED.", "warning"); return; }
+        activeGedViewerId = doc.id;
+        document.getElementById("ged-viewer-title").textContent = "👁️ " + (doc.fileName || doc.code);
+        document.getElementById("ged-viewer-meta").textContent = `${doc.code} • ${doc.personName || "—"} • ${doc.company || "—"} • ${formatDateBR(doc.docDate)}`;
+        document.getElementById("ged-viewer-stage").innerHTML = renderGedDocumentHTMLWithOverrides(doc);
+        document.getElementById("ged-viewer-edit-drawer").classList.add("hidden");
+        // Populate edit inputs
+        document.getElementById("gedv-edit-filename").value = doc.fileName || "";
+        document.getElementById("gedv-edit-person").value = doc.personName || "";
+        document.getElementById("gedv-edit-doc").value = doc.personDoc || "";
+        document.getElementById("gedv-edit-company").value = doc.company || "";
+        document.getElementById("gedv-edit-course").value = doc.course || "";
+        document.getElementById("gedv-edit-instructor").value = doc.instructor || "";
+        document.getElementById("gedv-edit-date").value = (doc.docDate || "").slice(0, 10);
+        document.getElementById("gedv-edit-notes").value = doc.customNotes || "";
+        document.getElementById("modal-ged-viewer").classList.remove("hidden");
+      }
+
+      function deleteGedDocsByIds(ids) {
+        const setIds = new Set(ids);
+        if (!setIds.size) return;
+        const before = (db.gedDocs || []).length;
+        db.gedDocs = (db.gedDocs || []).filter(d => !setIds.has(d.id));
+        const removed = before - db.gedDocs.length;
+        ids.forEach(id => selectedGedIds.delete(id));
+        saveDB();
+        if (typeof logAction === "function") logAction("EXCLUIR", "Digitech GED", `Excluiu ${removed} arquivo(s) do Digitech GED.`);
+        renderGedPage();
+        if (typeof updateTopbarBell === "function") updateTopbarBell();
+        showToast(`${removed} arquivo(s) excluído(s) do Digitech GED.`, "info");
+      }
+
+      function populateGedGenerateModal() {
+        const clsSel = document.getElementById("ged-gen-class-select");
+        const cipaSel = document.getElementById("ged-gen-cipa-select");
+        if (clsSel) {
+          const classes = (typeof getScopedClasses === "function" ? getScopedClasses() : (db.classes || []));
+          if (!classes.length) {
+            clsSel.innerHTML = '<option value="">Nenhuma turma cadastrada</option>';
+          } else {
+            clsSel.innerHTML = classes.map(cl => {
+              const cnt = (db.trainings || []).filter(t => t.className === cl.code).length;
+              return `<option value="${escapeHTML(cl.id)}">${escapeHTML(cl.code)} — ${escapeHTML(cl.course || "")} (${cnt} alunos)</option>`;
+            }).join("");
+          }
+          updateGedGenClassInfo();
+        }
+        if (cipaSel) {
+          const acts = ((db.cipa && db.cipa.activities) || []);
+          cipaSel.innerHTML = acts.length
+            ? acts.map(a => `<option value="${escapeHTML(a.id)}">${escapeHTML(a.date || "")} — ${escapeHTML(a.title || "Ata CIPA")} (${escapeHTML(a.company || "")})</option>`).join("")
+            : '<option value="">Nenhuma atividade CIPA cadastrada</option>';
+        }
+      }
+
+      function updateGedGenClassInfo() {
+        const clsSel = document.getElementById("ged-gen-class-select");
+        const info = document.getElementById("ged-gen-class-info");
+        const typeEl = document.getElementById("ged-gen-type");
+        if (!clsSel || !info) return;
+        const cl = (db.classes || []).find(c => c.id === clsSel.value);
+        if (!cl) { info.textContent = "Cadastre ou importe uma turma primeiro."; return; }
+        const enrolled = (db.trainings || []).filter(t => t.className === cl.code);
+        const rules = (db.settings && db.settings.trainingRules) || { minParticipationPct: 96 };
+        const elig = enrolled.filter(t => t.type === "REALIZADO" || (t.progress !== undefined && Number(t.progress) >= Number(rules.minParticipationPct || 96)));
+        if (typeEl && typeEl.value === "CERT_TURMA") {
+          info.textContent = `Turma ${cl.code}: ${enrolled.length} aluno(s) vinculado(s), ${elig.length} apto(s) para emissão de certificado.`;
+        } else {
+          info.textContent = `Turma ${cl.code}: será gerada 1 Lista de Presença com ${enrolled.length} participante(s).`;
+        }
+      }
+
+      (function initV15GedControl() {
+        // Table actions: Word & Delete (delegated)
+        const tbody = document.getElementById("ged-table-body");
+        if (tbody) {
+          tbody.addEventListener("click", (e) => {
+            const wBtn = e.target.closest(".btn-ged-word");
+            if (wBtn) {
+              const doc = (db.gedDocs || []).find(d => d.id === wBtn.getAttribute("data-id"));
+              if (doc) downloadHtmlAsWordDoc(renderGedDocumentHTMLWithOverrides(doc), doc.fileName || doc.code);
+              return;
+            }
+            const dBtn = e.target.closest(".btn-ged-del");
+            if (dBtn) {
+              const doc = (db.gedDocs || []).find(d => d.id === dBtn.getAttribute("data-id"));
+              if (doc && confirm(`Excluir o arquivo "${doc.fileName}" do Digitech GED?`)) {
+                deleteGedDocsByIds([doc.id]);
+              }
+            }
+          });
+        }
+
+        // Bulk delete button
+        const bulkDel = document.getElementById("btn-ged-bulk-delete");
+        if (bulkDel) {
+          bulkDel.addEventListener("click", () => {
+            const ids = Array.from(selectedGedIds);
+            if (!ids.length) return;
+            if (confirm(`Excluir ${ids.length} arquivo(s) selecionado(s) do Digitech GED?`)) {
+              deleteGedDocsByIds(ids);
+            }
+          });
+        }
+
+        // Word download inside modal-certificate
+        const certWordBtn = document.getElementById("btn-word-certificate");
+        if (certWordBtn) {
+          certWordBtn.addEventListener("click", () => {
+            if (!activeCertTraining) return;
+            const code = typeof getCertCode === "function" ? getCertCode(activeCertTraining) : "CERT";
+            const fname = `CERT_${code}_${activeCertTraining.name || "aluno"}_${activeCertTraining.course || "curso"}`;
+            downloadHtmlAsWordDoc(buildCertificateHTML(activeCertTraining), fname);
+          });
+        }
+
+        // Viewer toolbar buttons
+        const vPdf = document.getElementById("btn-gedv-pdf");
+        if (vPdf) vPdf.addEventListener("click", () => {
+          const doc = (db.gedDocs || []).find(d => d.id === activeGedViewerId);
+          if (doc) triggerStagePrint(renderGedDocumentHTMLWithOverrides(doc), "Digitech GED", `PDF GED: ${doc.fileName}`);
+        });
+
+        const vWord = document.getElementById("btn-gedv-word");
+        if (vWord) vWord.addEventListener("click", () => {
+          const doc = (db.gedDocs || []).find(d => d.id === activeGedViewerId);
+          if (doc) downloadHtmlAsWordDoc(renderGedDocumentHTMLWithOverrides(doc), doc.fileName || doc.code);
+        });
+
+        const vEditTgl = document.getElementById("btn-gedv-toggle-edit");
+        if (vEditTgl) vEditTgl.addEventListener("click", () => {
+          document.getElementById("ged-viewer-edit-drawer").classList.toggle("hidden");
+        });
+
+        const vSave = document.getElementById("btn-gedv-save-edit");
+        if (vSave) vSave.addEventListener("click", () => {
+          const doc = (db.gedDocs || []).find(d => d.id === activeGedViewerId);
+          if (!doc) return;
+          doc.fileName = document.getElementById("gedv-edit-filename").value.trim() || doc.fileName;
+          doc.personName = document.getElementById("gedv-edit-person").value.trim() || doc.personName;
+          doc.personDoc = document.getElementById("gedv-edit-doc").value.trim();
+          doc.company = document.getElementById("gedv-edit-company").value.trim() || doc.company;
+          doc.course = document.getElementById("gedv-edit-course").value.trim() || doc.course;
+          doc.instructor = document.getElementById("gedv-edit-instructor").value.trim();
+          doc.docDate = document.getElementById("gedv-edit-date").value || doc.docDate;
+          doc.customNotes = document.getElementById("gedv-edit-notes").value.trim();
+          doc.updatedAt = new Date().toISOString();
+          saveDB();
+          if (typeof logAction === "function") logAction("EDITAR", "Digitech GED", `Alterou documento GED: ${doc.fileName}`);
+          openGedViewerModal(doc.id);
+          renderGedPage();
+          showToast("Documento atualizado no Digitech GED!", "success");
+        });
+
+        const vSign = document.getElementById("btn-gedv-sign");
+        if (vSign) vSign.addEventListener("click", () => {
+          const doc = (db.gedDocs || []).find(d => d.id === activeGedViewerId);
+          if (!doc) return;
+          document.getElementById("modal-ged-viewer").classList.add("hidden");
+          if (typeof openA1PasswordModal === "function") {
+            const tr = doc.docType === "CERTIFICADO" ? (db.trainings || []).find(t => t.id === doc.refId) : null;
+            openA1PasswordModal({ mode: "single", docs: [doc], training: tr || null });
+          } else {
+            navigateTo("assinatura");
+          }
+        });
+
+        const vDel = document.getElementById("btn-gedv-delete");
+        if (vDel) vDel.addEventListener("click", () => {
+          const doc = (db.gedDocs || []).find(d => d.id === activeGedViewerId);
+          if (doc && confirm(`Excluir o arquivo "${doc.fileName}" do Digitech GED?`)) {
+            document.getElementById("modal-ged-viewer").classList.add("hidden");
+            deleteGedDocsByIds([doc.id]);
+          }
+        });
+
+        // Intentional Per-Turma Generation Modal
+        const openGenBtn = document.getElementById("btn-ged-open-gen-modal");
+        if (openGenBtn) openGenBtn.addEventListener("click", () => {
+          populateGedGenerateModal();
+          document.getElementById("modal-ged-generate").classList.remove("hidden");
+        });
+
+        const genType = document.getElementById("ged-gen-type");
+        if (genType) genType.addEventListener("change", () => {
+          const isCipa = genType.value === "ATA_CIPA";
+          document.getElementById("ged-gen-class-wrap").classList.toggle("hidden", isCipa);
+          document.getElementById("ged-gen-cipa-wrap").classList.toggle("hidden", !isCipa);
+          updateGedGenClassInfo();
+        });
+
+        const genClsSel = document.getElementById("ged-gen-class-select");
+        if (genClsSel) genClsSel.addEventListener("change", updateGedGenClassInfo);
+
+        const confirmGenBtn = document.getElementById("btn-ged-confirm-generate");
+        if (confirmGenBtn) confirmGenBtn.addEventListener("click", () => {
+          const mode = (document.getElementById("ged-gen-type") || {}).value;
+          if (mode === "CERT_TURMA") {
+            const clId = document.getElementById("ged-gen-class-select").value;
+            const cl = (db.classes || []).find(c => c.id === clId);
+            if (!cl) { showToast("Selecione uma turma válida.", "warning"); return; }
+            const rules = (db.settings && db.settings.trainingRules) || { minParticipationPct: 96 };
+            const elig = (db.trainings || []).filter(t => t.className === cl.code && (t.type === "REALIZADO" || (t.progress !== undefined && Number(t.progress) >= Number(rules.minParticipationPct || 96))));
+            if (!elig.length) { showToast(`Nenhum aluno apto para certificado na turma ${cl.code}.`, "warning"); return; }
+            elig.forEach(tr => archiveCertificateToGed(tr));
+            saveDB();
+            if (typeof logAction === "function") logAction("CRIAR", "Digitech GED", `Gerou ${elig.length} certificado(s) da turma ${cl.code} no GED.`);
+            document.getElementById("modal-ged-generate").classList.add("hidden");
+            renderGedPage();
+            showToast(`${elig.length} certificado(s) da turma ${cl.code} gerados no Digitech GED!`, "success");
+          } else if (mode === "PRES_TURMA") {
+            const clId = document.getElementById("ged-gen-class-select").value;
+            const cl = (db.classes || []).find(c => c.id === clId);
+            if (!cl) { showToast("Selecione uma turma válida.", "warning"); return; }
+            archiveAttendanceToGed(cl);
+            saveDB();
+            if (typeof logAction === "function") logAction("CRIAR", "Digitech GED", `Gerou Lista de Presença da turma ${cl.code} no GED.`);
+            document.getElementById("modal-ged-generate").classList.add("hidden");
+            renderGedPage();
+            showToast(`Lista de Presença da turma ${cl.code} gerada no Digitech GED!`, "success");
+          } else if (mode === "ATA_CIPA") {
+            const aId = document.getElementById("ged-gen-cipa-select").value;
+            const act = ((db.cipa && db.cipa.activities) || []).find(a => a.id === aId);
+            if (!act) { showToast("Selecione uma atividade CIPA válida.", "warning"); return; }
+            if (typeof archiveAtaToGed === "function") archiveAtaToGed(act);
+            saveDB();
+            document.getElementById("modal-ged-generate").classList.add("hidden");
+            renderGedPage();
+            showToast(`Ata CIPA "${act.title}" gerada no Digitech GED!`, "success");
+          }
+        });
+      })();
+
+    
+      /* === V16_EMPLOYEES_ERP === */
+      let activeEnrollClassId = null;
+
+      function ensureEmployeesArray() {
+        if (db && !Array.isArray(db.employees)) db.employees = [];
+        return (db && db.employees) ? db.employees : [];
+      }
+
+      function renderEmployeesTab() {
+        const emps = ensureEmployeesArray();
+        const cntEl = document.getElementById("cnt-employees");
+        if (cntEl) cntEl.textContent = String(emps.length);
+
+        const scoped = emps.filter(e => !e.company || matchesActiveScope(e.company));
+        const compSel = document.getElementById("emp-filter-company");
+        if (compSel) {
+          const prev = compSel.value;
+          const comps = [...new Set(scoped.map(e => e.company).filter(Boolean))].sort();
+          compSel.innerHTML = '<option value="">Todas as empresas</option>' + comps.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+          if (comps.includes(prev)) compSel.value = prev;
+        }
+
+        const q = ((document.getElementById("emp-filter-search") || {}).value || "").trim().toLowerCase();
+        const cf = (compSel && compSel.value) || "";
+        const sf = ((document.getElementById("emp-filter-status") || {}).value || "");
+
+        const filtered = scoped.filter(e => {
+          if (cf && e.company !== cf) return false;
+          if (sf && (e.status || "Ativo") !== sf) return false;
+          if (q) {
+            const hay = [e.name, e.cpf, e.matricula, e.email, e.company, e.sector, e.role].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const tbody = document.getElementById("employees-table-body");
+        if (!tbody) return;
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Nenhum funcionário cadastrado ainda. Clique em <strong>+ Novo Funcionário</strong> ou use <strong>Administração → Importação em Massa</strong> para subir sua folha de funcionários primeiro!</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.slice(0, 300).map(e => {
+          const cleanCpf = String(e.cpf || "").replace(/\D/g, "");
+          const trCount = (db.trainings || []).filter(t =>
+            (cleanCpf && String(t.doc || "").replace(/\D/g, "") === cleanCpf) ||
+            (t.name && e.name && t.name.toLowerCase() === e.name.toLowerCase() && (t.company || "") === (e.company || ""))
+          ).length;
+          const stCls = (e.status || "Ativo") === "Ativo" ? "badge-success" : e.status === "Afastado" ? "badge-warning" : "badge-danger";
+          return `
+            <tr>
+              <td><strong>${escapeHTML(e.name)}</strong>${e.email ? `<div style="font-size:0.73rem;color:var(--text-muted);">${escapeHTML(e.email)}</div>` : ""}</td>
+              <td>${escapeHTML(e.cpf || "—")}${e.matricula ? `<div style="font-size:0.72rem;color:var(--text-muted);">Mat.: ${escapeHTML(e.matricula)}</div>` : ""}</td>
+              <td>${escapeHTML(e.company || "—")}</td>
+              <td>${escapeHTML(e.role || "—")}${e.sector ? `<div style="font-size:0.72rem;color:var(--text-muted);">${escapeHTML(e.sector)}</div>` : ""}</td>
+              <td style="white-space:nowrap;">${e.admissionDate ? formatDateBR(e.admissionDate) : "—"}</td>
+              <td><span class="badge ${stCls}">${escapeHTML(e.status || "Ativo")}</span></td>
+              <td><span class="badge badge-info">${trCount} curso(s)</span></td>
+              <td><div class="actions-cell">
+                <button type="button" class="btn btn-secondary btn-sm btn-edit-emp" data-id="${e.id}">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm btn-del-emp" data-id="${e.id}">Excluir</button>
+              </div></td>
+            </tr>`;
+        }).join("");
+      }
+
+      function populateEmployeeDatalists() {
+        const setDL = (id, vals) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = vals.map(v => `<option value="${escapeHTML(v)}"></option>`).join("");
+        };
+        setDL("emp-company-datalist", (db.companies || []).map(c => c.name).filter(Boolean).sort());
+        setDL("emp-sector-datalist", (db.sectors || []).map(s => s.name).filter(Boolean).sort());
+        setDL("emp-role-datalist", (db.jobRoles || []).map(r => r.name).filter(Boolean).sort());
+      }
+
+      function openEmployeeModal(empId) {
+        populateEmployeeDatalists();
+        const emp = empId ? ensureEmployeesArray().find(e => e.id === empId) : null;
+        document.getElementById("modal-employee-title").textContent = emp ? "✏️ Editar Funcionário" : "👷 Novo Funcionário";
+        document.getElementById("emp-id").value = emp ? emp.id : "";
+        document.getElementById("emp-name").value = emp ? (emp.name || "") : "";
+        document.getElementById("emp-cpf").value = emp ? (emp.cpf || "") : "";
+        document.getElementById("emp-matricula").value = emp ? (emp.matricula || "") : "";
+        document.getElementById("emp-email").value = emp ? (emp.email || "") : "";
+        document.getElementById("emp-phone").value = emp ? (emp.phone || "") : "";
+        document.getElementById("emp-company").value = emp ? (emp.company || "") : "";
+        document.getElementById("emp-sector").value = emp ? (emp.sector || "") : "";
+        document.getElementById("emp-role").value = emp ? (emp.role || "") : "";
+        document.getElementById("emp-admission").value = emp ? (emp.admissionDate || "").slice(0, 10) : "";
+        document.getElementById("emp-status").value = emp ? (emp.status || "Ativo") : "Ativo";
+        document.getElementById("modal-employee").classList.remove("hidden");
+      }
+
+      function refreshTrainingEmpPicker() {
+        const sel = document.getElementById("tr-emp-picker");
+        if (!sel || !db) return;
+        const emps = ensureEmployeesArray().filter(e => (e.status || "Ativo") !== "Desligado" && (!e.company || matchesActiveScope(e.company)));
+        sel.innerHTML = '<option value="">— Digitar manualmente ou escolher da base de funcionários (' + emps.length + ') —</option>' +
+          emps.slice().sort((a, b) => (a.name || "").localeCompare(b.name || "")).map(e =>
+            `<option value="${e.id}">${escapeHTML(e.name)}${e.cpf ? " (" + escapeHTML(e.cpf) + ")" : ""} — ${escapeHTML(e.company || "")}</option>`
+          ).join("");
+      }
+
+      function openEnrollEmployeesModal(classId) {
+        const cl = (db.classes || []).find(c => c.id === classId);
+        if (!cl) return;
+        activeEnrollClassId = cl.id;
+        document.getElementById("enroll-cls-title").textContent = "👷 Matricular Funcionários — Turma " + cl.code;
+        document.getElementById("enroll-cls-sub").textContent = `${cl.course || ""} • ${cl.company || "Turma Aberta"} • Data: ${formatDateBR(cl.date)}`;
+
+        const emps = ensureEmployeesArray().filter(e => (e.status || "Ativo") !== "Desligado");
+        const compSel = document.getElementById("enroll-emp-company");
+        const comps = [...new Set(emps.map(e => e.company).filter(Boolean))].sort();
+        compSel.innerHTML = '<option value="">Todas as empresas</option>' + comps.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+        if (cl.company && comps.includes(cl.company)) compSel.value = cl.company;
+        else compSel.value = "";
+        document.getElementById("enroll-emp-search").value = "";
+        document.getElementById("enroll-select-all").checked = false;
+        renderEnrollEmployeesTable();
+        document.getElementById("modal-enroll-employees").classList.remove("hidden");
+      }
+
+      function renderEnrollEmployeesTable() {
+        const cl = (db.classes || []).find(c => c.id === activeEnrollClassId);
+        const tbody = document.getElementById("enroll-emp-tbody");
+        if (!cl || !tbody) return;
+        const q = (document.getElementById("enroll-emp-search").value || "").trim().toLowerCase();
+        const cf = document.getElementById("enroll-emp-company").value || "";
+        const emps = ensureEmployeesArray().filter(e => (e.status || "Ativo") !== "Desligado");
+        const filtered = emps.filter(e => {
+          if (cf && e.company !== cf) return false;
+          if (q && ![e.name, e.cpf, e.matricula, e.role, e.sector, e.company].join(" ").toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const enrolledInClass = (db.trainings || []).filter(t => t.className === cl.code);
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Nenhum funcionário encontrado. Cadastre ou importe funcionários em <strong>Cadastros → Funcionários</strong>.</td></tr>';
+          updateEnrollSelectedCount();
+          return;
+        }
+        tbody.innerHTML = filtered.slice(0, 250).map(e => {
+          const cleanCpf = String(e.cpf || "").replace(/\D/g, "");
+          const already = enrolledInClass.some(t =>
+            (cleanCpf && String(t.doc || "").replace(/\D/g, "") === cleanCpf) ||
+            (t.name && e.name && t.name.toLowerCase() === e.name.toLowerCase())
+          );
+          return `
+            <tr style="${already ? "opacity:0.65;background:#f8fafc;" : ""}">
+              <td><input type="checkbox" class="enroll-emp-cb" data-id="${e.id}" ${already ? "disabled" : ""} /></td>
+              <td><strong>${escapeHTML(e.name)}</strong></td>
+              <td>${escapeHTML(e.cpf || e.matricula || "—")}</td>
+              <td>${escapeHTML(e.company || "—")}</td>
+              <td>${escapeHTML(e.role || "—")}${e.sector ? " / " + escapeHTML(e.sector) : ""}</td>
+              <td>${already ? '<span class="badge badge-success">Já matriculado</span>' : '<span class="badge badge-neutral">Disponível</span>'}</td>
+            </tr>`;
+        }).join("");
+        updateEnrollSelectedCount();
+      }
+
+      function updateEnrollSelectedCount() {
+        const n = document.querySelectorAll(".enroll-emp-cb:checked").length;
+        const el = document.getElementById("enroll-selected-count");
+        if (el) el.textContent = `${n} selecionado(s)`;
+      }
+
+      (function initV16EmployeesERP() {
+        // Add Funcionários to V12_ALL_SCREENS for Favorites/Shortcuts
+        if (typeof V12_ALL_SCREENS !== "undefined" && !V12_ALL_SCREENS.some(s => s.key === "cadastros-base:bt-employees")) {
+          V12_ALL_SCREENS.splice(1, 0, {
+            key: "cadastros-base:bt-employees",
+            page: "cadastros-base",
+            subtab: "bt-employees",
+            icon: "👷",
+            title: "Funcionários",
+            desc: "Cadastro de vidas, CPF, setor e cargo",
+            perm: "cadastros_base.gerenciar"
+          });
+        }
+
+        const newEmpBtn = document.getElementById("btn-new-employee");
+        if (newEmpBtn) newEmpBtn.addEventListener("click", () => openEmployeeModal(null));
+
+        ["emp-filter-search", "emp-filter-company", "emp-filter-status"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener(id.includes("search") ? "input" : "change", renderEmployeesTab);
+        });
+
+        const empForm = document.getElementById("form-employee");
+        if (empForm) {
+          empForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const emps = ensureEmployeesArray();
+            const id = document.getElementById("emp-id").value;
+            const rec = {
+              id: id || uid("emp"),
+              name: document.getElementById("emp-name").value.trim(),
+              cpf: document.getElementById("emp-cpf").value.trim(),
+              matricula: document.getElementById("emp-matricula").value.trim(),
+              email: document.getElementById("emp-email").value.trim(),
+              phone: document.getElementById("emp-phone").value.trim(),
+              company: document.getElementById("emp-company").value.trim(),
+              sector: document.getElementById("emp-sector").value.trim(),
+              role: document.getElementById("emp-role").value.trim(),
+              admissionDate: document.getElementById("emp-admission").value,
+              status: document.getElementById("emp-status").value || "Ativo"
+            };
+            if (!rec.name || !rec.company) { showToast("Preencha Nome e Empresa.", "warning"); return; }
+            if (id) {
+              const idx = emps.findIndex(x => x.id === id);
+              if (idx >= 0) emps[idx] = rec;
+            } else {
+              emps.unshift(rec);
+            }
+            saveDB();
+            if (typeof logAction === "function") logAction(id ? "EDITAR" : "CRIAR", "Funcionários", `${id ? "Atualizou" : "Cadastrou"} funcionário: ${rec.name} (${rec.company}).`);
+            document.getElementById("modal-employee").classList.add("hidden");
+            renderEmployeesTab();
+            showToast("Funcionário salvo com sucesso!", "success");
+          });
+        }
+
+        const empTbody = document.getElementById("employees-table-body");
+        if (empTbody) {
+          empTbody.addEventListener("click", (e) => {
+            const ed = e.target.closest(".btn-edit-emp");
+            if (ed) { openEmployeeModal(ed.getAttribute("data-id")); return; }
+            const dl = e.target.closest(".btn-del-emp");
+            if (dl) {
+              const emps = ensureEmployeesArray();
+              const emp = emps.find(x => x.id === dl.getAttribute("data-id"));
+              if (emp && confirm(`Excluir o funcionário "${emp.name}"?`)) {
+                db.employees = emps.filter(x => x.id !== emp.id);
+                saveDB();
+                renderEmployeesTab();
+                showToast("Funcionário excluído.", "info");
+              }
+            }
+          });
+        }
+
+        // Training modal employee picker
+        const trPicker = document.getElementById("tr-emp-picker");
+        if (trPicker) {
+          trPicker.addEventListener("change", () => {
+            const emp = ensureEmployeesArray().find(x => x.id === trPicker.value);
+            if (!emp) return;
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+            setVal("tr-name", emp.name);
+            setVal("tr-doc", emp.cpf || emp.matricula);
+            setVal("tr-company", emp.company);
+            setVal("tr-sector", emp.sector);
+            setVal("tr-role", emp.role);
+          });
+        }
+        const btnNewTr = document.getElementById("btn-new-training");
+        if (btnNewTr) btnNewTr.addEventListener("click", refreshTrainingEmpPicker);
+
+        // Turmas -> "👷 Matricular" button (delegated on classes-table-body)
+        const clsTbody = document.getElementById("classes-table-body");
+        if (clsTbody) {
+          clsTbody.addEventListener("click", (e) => {
+            const btn = e.target.closest(".btn-enroll-cls");
+            if (btn) openEnrollEmployeesModal(btn.getAttribute("data-id"));
+          });
+        }
+
+        const enrSearch = document.getElementById("enroll-emp-search");
+        if (enrSearch) enrSearch.addEventListener("input", renderEnrollEmployeesTable);
+        const enrComp = document.getElementById("enroll-emp-company");
+        if (enrComp) enrComp.addEventListener("change", renderEnrollEmployeesTable);
+        const enrTbody = document.getElementById("enroll-emp-tbody");
+        if (enrTbody) enrTbody.addEventListener("change", updateEnrollSelectedCount);
+        const enrSelAll = document.getElementById("enroll-select-all");
+        if (enrSelAll) {
+          enrSelAll.addEventListener("change", () => {
+            document.querySelectorAll(".enroll-emp-cb:not(:disabled)").forEach(cb => { cb.checked = enrSelAll.checked; });
+            updateEnrollSelectedCount();
+          });
+        }
+
+        const confirmEnrBtn = document.getElementById("btn-confirm-enroll-emps");
+        if (confirmEnrBtn) {
+          confirmEnrBtn.addEventListener("click", () => {
+            const cl = (db.classes || []).find(c => c.id === activeEnrollClassId);
+            if (!cl) return;
+            const checkedIds = Array.from(document.querySelectorAll(".enroll-emp-cb:checked")).map(cb => cb.getAttribute("data-id"));
+            if (!checkedIds.length) { showToast("Selecione pelo menos um funcionário.", "warning"); return; }
+            const statusType = (document.getElementById("enroll-emp-status") || {}).value || "AGENDADO";
+            const crsObj = (db.courses || []).find(c => c.name === cl.course);
+            let added = 0;
+            checkedIds.forEach(eid => {
+              const emp = ensureEmployeesArray().find(x => x.id === eid);
+              if (!emp) return;
+              db.trainings.unshift({
+                id: uid("tr"),
+                name: emp.name,
+                doc: emp.cpf || emp.matricula || "",
+                company: emp.company || cl.company || "",
+                sector: emp.sector || "",
+                role: emp.role || "",
+                course: cl.course || "",
+                className: cl.code,
+                modality: cl.modality || (crsObj && crsObj.modality) || "Presencial",
+                type: statusType,
+                date: cl.date || new Date().toISOString().slice(0, 10),
+                validityMonths: (crsObj && crsObj.validityMonths) || 12,
+                hours: cl.hours || (crsObj && crsObj.hours) || 8,
+                instructor: cl.instructor || "",
+                progress: statusType === "REALIZADO" ? 100 : 0,
+                notes: ""
+              });
+              added++;
+            });
+            saveDB();
+            if (typeof logAction === "function") logAction("CRIAR", "Turmas", `Matriculou ${added} funcionário(s) na turma ${cl.code} (${statusType}).`);
+            document.getElementById("modal-enroll-employees").classList.add("hidden");
+            renderBaseCatalogsPage();
+            showToast(`${added} funcionário(s) matriculado(s) na turma ${cl.code}! (Nenhum arquivo gerado no GED automaticamente)`, "success");
           });
         }
       })();
