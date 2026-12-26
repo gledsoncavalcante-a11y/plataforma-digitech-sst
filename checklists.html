@@ -120,6 +120,14 @@
 
         <!-- VIEW 1: NOVA INSPEÇÃO -->
         <section id="view-new" class="k-view">
+          <div class="card" style="background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:none;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.06em;opacity:0.9;">MODELO OFICIAL DIGITECH (v7)</div>
+              <h3 style="margin:2px 0 4px;font-size:1.05rem;">🧯 Formulário Completo de Inspeção de Extintores (Multi-Extintores, Fotos, Excel &amp; Nuvem)</h3>
+              <div style="font-size:0.8rem;opacity:0.92;">Use o formulário avançado com captura de fotos pela câmera, validade de carga/TH, exportação Excel (.xlsx) e envio automático para Checklists, GED e CIPA 5W2H.</div>
+            </div>
+            <a href="inspecao_extintores.html" class="btn" style="background:#fff;color:#991b1b;font-weight:800;white-space:nowrap;">🧯 Abrir Inspeção de Extintores v7 →</a>
+          </div>
           <div class="card">
             <h3 style="font-size:1rem;color:#073B6E;margin-bottom:12px;">✅ Aplicar Checklist de Inspeção SST</h3>
             <div class="grid-3" style="margin-bottom:12px;">
@@ -206,7 +214,7 @@
       document.getElementById("top-logo").src = LOGO_DATA;
 
       const TEMPLATES = {
-        NR23: { name: "Inspeção de Extintores (NR-23)", items: ["Extintores desobstruídos e de fácil acesso", "Sinalização de piso e parede visível", "Manômetro indicando pressão na faixa verde", "Lacre e pino de segurança intactos", "Validade da recarga e teste hidrostático em dia"] },
+        NR23: { name: "Inspeção de Extintores (NR-23)", items: ["1. Acesso e área do piso totalmente desobstruídos?", "2. Sinalização Vertical (parede/placa/teto) visível?", "3. Sinalização Horizontal (demarcação de piso) visível?", "4. Suporte de fixação instalado e em bom estado?", "5. Manômetro indicando faixa verde operacional?", "6. Pino de segurança e lacre intactos?", "7. Mangueira e difusor sem trincas ou obstrução?", "8. Corpo/Cilindro sem corrosão ou amassados?", "9. Selo do INMETRO presente e legível?", "10. Validade de carga/recarga dentro do prazo?", "11. Teste Hidrostático (TH - 5 anos) em dia?"] },
         NR35: { name: "Checklist Trabalho em Altura (NR-35)", items: ["Permissão de Trabalho (PT) e Análise de Risco (AR) emitidas", "Trabalhadores com ASO apto e NR-35 válida", "Cinturão paraquedista e talabarte inspecionados", "Ponto de ancoragem validado e linha de vida instalada", "Isolamento e sinalização da área inferior"] },
         NR06: { name: "Inspeção de EPIs (NR-06)", items: ["EPIs possuem Certificado de Aprovação (CA) válido", "Uso obrigatório de capacete, óculos e botina conforme setor", "Estado de conservação e higienização adequados", "Fichas de entrega de EPI assinadas e atualizadas", "Treinamento de uso e guarda realizado"] },
         "5S": { name: "Ordem, Limpeza & 5S", items: ["Vias de circulação e saídas de emergência livres", "Iluminação e ventilação adequadas no setor", "Descarte correto de resíduos e coleta seletiva", "Ferramentas organizadas e sem improvisos", "Piso limpo, seco e sem risco de escorregamento"] },
@@ -332,8 +340,18 @@
         const sc = calcScore();
         const ncs = currentItems.filter(x => x.status === "NC").length;
         db.checklists.unshift({ id: "chk_" + Date.now(), title, company, sector: document.getElementById("ck-sector").value.trim(), inspector: document.getElementById("ck-inspector").value.trim(), date, conformityPct: sc, nonConformities: ncs, items: JSON.parse(JSON.stringify(currentItems)) });
-        db.gedDocs.unshift({ id: "ged_chk_" + Date.now(), title: `${title} — ${company} (${sc}% conf.)`, category: "Checklist / Inspeção", originModule: "CHECKLIST", company, status: "ASSINADO", signedAt: new Date().toISOString(), createdAt: new Date().toISOString() });
-        await push(); renderAll(); toast("💾 Inspeção salva e arquivada automaticamente no GED!");
+        const rowsHtml = currentItems.map((it, idx) => `<tr><td style="border:1px solid #cbd5e1;padding:6px;">${idx + 1}</td><td style="border:1px solid #cbd5e1;padding:6px;">${esc(it.text)}</td><td style="border:1px solid #cbd5e1;padding:6px;"><strong>${it.status === "C" ? "CONFORME" : (it.status === "NC" ? "NÃO CONFORME" : "N/A")}</strong></td><td style="border:1px solid #cbd5e1;padding:6px;">${esc(it.note || "—")}</td></tr>`).join("");
+        const summaryHtml = `<h2 style="color:#073B6E;">${esc(title)}</h2><p><strong>Empresa:</strong> ${esc(company)} | <strong>Data:</strong> ${fmtD(date)} | <strong>Conformidade:</strong> ${sc}%</p><table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="background:#f1f5f9;"><th style="border:1px solid #cbd5e1;padding:6px;">#</th><th style="border:1px solid #cbd5e1;padding:6px;">Item</th><th style="border:1px solid #cbd5e1;padding:6px;">Status</th><th style="border:1px solid #cbd5e1;padding:6px;">Observação</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+        db.gedDocs.unshift({ id: "ged_chk_" + Date.now(), title: `${title} — ${company} (${sc}% conf.)`, category: "Checklist / Inspeção", originModule: "CHECKLIST", company, status: "ASSINADO", signedAt: new Date().toISOString(), createdAt: new Date().toISOString(), summaryHtml });
+        if (ncs > 0 && confirm(`Esta inspeção teve ${ncs} Não Conformidade(s).\nDeseja enviar automaticamente para o Plano de Ação 5W2H da CIPA (cipa.html)?`)) {
+          if (!db.cipa || typeof db.cipa !== "object") db.cipa = { mandates: [], members: [], meetings: [], actions: [] };
+          if (!Array.isArray(db.cipa.actions)) db.cipa.actions = [];
+          const due = new Date(); due.setDate(due.getDate() + 15);
+          currentItems.filter(x => x.status === "NC").forEach(nc => {
+            db.cipa.actions.unshift({ id: "ca_chk_" + Date.now() + "_" + Math.floor(Math.random() * 999), company, what: `[${title}] ${nc.text}${nc.note ? " — " + nc.note : ""}`, where: document.getElementById("ck-sector").value.trim(), who: document.getElementById("ck-inspector").value.trim() || "Técnico SST", when: due.toISOString().slice(0, 10), status: "Pendente", origin: "Checklists" });
+          });
+        }
+        await push(); renderAll(); toast("💾 Inspeção salva, arquivada no GED e integrada!");
       });
 
       document.getElementById("btn-save-dds").addEventListener("click", async () => {

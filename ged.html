@@ -250,7 +250,8 @@
             <td>${esc(d.company || "—")}</td>
             <td><span class="badge ${s ? "badge-success" : "badge-warning"}">${s ? "✅ Assinado" : "⏳ Pendente"}</span></td>
             <td style="display:flex;gap:5px;flex-wrap:wrap;">
-              ${d.driveUrl ? `<a href="${esc(d.driveUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">📄 Abrir ↗</a>` : ""}
+              ${d.driveUrl ? `<a href="${esc(d.driveUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">📄 Drive ↗</a>` : ""}
+              ${(d.summaryHtml || d.notes) ? `<button type="button" class="btn btn-outline btn-sm" onclick="viewGedDoc('${esc(d.id)}')">🖨️ Ver / PDF</button>` : ""}
               ${!s && perms.alterar !== false ? `<button type="button" class="btn btn-success btn-sm" onclick="markSigned('${esc(d.id)}')">✍️ Assinar</button>` : ""}
               ${perms.excluir !== false ? `<button type="button" class="btn btn-outline btn-sm" style="color:#dc2626;" onclick="delDoc('${esc(d.id)}')">🗑️</button>` : ""}
             </td>
@@ -258,6 +259,13 @@
         }).join("") : `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px;">Nenhum documento encontrado para este filtro.</td></tr>`;
       }
 
+      window.viewGedDoc = id => {
+        const d = (db.gedDocs || []).find(x => x.id === id); if (!d) return;
+        const w = window.open("", "_blank", "width=880,height=700");
+        const body = d.summaryHtml || `<h2 style="color:#073B6E;">${esc(d.title)}</h2><p><strong>Empresa:</strong> ${esc(d.company || "—")} | <strong>Data:</strong> ${fmtD(d.createdAt)}</p><div style="background:#f8fafc;border:1px solid #cbd5e1;padding:14px;border-radius:8px;white-space:pre-wrap;">${esc(d.notes || "")}</div>`;
+        w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"/><title>${esc(d.title)}</title><style>body{font-family:Inter,Arial,sans-serif;margin:28px;color:#0f172a;line-height:1.55;}@media print{.no-print{display:none;}}</style></head><body><div class="no-print" style="text-align:right;margin-bottom:12px;"><button onclick="window.print()" style="background:#0B68B8;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;">🖨️ Salvar PDF / Imprimir</button></div><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #073B6E;padding-bottom:10px;margin-bottom:18px;"><img src="${LOGO_DATA}" style="height:40px;"/><div style="text-align:right;font-size:11px;"><strong>DIGITECH OCUPACIONAL LTDA.</strong><br/>Central Digitech GED • CNPJ 46.697.718/0001-80</div></div>${body}</body></html>`);
+        w.document.close();
+      };
       window.markSigned = async id => {
         const d = db.gedDocs.find(x => x.id === id); if (!d) return;
         d.status = "ASSINADO"; d.signedAt = new Date().toISOString();
