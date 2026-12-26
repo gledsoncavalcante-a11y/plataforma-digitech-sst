@@ -174,7 +174,7 @@
           <div class="portal-top" style="background:linear-gradient(135deg,#073B6E,#0B68B8);">
             <div>
               <div style="font-size:0.72rem;font-weight:700;opacity:0.85;text-transform:uppercase;">Operação Técnica</div>
-              <h2 style="font-size:1.12rem;margin-top:2px;">ERP Técnico SST</h2>
+              <h2 style="font-size:1.12rem;margin-top:2px;">Gestão de Treinamentos</h2>
             </div>
             <div class="portal-ico">🏢</div>
           </div>
@@ -182,7 +182,7 @@
             <p class="portal-desc">Gestão completa de Turmas, Trabalhadores, Certificados NR-01, CIPA (NR-05), GED, Assinatura Digital, Nuvem, Backups (Snapshots) e Modo Manutenção.</p>
             <div class="portal-audience"><strong>Indicado para:</strong> Diretoria, Coordenação SST e Equipe Técnica</div>
             <div class="portal-actions">
-              <a href="index.html" class="btn btn-primary" style="flex:1;">🚀 Abrir ERP Técnico</a>
+              <a href="index.html" class="btn btn-primary" style="flex:1;">🎓 Abrir Treinamentos</a>
               <button type="button" class="btn btn-outline btn-sm" onclick="copyPortalLink('index.html')">📋 Copiar Link</button>
             </div>
           </div>
@@ -225,6 +225,63 @@
             </div>
           </div>
         </div>
+        <!-- 4. CIPA NR-05 -->
+        <div class="portal-card">
+          <div class="portal-top" style="background:linear-gradient(135deg,#0f766e,#14b8a6);">
+            <div>
+              <div style="font-size:0.72rem;font-weight:700;opacity:0.85;text-transform:uppercase;">Norma NR-05</div>
+              <h2 style="font-size:1.12rem;margin-top:2px;">Gestão de CIPA (NR-05)</h2>
+            </div>
+            <div class="portal-ico">🛡️</div>
+          </div>
+          <div class="portal-body">
+            <p class="portal-desc">Mandatos, membros cipeiros, reuniões e atas em PDF, plano de ação 5W2H, calculadora eleitoral NR-05 e ponte automática com o GED.</p>
+            <div class="portal-audience"><strong>Indicado para:</strong> Técnicos SST, Cipeiros e RH das Empresas</div>
+            <div class="portal-actions">
+              <a href="cipa.html" class="btn btn-primary" style="flex:1;background:#0f766e;">🛡️ Abrir CIPA</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyPortalLink('cipa.html')">📋 Copiar Link</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. CHECKLISTS & DDS -->
+        <div class="portal-card">
+          <div class="portal-top" style="background:linear-gradient(135deg,#c2410c,#f97316);">
+            <div>
+              <div style="font-size:0.72rem;font-weight:700;opacity:0.85;text-transform:uppercase;">Campo &amp; Auditoria</div>
+              <h2 style="font-size:1.12rem;margin-top:2px;">Inspeções, Checklists &amp; DDS</h2>
+            </div>
+            <div class="portal-ico">📋</div>
+          </div>
+          <div class="portal-body">
+            <p class="portal-desc">Checklists de campo (NR-23, NR-35, NR-06, 5S, NR-10) com % de conformidade, registro de DDS, relatórios PDF e envio automático ao GED.</p>
+            <div class="portal-audience"><strong>Indicado para:</strong> Técnicos em Campo, Engenheiros e Supervisores</div>
+            <div class="portal-actions">
+              <a href="checklists.html" class="btn btn-primary" style="flex:1;background:#ea580c;">📋 Abrir Checklists</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyPortalLink('checklists.html')">📋 Copiar Link</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. CENTRAL DIGITECH GED (PONTE DOCUMENTAL) -->
+        <div class="portal-card">
+          <div class="portal-top" style="background:linear-gradient(135deg,#334155,#475569);">
+            <div>
+              <div style="font-size:0.72rem;font-weight:700;opacity:0.85;text-transform:uppercase;">Ponte Multi-Módulo</div>
+              <h2 style="font-size:1.12rem;margin-top:2px;">Central Digitech GED</h2>
+            </div>
+            <div class="portal-ico">📁</div>
+          </div>
+          <div class="portal-body">
+            <p class="portal-desc">Repositório documental unificado conectado a TODOS os módulos (Treinamentos, CIPA, Checklists, Financeiro). Filtre por módulo ou veja tudo junto.</p>
+            <div class="portal-audience"><strong>Ponte Documental:</strong> Todos os módulos enviam arquivos para cá</div>
+            <div class="portal-actions">
+              <a href="ged.html" class="btn btn-primary" style="flex:1;background:#334155;">📁 Abrir Central GED</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyPortalLink('ged.html')">📋 Copiar Link</button>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- SEÇÃO 2: PORTAIS PÚBLICOS (CLIENTES & ALUNOS) -->
@@ -345,7 +402,7 @@
         // Enforce user.portalAccess visibility on internal portal cards
         const pa = user.portalAccess || null;
         if (pa) {
-          const map = { "index.html": pa.erp, "studio.html": pa.studio, "financeiro.html": pa.financeiro };
+          const map = { "index.html": pa.erp, "studio.html": pa.studio, "financeiro.html": pa.financeiro, "cipa.html": pa.cipa, "checklists.html": pa.checklists, "ged.html": pa.ged };
           document.querySelectorAll(".portal-card").forEach(card => {
             const link = card.querySelector("a[href]");
             if (!link) return;
